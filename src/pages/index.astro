@@ -18,39 +18,14 @@ const situations = [
   },
 ];
 
-const products = [
-  {
-    name: 'OneBook',
-    destination: 'onebook.quantjourney.cloud',
-    description: 'A buy-side investment operating layer connecting research, portfolio state, risk, decisions, and execution.',
-    href: 'https://onebook.quantjourney.cloud/',
-  },
-  {
-    name: 'Data Gateway / MCP',
-    destination: 'api.quantjourney.cloud',
-    description: 'Managed financial-data infrastructure with governed routes, normalized contracts, and approved MCP access.',
-    href: 'https://api.quantjourney.cloud/',
-  },
-  {
-    name: 'Backtester',
-    destination: 'backtester.quantjourney.cloud',
-    description: 'Python-native strategy research with reproducible workflows, diagnostics, and reviewable outputs.',
-    href: 'https://backtester.quantjourney.cloud/',
-  },
-  {
-    name: 'Quant Infra',
-    destination: 'quantjourney.cloud',
-    description: 'Proprietary infrastructure design and delivery for hedge funds, other investment funds, family offices, and investment teams.',
-    href: 'https://quantjourney.cloud/',
-  },
-  {
-    name: 'Agents',
-    destination: 'agents.quantjourney.cloud',
-    description: 'Controlled tools for approved financial and investment workflows, with OAuth, scoped access, and MCP.',
-    href: 'https://agents.quantjourney.cloud/',
-  },
+const featured = [
+  { title: 'Agent Fabric', domain: 'agents', detail: 'How can an AI assistant use financial data within a defined scope? Agent Fabric connects assistants to financial tools through MCP and controls access with OAuth.', link: 'Explore the architecture' },
+  { title: 'Backtester', domain: 'backtester', detail: 'A strategy can look convincing until execution costs change. Our open-source Python engine makes the simulation assumptions available for inspection.', link: 'Explore the engine' },
+  { title: 'OneBook', domain: 'onebook', detail: 'Research, positions and risk often live in separate systems. OneBook brings them into a shared portfolio workflow so a team can trace an investment decision.', link: 'View the platform' },
+  { title: 'Financial Data Gateway', domain: 'api', detail: 'One interface for market data, company fundamentals and economic series, accessible through REST, Python and MCP.', link: 'View the gateway' },
+  { title: 'Quant Interviews', domain: 'quant-interviews', detail: 'Two volumes connect the mathematics behind quantitative finance with implementations in Python, C++ and SQL.', link: 'Read the book' },
+  { title: 'Investment technology', domain: 'corporate', detail: 'Portfolio systems, financial data infrastructure and quantitative research for investment firms.', link: 'Visit the site' },
 ];
-
 const selectedPosts = [
   {
     title: 'Designing a Real Portfolio Management System',
@@ -76,8 +51,8 @@ const selectedPosts = [
 ---
 
 <SimpleLayout
-  title="Jakub Połeć - independent review of quantitative systems"
-  description="Independent review of quantitative research, investment infrastructure, and technology for hedge funds, family offices, and investors in investment technology."
+  title="Jakub Polec | Applied AI, Technology Leadership & Quantitative Engineering"
+  description="Jakub Połeć designs AI-native platforms, quantitative investment infrastructure and enterprise technology solutions. Explore his engineering projects, research and advisory work."
   ogTitle="Jakub Połeć"
   ogImage="https://jakubpolec.com/og-v15.png"
   ogImageAlt="Jakub Połeć. Independent review of quantitative systems. Research, investment infrastructure and technology."
@@ -91,8 +66,9 @@ const selectedPosts = [
   <main class="editorial-shell">
     <header class="profile-header">
       <h1>Jakub Połeć</h1>
-      <p class="profile-discipline">Quantitative systems / investment infrastructure</p>
-      <nav aria-label="Contact and profiles">
+      <p class="profile-discipline">Applied AI / Technology leadership / Quantitative engineering</p>
+      <nav aria-label="Work and contact">
+        <a href="#projects">Projects</a><a href="#published-title">Research</a><a href="#work-with-me">Advisory</a>
         <a href="https://calendly.com/jpolec/30min" target="_blank" rel="noopener">Book a call</a>
         <!--email_off--><a href="mailto:jakub@quantjourney.pro">Email</a><!--/email_off-->
         <a href="https://linkedin.com/in/jakubpolec" target="_blank" rel="noopener">LinkedIn</a>
@@ -105,17 +81,35 @@ const selectedPosts = [
         <img src="/jakub-polec-seated.webp" alt="Portrait of Jakub Połeć" width="600" height="750" loading="eager" decoding="async" />
       </figure>
       <div class="statement">
-        <blockquote>“Independent review before you allocate capital, acquire technology, or put a system into production.”</blockquote>
-        <a href="#work-with-me">How I help <span aria-hidden="true">↓</span></a>
+        <blockquote>I design and build AI-native platforms, quantitative investment infrastructure, and enterprise technology solutions.</blockquote>
+        <a href="#projects">Selected engineering work <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section id="projects" class="large-section" aria-labelledby="projects-title">
+      <header class="gallery-heading">
+        <h2 id="projects-title">Selected projects</h2>
+      </header>
+      <div class="featured-projects">
+        {featured.map(project => (
+          <article>
+            <h3>{project.title}</h3>
+            <p>{project.detail}</p>
+            <div class="project-links">
+              <a href={project.domain === "corporate" ? "https://quantjourney.cloud/" : `https://${project.domain}.quantjourney.cloud/`}>{project.link} ↗</a>
+              {project.domain === 'backtester' && <a href="https://github.com/QuantJourneyOrg/quantjourney-bt">Source code ↗</a>}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
 
     <section class="profile-columns" aria-label="Background and reasons to work together">
       <article>
         <p class="section-label">Background</p>
-        <p>I review and design quantitative systems, investment infrastructure, and the research behind them—and put the answer in writing.</p>
-        <p>I work with hedge funds, family offices, asset managers, and investors in investment technology. My background spans high-energy physics at CERN, Microsoft, Oracle, and more than a decade building data-intensive, AI, and quantitative systems.</p>
-        <p>I co-founded and led three technology companies. I now run QuantJourney, which builds investment infrastructure for buy-side teams.</p>
+        <p>I combine hands-on engineering with entrepreneurship and technology leadership. Over the past 20 years, I have held senior innovation and leadership roles at Microsoft and Oracle.</p>
+        <p>My background is in physics at the University of Warsaw, the University of Amsterdam and CERN. In 2007, I founded an AI company focused on machine learning and natural language processing.</p>
+        <p>Today I build investment systems, develop open-source research tools and write about quantitative finance. I welcome technology leadership, advisory and collaboration opportunities across Europe and the Middle East.</p>
         <p class="small-note">Based in Dubai, UAE. I do not manage client capital and do not give investment advice.</p>
       </article>
       <article>
@@ -152,9 +146,44 @@ const selectedPosts = [
       </div>
     </section>
 
+    <section class="large-section published-section" aria-labelledby="published-title">
+      <header class="centered-heading compact-heading">
+        <p class="section-label">Published work</p>
+        <h2 id="published-title">Book and selected research</h2>
+      </header>
+      <div class="book-feature">
+        <div class="book-image" aria-label="Quant Interviews volumes">
+          <span class="book-cover"><img src="/quant-interviews-volume-1.svg?v=20261031" alt="Quant Interviews Volume I cover" width="540" height="763" loading="lazy" decoding="async" /></span>
+          <span class="book-cover"><img src="/quant-interviews-volume-2.svg?v=20261031" alt="Quant Interviews Volume II cover" width="540" height="763" loading="lazy" decoding="async" /></span>
+        </div>
+        <div class="book-copy">
+          <p class="section-label">Quant Interviews</p>
+          <h3>From mathematical foundations to production-grade quant systems.</h3>
+          <p>1,630 pages · 194 questions · Python / C++ / SQL</p>
+          <a class="outline-button" href="https://quant-interviews.quantjourney.cloud" target="_blank" rel="noopener">Open the book</a>
+        </div>
+      </div>
+
+      <div class="research-heading">
+        <h3>Selected Research</h3>
+        <p>I have published 250+ articles covering investment strategies, alpha research, backtesting, portfolio construction, risk, data engineering, execution, and applied AI.</p>
+      </div>
+      <div class="research-grid">
+        {selectedPosts.map((post) => (
+          <a href={post.href} target="_blank" rel="noopener">
+            <span class="section-label">Research</span>
+            <h3>{post.title}</h3>
+            <p>{post.description}</p>
+            <span class="read-link">Read <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="more-link"><a href="https://quantjourney.substack.com" target="_blank" rel="noopener">More research on Substack <span aria-hidden="true">↗</span></a></p>
+    </section>
+
     <section id="work-with-me" class="large-section services-section" aria-labelledby="services-title">
       <header class="centered-heading">
-        <p class="section-label">Work with me</p>
+        <p class="section-label">Advisory</p>
         <h2 id="services-title">Independent review, architecture and due diligence</h2>
         <p>I take a small number of engagements at a time. Each one is fixed-scope, written up, and delivered on a date agreed in advance.</p>
         <p>Recent work spans quantitative research, investment systems and technology review for buy-side firms across the US, India, Japan and the Middle East.</p>
@@ -178,59 +207,6 @@ const selectedPosts = [
           </article>
         ))}
       </div>
-    </section>
-
-    <section class="large-section build-section" aria-labelledby="build-title">
-      <header class="centered-heading compact-heading">
-        <p class="section-label">What I build</p>
-        <h2 id="build-title">QuantJourney systems</h2>
-        <p>QuantJourney is my company. Together with my team, I build and operate investment systems used across research, portfolio management, risk, data, execution, and applied AI.</p>
-      </header>
-      <div class="product-table">
-        <div class="product-head" aria-hidden="true"><span>System</span><span>What it does</span><span>Open</span></div>
-        {products.map((product) => (
-          <a class="product-row" href={product.href} target="_blank" rel="noopener">
-            <span class="product-name"><strong>{product.name}</strong><small>{product.destination}</small></span>
-            <span class="product-description">{product.description}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="large-section published-section" aria-labelledby="published-title">
-      <header class="centered-heading compact-heading">
-        <p class="section-label">Published work</p>
-        <h2 id="published-title">Book and selected research</h2>
-      </header>
-      <div class="book-feature">
-        <div class="book-image" aria-label="Quant Interviews volumes">
-          <span class="book-cover"><img src="/quant-interviews-volume-1.svg?v=20261031" alt="Quant Interviews Volume I cover" width="540" height="763" loading="lazy" decoding="async" /></span>
-          <span class="book-cover"><img src="/quant-interviews-volume-2.svg?v=20261031" alt="Quant Interviews Volume II cover" width="540" height="763" loading="lazy" decoding="async" /></span>
-        </div>
-        <div class="book-copy">
-          <p class="section-label">Quant Interviews</p>
-          <h3>From mathematical foundations to production-grade quant systems.</h3>
-          <p>1,630 pages · 194 questions · Python / C++ / SQL</p>
-          <a class="outline-button" href="https://quant-interviews.quantjourney.cloud" target="_blank" rel="noopener">Open the book</a>
-        </div>
-      </div>
-
-      <div class="research-heading">
-        <h3>Selected Research</h3>
-        <p>On the QuantJourney blog, I have published 250+ articles covering investment strategies, alpha research, backtesting, portfolio construction, risk, data engineering, execution, and applied AI.</p>
-      </div>
-      <div class="research-grid">
-        {selectedPosts.map((post) => (
-          <a href={post.href} target="_blank" rel="noopener">
-            <span class="section-label">Research</span>
-            <h3>{post.title}</h3>
-            <p>{post.description}</p>
-            <span class="read-link">Read <span aria-hidden="true">↗</span></span>
-          </a>
-        ))}
-      </div>
-      <p class="more-link"><a href="https://quantjourney.substack.com" target="_blank" rel="noopener">More on the QuantJourney blog <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <section class="personal-section" aria-labelledby="personal-title">
@@ -440,4 +416,26 @@ const selectedPosts = [
     .book-image { min-height: 330px; padding: 24px 18px; }
     .book-copy { padding: 42px 4px; }
   }
+
+  .gallery-heading { margin-bottom: 24px; }
+  .featured-projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .featured-projects article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(20px, 2.5vw, 36px);
+    background: var(--paper);
+  }
+  .featured-projects h3 { font: 400 1.65rem Georgia, serif; }
+  .featured-projects p { flex: 1; margin: 12px 0 18px; line-height: 1.55; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .project-links a { color: var(--ink); text-underline-offset: 4px; }
+  @media (max-width: 900px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .featured-projects { grid-template-columns: 1fr; } }
 </style>
