@@ -38,6 +38,12 @@ const {
     <meta name="generator" content={Astro.generator} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />}
+    {!noindex && canonical && <>
+      {canonical !== profile.urls.video && <meta name="robots" content="index, follow, max-image-preview:large" />}
+      <link rel="related" type="application/json" title="Public profile for agents" href={profile.urls.json} />
+      <link rel="related" type="text/plain" title="Public sources" href={profile.urls.llms} />
+      <link rel="related" type="text/html" title="Agent directory" href={profile.urls.agents} />
+    </>}
     <slot name="head" />
 
     <!-- Primary Meta Tags -->

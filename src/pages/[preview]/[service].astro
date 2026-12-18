@@ -1,4 +1,5 @@
 ---
+import { profile } from '../../data/profile';
 import SimpleLayout from '../../layouts/SimpleLayout.astro';
 import { services } from '../../data/v15-services';
 import { serviceDetails } from '../../data/service-details';
@@ -40,6 +41,13 @@ const howItWorks = [
   ogImageWidth={1200}
   ogImageHeight={630}
 >
+  <Fragment slot="head">
+    {!isPreview && <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Service', '@id': canonical + '#service',
+      name: service.title, description: detail.description, url: canonical,
+      provider: { '@type': 'Person', '@id': profile.personId, name: profile.name, url: profile.canonicalUrl },
+    }).replace(/</g, '\\u003c')} />}
+  </Fragment>
   {isEditorialLayout ? (
     <main class="editorial-detail">
       <nav class="editorial-nav" aria-label="Back to profile">

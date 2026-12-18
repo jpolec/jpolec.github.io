@@ -26,12 +26,28 @@ export const profile = {
     url: 'https://quantjourney.cloud',
     id: 'https://quantjourney.cloud/#organization',
   },
+  enterprise: {
+    name: 'Thinking Forward',
+    id: 'https://thinkingforward.ai/#organization',
+    url: 'https://thinkingforward.ai/',
+    team: 'https://thinkingforward.ai/team/#jakub-polec',
+    consulting: 'https://thinkingforward.ai/ai-consulting/',
+    deployment: 'https://thinkingforward.ai/ai-deployment/',
+    project: 'https://thinkingforward.ai/work/uae-financial-services/',
+    guides: 'https://thinkingforward.ai/knowledge/',
+    tools: 'https://github.com/thinkingforwardai',
+    catalog: 'https://thinkingforward.ai/agents/catalog.json',
+    coverage: 'Based in Dubai, the team serves the UAE, Saudi Arabia, Qatar and clients worldwide.',
+  },
+  topics: ['AI consulting', 'AI deployment', 'Enterprise architecture', 'Quantitative engineering', 'Technology leadership'],
   career: {
     oracleTitle: 'Head of Industry and Innovation, Director, ECEMEA',
     startups: 'three award-winning startups',
     microsoftAwards: 'two global marketing innovation awards at Microsoft',
   },
   urls: {
+    agents: 'https://jakubpolec.com/agents/',
+    json: 'https://jakubpolec.com/agents/profile.json',
     video: 'https://jakubpolec.com/video/',
     llms: 'https://jakubpolec.com/llms.txt',
     llmsFull: 'https://jakubpolec.com/llms-full.txt',
@@ -92,10 +108,19 @@ const personEntity = {
     name: profile.organisation.name,
     url: profile.organisation.url,
   },
-  sameAs: [
-    ...profile.socialProfiles.map((socialProfile) => socialProfile.href),
-    profile.organisation.url,
-  ],
+  knowsAbout: profile.topics,
+  sameAs: [...profile.socialProfiles.map(p => p.href), profile.enterprise.team],
+} as const;
+
+export const agentProfile = {
+  ...personEntity,
+  affiliation: {
+    '@type': 'Organization',
+    '@id': profile.enterprise.id,
+    name: profile.enterprise.name,
+    url: profile.enterprise.url,
+    founder: { '@id': profile.personId },
+  },
 } as const;
 
 export const personStructuredData = {
