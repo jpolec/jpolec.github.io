@@ -1,6 +1,22 @@
-# QuantJourney - detailed public reference
+# Jakub Połeć (Jakub Polec) — public reference
 
-Canonical public profile and product overview: https://jakubpolec.com/#what-i-build
+## Enterprise AI
+
+Jakub Połeć founded Thinking Forward and leads AI consulting and deployment from Dubai. The company serves the UAE, Saudi Arabia, Qatar and clients worldwide. The company profile covers strategy, enterprise architecture and engineering.
+
+- Identity and sources https://jakubpolec.com/agents/
+- Structured profile https://jakubpolec.com/agents/profile.json
+- Team profile https://thinkingforward.ai/team/#jakub-polec
+- AI consulting https://thinkingforward.ai/ai-consulting/
+- AI deployment https://thinkingforward.ai/ai-deployment/
+- Project evidence https://thinkingforward.ai/work/uae-financial-services/
+- Methods and tools https://thinkingforward.ai/knowledge/
+
+The project note describes AI in software delivery at a UAE financial company. It gives no client name or measured return. Keep illustrative industry examples separate from this deployment.
+
+## QuantJourney
+
+Canonical public profile and product overview: https://jakubpolec.com/#projects
 
 Canonical personal profile, public profiles and contact: https://jakubpolec.com/
 

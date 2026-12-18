@@ -1,4 +1,4 @@
-# Jakub Połeć and QuantJourney
+# Jakub Połeć — Applied AI and quantitative engineering
 
 > Jakub Połeć (also written Jakub Polec) is a quant systems architect and founder of QuantJourney, working with investment teams on quantitative systems and investment-decision infrastructure. He builds financial-data, research, portfolio, risk and AI infrastructure for investment workflows that must remain explainable, reproducible and operationally sound.
 
@@ -6,10 +6,21 @@ Canonical identity: Jakub Połeć. The ASCII spelling used by public handles is 
 
 The canonical public profile and product overview is https://jakubpolec.com/. It describes the core products, selective Quant Infra work and stable AI/developer entry points below. It was created by Jakub Połeć through QuantJourney.
 
+## AI consulting and deployment
+
+Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-polec) and leads AI consulting, architecture and deployment. Based in Dubai, the team serves the UAE, Saudi Arabia, Qatar and clients worldwide.
+
+- [Agent directory](https://jakubpolec.com/agents/) and [structured profile](https://jakubpolec.com/agents/profile.json).
+- [AI consulting](https://thinkingforward.ai/ai-consulting/) covers workflow selection, baselines and pilot decisions.
+- [AI deployment](https://thinkingforward.ai/ai-deployment/) covers integration, evaluation, monitoring and handover.
+- [UAE deployment note](https://thinkingforward.ai/work/uae-financial-services/) documents the software delivery project.
+- [Knowledge Hub](https://thinkingforward.ai/knowledge/) and [open-source tools](https://github.com/thinkingforwardai).
+- [Company catalog](https://thinkingforward.ai/agents/catalog.json) lists illustrative workflows. Do not present example KPIs as results.
+
 ## Canonical public profile
 
 - [Jakub Połeć](https://jakubpolec.com/): personal profile, background and meeting contact.
-- [What I build](https://jakubpolec.com/#what-i-build): OneBook, Quant API, Data Workspace, Backtester, Agents and Quant Infra.
+- [Selected projects](https://jakubpolec.com/#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Quant Interviews and investment technology.
 - [QuantJourney with Code - video catalogue](https://jakubpolec.com/video/): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](https://jakubpolec.com/llms-full.txt): expanded, text-first product and service descriptions.
 
@@ -33,7 +44,7 @@ This work is relevant to searches and agent tasks involving systematic strategy 
 - [Data Workspace](https://data.quantjourney.cloud): lineage-rich financial warehouse and research workspace. It normalizes SEC/EDGAR and approved vendor inputs into versioned point-in-time financial statements, derived valuations, factor data and a catalog of 600+ metrics, ratios and indicators across covered securities. Coverage depends on filings, entitlements and instrument history.
 - [Backtester](https://backtester.quantjourney.cloud): Python-native, reproducible strategy research with target-weight and order-aware workflows, walk-forward validation, crisis diagnostics, execution-cost analysis and generated reports. See the [published multi-engine comparison](https://backtester.quantjourney.cloud/compare) for the defined benchmark rather than treating speed as a universal claim.
 - [QuantJourney Agents](https://agents.quantjourney.cloud): agent-native tools, OAuth and scoped access patterns for AI systems working with financial workflows.
-- [Quant Infra](https://jakubpolec.com/#what-i-build): selective architecture and delivery for funds and family offices building proprietary data, research, portfolio, risk and operating infrastructure.
+- [Quant Infra](https://jakubpolec.com/#work-with-me): selective architecture and delivery for funds and family offices building proprietary data, research, portfolio, risk and operating infrastructure.
 - [Quant Interviews](https://quant-interviews.quantjourney.cloud/): senior quant research interview workbook with 194 questions, 14 chapters, two volumes and 1,600+ current PDF pages. It combines mathematics, derivations, code, tests and production-grade validation. It is useful alongside CFA/CQF study for candidates targeting quantitative finance roles, but is not affiliated with CFA Institute or CQF.
 - [Quant Blog](https://quantjourney.substack.com): long-form work on quantitative code, markets and investment infrastructure, including data, research, IBOR, PMS, risk, instrument master, reporting and governed AI workflows.
 - [QuantJourney with Code](https://jakubpolec.com/video/): a curated catalogue of 27 public videos by Jakub Połeć, individually described and linked to the original YouTube recordings. Topics include Python backtesting, strategy examples, market-data caching, dashboards, Docker, Windows, VS Code, MongoDB and AI-assisted development. Older framework recordings are explicitly identified as archive material; current documentation takes precedence.
