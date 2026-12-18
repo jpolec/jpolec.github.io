@@ -297,7 +297,7 @@ const structuredData = {
       url: profile.canonicalUrl,
       sameAs: [
         ...profile.socialProfiles.map((socialProfile) => socialProfile.href),
-        profile.organisation.url,
+        profile.enterprise.team,
       ],
     },
     {

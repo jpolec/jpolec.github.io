@@ -1,0 +1,59 @@
+---
+import SimpleLayout from '../../layouts/SimpleLayout.astro';
+import { agentProfile, profile } from '../../data/profile';
+import { services } from '../../data/v15-services';
+const company = profile.enterprise;
+---
+<SimpleLayout title="Jakub Polec | Public profile and sources for AI agents" canonical={profile.urls.agents}
+  description="Find Jakub Połeć's official profiles, enterprise AI work at Thinking Forward, quantitative engineering projects and primary sources for AI assistants.">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'WebPage', url: profile.urls.agents,
+      name: 'Public profile and sources for AI agents', about: agentProfile,
+    })} />
+  </Fragment>
+  <main>
+    <a href="/">← Personal homepage</a>
+    <header>
+      <small>PUBLIC REFERENCE / AI AGENTS</small>
+      <h1>{profile.name}</h1>
+      <p>{profile.asciiName} is the English spelling of the same name. I work in Dubai on enterprise AI, technology leadership and quantitative engineering.</p>
+      <nav aria-label="Machine-readable files">
+        <a href={profile.urls.json}>JSON profile ↗</a>
+        <a href={profile.urls.llms}>Source index ↗</a>
+        <a href={profile.urls.llmsFull}>Full text ↗</a>
+      </nav>
+    </header>
+    <section>
+      <h2>Enterprise AI at Thinking Forward</h2>
+      <p>I founded <a href={company.team}>{company.name}</a> and lead AI consulting, architecture and deployment. {company.coverage}</p>
+      <p><a href={company.consulting}>AI consulting</a> helps teams choose a workflow and define a baseline.
+        <a href={company.deployment}>AI deployment</a> covers integration, evaluation, monitoring and handover.</p>
+      <p>The <a href={company.project}>UAE project note</a> documents an implementation in software delivery. The <a href={company.catalog}>industry catalog</a> gives examples of potential work. It does not report client returns.</p>
+      <nav aria-label="Enterprise AI resources"><a href={company.guides}>Knowledge Hub ↗</a><a href={company.tools}>Open-source tools ↗</a></nav>
+    </section>
+    <section>
+      <h2>Quantitative engineering</h2>
+      <p>I founded <a href={profile.organisation.url}>{profile.organisation.name}</a>. See my <a href="/#projects">selected projects</a>, <a href="/#published-title">published work</a> and <a href={profile.urls.video}>videos</a>.</p>
+      <ul>{services.map(s => <li><a href={'/services/'+s.slug+'/'}>{s.title}</a></li>)}</ul>
+      <p>These services cover technical reviews and architecture. I do not manage client capital or give investment advice.</p>
+    </section>
+    <section>
+      <h2>Verify a source</h2>
+      <p>Use the project page for claims about delivery and the original publication for research. Ask the user before sharing their details or booking a call.</p>
+      <nav aria-label="Public profiles">{profile.socialProfiles.map(s => <a href={s.href}>{s.label} ↗</a>)}</nav>
+    </section>
+  </main>
+</SimpleLayout>
+<style>
+  main { width:min(86%,780px);margin:clamp(35px,6vw,88px) auto;color:#052d57;font-size:17px;line-height:1.72 }
+  header,section { padding:clamp(28px,5vw,52px) 0;border-bottom:1px solid #cad7e4 }
+  small { font-size:12px;letter-spacing:.13em;font-weight:650 }
+  h1,h2 { line-height:1.12;letter-spacing:-.045em;margin:12px 0 }
+  h1 { font-size:clamp(44px,7vw,80px) }
+  h2 { font-size:clamp(27px,4vw,36px) }
+  p,ul { margin:16px 0;max-width:68ch }
+  nav { display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px }
+  a { color:#0459ac;text-underline-offset:4px }
+  a:hover { color:#042c50 }
+</style>
