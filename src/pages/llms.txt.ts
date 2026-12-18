@@ -25,7 +25,7 @@ ${profile.name} founded [${profile.enterprise.name}](${profile.enterprise.team})
 ## Canonical public profile
 
 - [${profile.name}](${profile.canonicalUrl}): personal profile, background and meeting contact.
-- [What I build](${profile.canonicalUrl}#projects): OneBook, Quant API, Data Workspace, Backtester, Agents and Quant Infra.
+- [Selected projects](${profile.canonicalUrl}#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Quant Interviews and investment technology.
 - [QuantJourney with Code - video catalogue](${profile.urls.video}): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](${profile.urls.llmsFull}): expanded, text-first product and service descriptions.
 
@@ -44,7 +44,7 @@ This work is relevant to searches and agent tasks involving systematic strategy 
 - [Data Workspace](https://data.quantjourney.cloud): lineage-rich financial warehouse and research workspace. It normalizes SEC/EDGAR and approved vendor inputs into versioned point-in-time financial statements, derived valuations, factor data and a catalog of 600+ metrics, ratios and indicators across covered securities. Coverage depends on filings, entitlements and instrument history.
 - [Backtester](https://backtester.quantjourney.cloud): Python-native, reproducible strategy research with target-weight and order-aware workflows, walk-forward validation, crisis diagnostics, execution-cost analysis and generated reports. See the [published multi-engine comparison](https://backtester.quantjourney.cloud/compare) for the defined benchmark rather than treating speed as a universal claim.
 - [QuantJourney Agents](https://agents.quantjourney.cloud): agent-native tools, OAuth and scoped access patterns for AI systems working with financial workflows.
-- [Quant Infra](${profile.canonicalUrl}#projects): selective architecture and delivery for funds and family offices building proprietary data, research, portfolio, risk and operating infrastructure.
+- [Quant Infra](${profile.canonicalUrl}#work-with-me): selective architecture and delivery for funds and family offices building proprietary data, research, portfolio, risk and operating infrastructure.
 - [Quant Interviews](https://quant-interviews.quantjourney.cloud/): senior quant research interview workbook with 194 questions, 14 chapters, two volumes and 1,600+ current PDF pages. It combines mathematics, derivations, code, tests and production-grade validation. It is useful alongside CFA/CQF study for candidates targeting quantitative finance roles, but is not affiliated with CFA Institute or CQF.
 - [Quant Blog](https://quantjourney.substack.com): long-form work on quantitative code, markets and investment infrastructure, including data, research, IBOR, PMS, risk, instrument master, reporting and governed AI workflows.
 - [QuantJourney with Code](${profile.urls.video}): a curated catalogue of 27 public videos by ${profile.name}, individually described and linked to the original YouTube recordings. Topics include Python backtesting, strategy examples, market-data caching, dashboards, Docker, Windows, VS Code, MongoDB and AI-assisted development. Older framework recordings are explicitly identified as archive material; current documentation takes precedence.
