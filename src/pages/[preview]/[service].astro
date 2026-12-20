@@ -36,9 +36,6 @@ const howItWorks = [
   description={detail.description}
   canonical={canonical}
   noindex={isPreview}
-  ogImage="https://jakubpolec.com/og-v15.png"
-  ogImageWidth={1200}
-  ogImageHeight={630}
 >
   <Fragment slot="head">
     {!isPreview && <script type="application/ld+json" is:inline set:html={JSON.stringify({
