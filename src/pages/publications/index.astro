@@ -42,6 +42,7 @@ import { profile } from '../../data/profile';
   ol { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
   li { border-top: 1px solid var(--line); }
   li a { display: grid; grid-template-columns: 7rem 12rem 1fr auto; align-items: center; gap: 1rem; text-decoration: none; padding: 1.3rem 0; }
+  li a:is(:hover,:focus-visible) { --muted: var(--interactive-green); }
   li a:is(:hover,:focus-visible) h2 { text-decoration: underline; text-decoration-thickness: 1px; }
   h2 { margin: 0; font: 400 1.21rem/1.35 Georgia, 'Times New Roman', serif; }
   span { font-size: 1.25rem; }

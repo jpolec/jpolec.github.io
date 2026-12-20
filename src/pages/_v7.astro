@@ -1,7 +1,7 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import ContactLinks from '../components/V7ContactLinks.astro';
-import { profile } from '../data/profile';
+import { book, profile } from '../data/profile';
 
 const services = [
   { name: 'Quantitative development', detail: 'Build research workflows, backtesting tools and diagnostics. Review strategy assumptions and the reproducibility of results.' },
@@ -18,7 +18,7 @@ const projects = [
   { name: 'Agents', detail: 'Financial tools with OAuth, scoped access and MCP.', href: 'https://agents.quantjourney.cloud/' },
 ];
 const writing = [
-  { name: 'Quant Interviews', detail: '1,600+ pages and 190+ problems covering mathematical foundations, Python, C++ and SQL.', href: 'https://quant-interviews.quantjourney.cloud' },
+  { name: 'Quant Interviews', detail: `${book.stats} covering mathematical foundations, Python, C++ and SQL.`, href: book.url },
   { name: 'Quant Blog', detail: '200+ posts on quantitative research, markets, infrastructure and applied AI.', href: 'https://quantjourney.substack.com' },
   { name: 'GitHub', detail: 'Public repositories, working examples and releases.', href: 'https://github.com/jpolec' },
 ];

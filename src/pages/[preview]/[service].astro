@@ -15,7 +15,6 @@ const detail = serviceDetails[service.slug];
 const isEditorialLayout = preview === '_v4' || preview === 'services';
 const isPreview = preview === '_v15' || preview === '_v4';
 const canonical = `https://jakubpolec.com/${preview}/${service.slug}/`;
-const callUrl = 'https://calendly.com/jpolec/30min';
 const profileHref = preview === '_v4' ? '/_v4/#work-with-me' : '/#work-with-me';
 const howItWorks = [
   {
@@ -62,7 +61,6 @@ const howItWorks = [
         <div class="editorial-terms">
           <span><small>Timing</small>{service.duration}</span>
           <span><small>Fee</small>From {service.fee}</span>
-          <a href={callUrl} target="_blank" rel="noopener">Book a 30-minute scoping call</a>
         </div>
       </header>
 
@@ -139,7 +137,6 @@ const howItWorks = [
         <h2 id="editorial-engagement-title">Start with the decision you need to make.</h2>
         <p>{service.duration}. From {service.fee}. Final scope and fee are confirmed after a 30-minute call.</p>
         <div>
-          <a class="editorial-button" href={callUrl} target="_blank" rel="noopener">Book a 30-minute scoping call</a>
           <!--email_off--><a href="mailto:jakub@quantjourney.pro">Email me</a><!--/email_off-->
         </div>
       </section>
@@ -189,7 +186,6 @@ const howItWorks = [
           <p class="terms">{service.duration}. From {service.fee}.</p>
           <p>Final scope and fee confirmed after a 30-minute call.</p>
           <div class="actions">
-            <a class="button" href={callUrl} target="_blank" rel="noopener">Book a 30-minute scoping call <span aria-hidden="true">→</span></a>
             <!--email_off--><a class="button secondary" href="mailto:jakub@quantjourney.pro">Email me</a><!--/email_off-->
           </div>
         </div>
@@ -300,11 +296,9 @@ const howItWorks = [
     font-size: clamp(1.12rem, 1.8vw, 1.4rem);
     line-height: 1.65;
   }
-  .editorial-terms { display: grid; grid-template-columns: 140px 160px minmax(220px, auto); gap: 22px; align-items: end; width: fit-content; margin-top: 42px; }
+  .editorial-terms { display: grid; grid-template-columns: 140px 160px; gap: 22px; align-items: end; width: fit-content; margin-top: 42px; }
   .editorial-terms > span { color: var(--editorial-ink); font-size: .9rem; }
   .editorial-terms small { display: block; margin-bottom: 7px; color: var(--editorial-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
-  .editorial-terms a, .editorial-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border: 1px solid var(--editorial-ink); border-radius: 999px; padding: 10px 22px; color: var(--editorial-ink); font-size: .8rem; text-decoration: none; }
-  .editorial-terms a:hover { background: var(--editorial-ink); color: var(--editorial-paper); }
 
   .editorial-block { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.5fr); gap: clamp(40px, 8vw, 110px); padding: clamp(60px, 8vw, 100px) 0; }
   .editorial-block > header h2 { margin-top: 17px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: clamp(1.5rem, 2.8vw, 2.35rem); font-weight: 400; line-height: 1.25; letter-spacing: .025em; text-transform: uppercase; }
@@ -337,14 +331,11 @@ const howItWorks = [
   .editorial-closing > p:not(.editorial-label) { margin-top: 22px; color: #d9e8e3; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; }
   .editorial-closing > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 28px; align-items: center; margin-top: 30px; }
   .editorial-closing a { color: #fff; font-size: .82rem; }
-  .editorial-closing .editorial-button { border-color: #fff; }
-  .editorial-closing .editorial-button:hover { background: #fff; color: var(--editorial-green); }
 
   @media (max-width: 800px) {
     .editorial-detail { width: min(680px, calc(100% - 34px)); padding-top: 18px; }
     .editorial-hero { padding-top: 62px; }
     .editorial-terms { grid-template-columns: 1fr 1fr; width: 100%; }
-    .editorial-terms a { grid-column: 1 / -1; justify-self: start; }
     .editorial-block { grid-template-columns: 1fr; gap: 34px; }
     .how-steps { grid-template-columns: 1fr; }
     .how-steps article { min-height: 0; padding: 20px 4px 25px; }
@@ -357,7 +348,6 @@ const howItWorks = [
     .editorial-hero h1 { font-size: clamp(2.25rem, 13vw, 3.8rem); }
     .editorial-hero > p:not(.editorial-label) { font-size: 1.06rem; }
     .editorial-terms { gap: 22px 14px; }
-    .editorial-terms a { width: 100%; }
     .editorial-block { padding: 62px 0; }
     .editorial-block > header h2 { font-size: 1.65rem; }
   }

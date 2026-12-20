@@ -1,30 +1,37 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
-import { profilePageStructuredData } from '../data/profile';
+import { book, profile, profilePageStructuredData, projectUrl } from '../data/profile';
 import { articles } from '../data/publications';
 
 const situations = [
   {
-    title: 'Validate a system',
-    text: 'Someone claims a system works, and the decision depends on whether that is true.',
+    title: 'Decide which AI project to fund first',
+    text: 'I help leadership teams compare expected benefits, costs and risks, then define what a pilot must prove before they invest further.',
   },
   {
-    title: 'Check before allocating capital',
-    text: 'A strategy is about to receive capital, and nobody in the room has independently checked the research behind it.',
+    title: 'Challenge a backtest before committing capital',
+    text: 'I check what the strategy could have known at the time and whether its edge survives realistic trading costs.',
   },
   {
-    title: 'Untangle the infrastructure',
-    text: 'Research, data, portfolio, risk, and execution have grown into something nobody can trace end to end, and a decision has to be made about what to build, buy, or replace.',
+    title: 'Find out why portfolio numbers disagree',
+    text: 'I trace a position from trade to risk report to find where the systems diverge and how to reconcile them.',
+  },
+  {
+    title: 'Choose what to build, buy or replace',
+    text: 'I compare the cost, integration work and operating risks of keeping a platform, replacing it or building in-house.',
   },
 ];
 
+const substack = profile.socialProfiles.find(link => link.label === 'Substack');
+
+
 const featured = [
-  { title: 'Agent Fabric', domain: 'agents', detail: 'How can an AI assistant use financial data within a defined scope? Agent Fabric connects assistants to financial tools through MCP and controls access with OAuth.', link: 'Explore the architecture' },
-  { title: 'Backtester', domain: 'backtester', detail: 'A strategy can look convincing until execution costs change. Our open-source Python engine makes the simulation assumptions available for inspection.', link: 'Explore the engine' },
-  { title: 'OneBook', domain: 'onebook', detail: 'Research, positions and risk often live in separate systems. OneBook brings them into a shared portfolio workflow so a team can trace an investment decision.', link: 'View the platform' },
-  { title: 'Financial Data Gateway', domain: 'api', detail: 'One interface for market data, company fundamentals and economic series, accessible through REST, Python and MCP.', link: 'View the gateway' },
-  { title: 'Quant Interviews', domain: 'quant-interviews', detail: 'Two volumes connect the mathematics behind quantitative finance with implementations in Python, C++ and SQL.', link: 'Read the book' },
-  { title: 'Investment technology', domain: 'corporate', detail: 'Portfolio systems, financial data infrastructure and quantitative research for investment firms.', link: 'Visit the site' },
+  { title: profile.enterprise.name, href: profile.enterprise.url, detail: 'Enterprise AI consulting, agent evaluation and production deployment.', link: 'Company' },
+  { title: 'Backtester', href: projectUrl('backtester'), detail: 'An open-source Python engine for testing strategies with realistic trading costs.', link: 'Engine', domain: 'backtester' },
+  { title: 'OneBook', href: projectUrl('onebook'), detail: 'A PMS and IBOR for buy-side teams at hedge funds, asset managers and family offices.', link: 'Platform', domain: 'onebook' },
+  { title: 'Financial Data Gateway', href: projectUrl('api'), detail: 'Market data, fundamentals and economic series via REST, Python and MCP.', link: 'Gateway', domain: 'api' },
+  { title: 'Agent Fabric', href: projectUrl('agents'), detail: 'Controlled access to financial tools for AI assistants through MCP and OAuth.', link: 'Architecture' },
+  { title: 'Investment technology', href: projectUrl('corporate'), detail: 'Portfolio systems and research infrastructure for investment firms.', link: 'Website' },
 ];
 const selectedPosts = [
   {
@@ -68,11 +75,43 @@ const selectedPosts = [
       <h1>Jakub Połeć</h1>
       <p class="profile-discipline">Applied AI / Technology leadership / Quantitative engineering</p>
       <nav aria-label="Work and contact">
-        <a href="#projects">Projects</a><a href="#published-title">Research</a><a href="/consulting/">Consulting</a>
-        <a href="https://calendly.com/jpolec/30min" target="_blank" rel="noopener">Book a call</a>
-        <!--email_off--><a href="mailto:jakub@quantjourney.pro">Email</a><!--/email_off-->
-        <a href="https://linkedin.com/in/jakubpolec" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/jpolec" target="_blank" rel="noopener">GitHub</a>
+        <div class="work-links">
+          <a href="#projects">Projects</a>
+          <a href="#published-title">Research</a>
+          <a href="/consulting/">Consulting</a>
+          <a href={book.url} target="_blank" rel="noopener">Book</a>
+        </div>
+        <div class="social-row">
+          <!--email_off--><a class="social-icon" href={profile.urls.email} aria-label="Email Jakub" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2" y="4.5" width="20" height="15" rx="2" /><path d="m3 6 9 7 9-7" />
+            </svg>
+          </a><!--/email_off-->
+          <a
+              href="https://linkedin.com/in/jakubpolec"
+              class="social-icon"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6.94 8.5A1.72 1.72 0 1 0 6.94 5.06a1.72 1.72 0 0 0 0 3.44ZM5.48 18.94h2.93V10H5.48v8.94ZM10.25 10v8.94h2.92v-4.42c0-1.17.22-2.3 1.67-2.3 1.43 0 1.45 1.34 1.45 2.38v4.34h2.93v-4.93c0-2.42-.52-4.28-3.35-4.28-1.36 0-2.27.74-2.64 1.45h-.04V10h-2.94Z" />
+              </svg>
+            </a>
+          <a
+              href="https://github.com/jpolec"
+              class="social-icon"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub profile"
+              title="GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.806 5.621-5.479 5.918.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </a>
+        </div>
       </nav>
     </header>
 
@@ -81,26 +120,7 @@ const selectedPosts = [
         <img src="/jakub-polec-seated.webp" alt="Portrait of Jakub Połeć" width="600" height="750" loading="eager" decoding="async" />
       </figure>
       <div class="statement">
-        <blockquote>I design and build AI-native platforms, quantitative investment infrastructure, and enterprise technology solutions.</blockquote>
-        <a href="#projects">Selected engineering work <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section id="projects" class="large-section" aria-labelledby="projects-title">
-      <header class="gallery-heading">
-        <h2 id="projects-title">Selected projects</h2>
-      </header>
-      <div class="featured-projects">
-        {featured.map(project => (
-          <article>
-            <h3>{project.title}</h3>
-            <p>{project.detail}</p>
-            <div class="project-links">
-              <a href={project.domain === "corporate" ? "https://quantjourney.cloud/" : `https://${project.domain}.quantjourney.cloud/`}>{project.link} ↗</a>
-              {project.domain === 'backtester' && <a href="https://github.com/QuantJourneyOrg/quantjourney-bt">Source code ↗</a>}
-            </div>
-          </article>
-        ))}
+        <blockquote>I build enterprise AI systems and quantitative investment platforms. I help companies decide where AI creates value and how to deploy it.</blockquote>
       </div>
     </section>
 
@@ -109,8 +129,8 @@ const selectedPosts = [
         <p class="section-label">Background</p>
         <p>I combine hands-on engineering with entrepreneurship and technology leadership. Over the past 20 years, I have held senior innovation and leadership roles at Microsoft and Oracle.</p>
         <p>My background is in physics at the University of Warsaw, the University of Amsterdam and CERN. In 2007, I founded an AI company focused on machine learning and natural language processing.</p>
-        <p>Today I build investment systems, develop open-source research tools and write about quantitative finance. I welcome technology leadership, advisory and collaboration opportunities across Europe and the Middle East.</p>
-        <p class="small-note">Based in Dubai, UAE. I do not manage client capital and do not give investment advice.</p>
+        <p>Today, I lead <a href={profile.enterprise.url}>{profile.enterprise.name}</a>, a boutique AI consultancy focused on enterprise AI strategy, engineering and deployment. We help organisations identify valuable use cases and take AI systems from pilot to production.</p>
+        <p>I also build investment systems at <a href={profile.organisation.url}>{profile.organisation.name}</a>, develop open-source research tools and write about quantitative finance. I run <a href={projectUrl('academy')}>Academy</a> and <a href={projectUrl('careers')}>Careers</a>, supporting the next generation of quantitative professionals.</p>
       </article>
       <article>
         <p class="section-label">When people call me</p>
@@ -122,7 +142,7 @@ const selectedPosts = [
             </div>
           ))}
         </div>
-        <a class="outline-button" href="https://calendly.com/jpolec/30min" target="_blank" rel="noopener">Get in touch with Jakub</a>
+        <p class="small-note">Based in Dubai, UAE.</p>
       </article>
     </section>
 
@@ -130,7 +150,7 @@ const selectedPosts = [
       <div><strong>20+ yrs</strong><span>technology &amp; data systems</span></div>
       <div><strong>5+ yrs</strong><span>quant &amp; investment systems</span></div>
       <div><strong>100+</strong><span>paying API &amp; infrastructure customers</span></div>
-      <div><strong>3</strong><span>companies co-founded &amp; led</span></div>
+      <div><strong>4</strong><span>companies co-founded &amp; led</span></div>
     </section>
 
     <section class="recent-talk" aria-labelledby="recent-talks-title">
@@ -141,99 +161,124 @@ const selectedPosts = [
         <h2 class="section-label" id="recent-talks-title">Recent talks &amp; conferences</h2>
         <h3>Investor EQD — Abu Dhabi</h3>
         <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
-        <p>I joined a panel on AI infrastructure with Thomas Schmelzer (<a href="https://www.adia.ae/">ADIA</a>) and Golam Sakline (Wealth Management, CIO Office, <a href="https://www.emiratesnbd.com/en">Emirates NBD</a>).</p>
-        <a class="outline-button" href="https://eqderivatives.com/event/investor-eqd-abu-dhabi-2026">View the EQD event ↗</a>
+        <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
       </div>
     </section>
 
-    <section class="large-section published-section" aria-labelledby="published-title">
-      <header class="centered-heading compact-heading">
-        <p class="section-label">Published work</p>
-        <h2 id="published-title">Book, essays and selected research</h2>
+    <section id="projects" class="work-section" aria-labelledby="projects-title">
+      <header class="work-heading">
+        <h2 id="projects-title">Selected Projects</h2>
       </header>
-      <div class="book-feature">
-        <div class="book-image" aria-label="Quant Interviews volumes">
-          <span class="book-cover"><img src="/quant-interviews-volume-1.svg?v=20261031" alt="Quant Interviews Volume I cover" width="540" height="763" loading="lazy" decoding="async" /></span>
-          <span class="book-cover"><img src="/quant-interviews-volume-2.svg?v=20261031" alt="Quant Interviews Volume II cover" width="540" height="763" loading="lazy" decoding="async" /></span>
-        </div>
-        <div class="book-copy">
-          <p class="section-label">Quant Interviews</p>
-          <h3>From mathematical foundations to production-grade quant systems.</h3>
-          <p>1,630 pages · 194 questions · Python / C++ / SQL</p>
-          <a class="outline-button" href="https://quant-interviews.quantjourney.cloud" target="_blank" rel="noopener">Open the book</a>
-        </div>
+      <div class="work-list">
+        {featured.map(project => (
+          <article>
+            <h3>
+              {project.href === profile.enterprise.url && (
+                <svg aria-hidden="true" class="tf-dot-logo" fill="none" focusable="false" viewBox="0 0 55 43" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="5" cy="5" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="13" cy="5" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="21" cy="5" fill="#A6D0BE" r="2.7"></circle>
+                  <circle cx="13" cy="13" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="13" cy="21" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="13" cy="29" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="13" cy="37" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="33" cy="5" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="41" cy="5" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="49" cy="5" fill="#A6D0BE" r="2.7"></circle>
+                  <circle cx="33" cy="13" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="33" cy="21" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="33" cy="29" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="33" cy="37" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="41" cy="21" fill="#EAF2EC" r="2.7"></circle>
+                  <circle cx="49" cy="21" fill="#A6D0BE" r="2.7"></circle>
+                </svg>
+              )}
+              {project.domain === 'onebook' && (
+                <span class="brand-icon" aria-hidden="true"><i></i><i></i></span>
+              )}
+              {(project.domain === 'backtester' || project.domain === 'api') && (
+                <svg class="brand-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                </svg>
+              )}
+              {project.title}
+            </h3>
+            <p>{project.detail}</p>
+            <div class="project-links">
+              <a href={project.href} aria-label={project.title + ' — ' + project.link}>{project.link} ↗</a>
+            </div>
+          </article>
+        ))}
       </div>
+    </section>
 
-      <div class="research-heading">
-        <h3>Latest essays</h3>
-        <p>I write about the decisions behind enterprise AI systems. Each essay ends with an exercise you can use in a design review.</p>
-      </div>
-      <div class="research-grid">
+
+    <section class="work-section" aria-labelledby="published-title">
+      <header class="work-heading">
+        <h2 id="published-title"><a href="/publications/">Latest Essays</a></h2>
+        <a class="more-link" href="/publications/">All Essays <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="work-list">
         {articles.slice(0, 4).map((article) => (
           <a href={new URL(article.url).pathname}>
-            <span class="section-label">{article.edition} · {article.topic}</span>
             <h3>{article.title}</h3>
             <p>{article.description}</p>
             <span class="read-link">Read essay <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
-      <p class="more-link"><a href="/publications/">All {articles.length} essays <span aria-hidden="true">→</span></a></p>
+    </section>
 
-      <div class="research-heading">
-        <h3>Selected Research</h3>
-        <p>I have published 250+ articles covering investment strategies, alpha research, backtesting, portfolio construction, risk, data engineering, execution, and applied AI.</p>
-      </div>
-      <div class="research-grid">
+    <section class="work-section" aria-label="Selected Research">
+      <header class="work-heading">
+        <h2>Selected Research</h2>
+        {substack && <a class="more-link" href={substack.href} target="_blank" rel="noopener">More research on Substack <span aria-hidden="true">↗</span></a>}
+      </header>
+      <div class="work-list">
         {selectedPosts.map((post) => (
           <a href={post.href} target="_blank" rel="noopener">
-            <span class="section-label">Research</span>
             <h3>{post.title}</h3>
             <p>{post.description}</p>
             <span class="read-link">Read <span aria-hidden="true">↗</span></span>
           </a>
         ))}
       </div>
-      <p class="more-link"><a href="https://quantjourney.substack.com" target="_blank" rel="noopener">More research on Substack <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="work-section" aria-label="Books">
+      <header class="work-heading">
+        <h2>Books</h2>
+      </header>
+      <div class="work-list">
+        <a href={book.url} target="_blank" rel="noopener">
+          <h3>Quant Interviews</h3>
+          <p>Two volumes on quantitative finance. {book.stats} with examples in Python, C++ and SQL.</p>
+          <span class="read-link">Open the book <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
     </section>
 
     <section id="work-with-me" class="large-section services-section" aria-labelledby="services-title">
       <header class="centered-heading compact-heading">
         <p class="section-label">Consulting</p>
-        <h2 id="services-title">Independent review, architecture and due diligence</h2>
-        <p>I review trading strategies and backtests, design investment systems and assess technology for investment firms. Each engagement has a defined scope, a written outcome and an agreed delivery date.</p>
-        <a class="outline-button" href="/consulting/">Compare services, timing and fees →</a>
+        <h2 id="services-title">Work with me</h2>
+        <p>If you’re considering an AI investment, building an investment platform or looking for an independent technology assessment, I’d be glad to hear from you.</p>
+        <a class="outline-button" href="/consulting/">Explore consulting services →</a>
       </header>
     </section>
 
-    <section class="personal-section" aria-labelledby="personal-title">
-      <p class="section-label">Personal side</p>
-      <h2 id="personal-title">
-        <span>Padel</span><i>/</i><span>Diving</span><i>/</i><span>Action movies</span><i>/</i><span>Puzzles</span><i>/</i><span>Foodie</span><i>/</i><span>Travel</span><i>/</i><button type="button" class="cocker-trigger">My cocker spaniel<span class="cocker-heart" aria-hidden="true"><svg viewBox="-2 -1 28 28" focusable="false"><path class="cocker-heart-outline" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path class="cocker-heart-gap" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path class="cocker-heart-fill" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></button>
-      </h2>
-    </section>
-
   </main>
-
-  <dialog class="cocker-dialog" aria-label="My cocker spaniel">
-    <button type="button" class="cocker-close" aria-label="Close photo">×</button>
-    <img src="/cocker-spaniel.webp" alt="Jakub's black cocker spaniel resting on a sofa" width="1200" height="1600" loading="lazy" decoding="async" />
-  </dialog>
-
-  <script>
-    const dialog = document.querySelector<HTMLDialogElement>('.cocker-dialog');
-    const trigger = document.querySelector<HTMLButtonElement>('.cocker-trigger');
-    const close = document.querySelector<HTMLButtonElement>('.cocker-close');
-    trigger?.addEventListener('click', () => dialog?.showModal());
-    close?.addEventListener('click', () => dialog?.close());
-    dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-
-  </script>
 </SimpleLayout>
 
 <style>
   :global(html) { background: #0d624a; }
-  :global(body) { background: #f4f0e8; }
+  :global(body) {
+    background: #f4f0e8;
+    border-bottom: 12px solid var(--interactive-green);
+  }
 
   .editorial-shell {
     --paper: #f4f0e8;
@@ -251,7 +296,7 @@ const selectedPosts = [
   .editorial-shell h1, .editorial-shell h2, .editorial-shell h3, .editorial-shell p, .editorial-shell figure, .editorial-shell blockquote { margin: 0; }
   .editorial-shell p { color: var(--muted); }
   .editorial-shell a { text-underline-offset: 4px; }
-  .editorial-shell h1, .editorial-shell h2, .centered-heading h2, .personal-section h2 {
+  .editorial-shell h1, .editorial-shell h2, .centered-heading h2 {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-weight: 400;
     text-transform: uppercase;
@@ -268,15 +313,31 @@ const selectedPosts = [
   .profile-header { padding: 70px 0 32px; text-align: center; }
   .profile-header h1 { font-size: clamp(3.2rem, 8.5vw, 7.6rem); line-height: .96; letter-spacing: .08em; }
   .profile-header .profile-discipline { margin-top: 28px; color: var(--ink) !important; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: clamp(.96rem, 1.7vw, 1.4rem); letter-spacing: .08em; text-transform: uppercase; }
-  .profile-header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 32px; }
-  .profile-header nav a { color: var(--ink); font-size: .8rem; text-transform: uppercase; }
+  .profile-header nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 24px; }
+  .work-links, .social-row { display: flex; align-items: center; }
+  .work-links { grid-column: 2; gap: 24px; }
+  .work-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8rem; text-transform: uppercase; }
+  .social-row { justify-self: end; }
+  .social-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  .social-icon:is(:hover, :focus-visible) { background: #e1ebe4; }
+  .social-icon svg { width: 21px; height: 21px; }
+  .social-icon svg:not([fill]) { fill: currentColor; }
+  .editorial-shell a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .profile-header nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+    .work-links { gap: clamp(10px, 3vw, 22px); flex-wrap: wrap; }
+    .social-row { margin-left: auto; }
+  }
+  @media (max-width: 520px) {
+    .work-links { width: 100%; justify-content: space-between; }
+    .work-links a { font-size: clamp(.68rem, 3.2vw, .8rem); }
+  }
 
-  .portrait-statement { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .portrait-statement figure { height: clamp(420px, 52vw, 630px); border-right: 1px solid var(--line); padding: 12px 12px 12px 0; }
-  .portrait-statement img { width: 100%; height: 100%; object-fit: cover; object-position: center 33%; }
-  .statement { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(30px, 7vw, 90px); text-align: center; }
-  .statement blockquote { max-width: 440px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2.15rem); font-style: italic; line-height: 1.4; }
-  .statement a { margin-top: 42px; color: var(--ink); font-size: .8rem; text-transform: uppercase; }
+  .portrait-statement { display: grid; grid-template-columns: 42% 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .portrait-statement figure { height: clamp(360px, 40vw, 480px); border-right: 1px solid var(--line); padding: 12px 12px 12px 0; }
+  .portrait-statement img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .statement { display: grid; place-items: center; padding: clamp(30px, 4vw, 64px); text-align: center; }
+  .statement blockquote { max-width: 520px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 2.15rem); font-style: italic; line-height: 1.4; text-wrap: balance; }
 
   .profile-columns { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
   .profile-columns > article { padding: 24px clamp(20px, 3.5vw, 48px) 46px 12px; }
@@ -288,7 +349,7 @@ const selectedPosts = [
   .situation-list p { margin-top: 7px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.04rem; line-height: 1.6; }
 
   .outline-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: 28px; border: 1px solid var(--ink); border-radius: 999px; padding: 10px 23px; color: var(--ink); font-size: .8rem; text-decoration: none; }
-  .outline-button:hover { background: var(--ink); color: var(--paper); }
+  .outline-button:is(:hover, :focus-visible) { background: #e1ebe4; }
 
   .proof-band { display: grid; grid-template-columns: repeat(4, 1fr); padding: 32px 0 34px; }
   .proof-band > div { padding: 0 24px; text-align: center; }
@@ -302,7 +363,6 @@ const selectedPosts = [
   .recent-talk h3 { margin-top: 12px; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.2 Georgia, serif; }
   .recent-talk .talk-date { margin: 12px 0; font-size: .85rem; }
   .recent-talk p + p { max-width: 55ch; font: 1.05rem/1.6 Georgia, serif; }
-  .recent-talk .outline-button { margin-top: 18px; }
 
   .large-section { padding: clamp(72px, 10vw, 130px) 0; }
   .centered-heading { max-width: 760px; margin: 0 auto 54px; text-align: center; }
@@ -322,50 +382,56 @@ const selectedPosts = [
   .product-description { color: var(--muted); font-family: Georgia, 'Times New Roman', serif; font-size: .96rem; line-height: 1.55; }
   .product-row:hover .product-name strong { text-decoration: underline; text-underline-offset: 4px; }
 
-  .book-feature { display: grid; grid-template-columns: 1.05fr .95fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .book-image { display: flex; align-items: center; justify-content: center; gap: 20px; overflow: hidden; min-height: 520px; border-right: 1px solid var(--line); padding: 34px 20px; }
-  .book-cover { position: relative; width: min(46%, 270px); }
-  .book-cover::before { position: absolute; z-index: 0; inset: 6px -5px -5px 5px; border-radius: 2px; background: #faf9f6; content: ''; }
-  .book-cover img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, .11); }
-  .book-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 6vw, 78px); }
-  .book-copy h3 { margin-top: 30px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.55rem, 3vw, 2.45rem); font-weight: 400; line-height: 1.25; }
-  .book-copy > p:not(.section-label) { margin-top: 20px; font-size: .9rem; }
-  .book-copy .outline-button { align-self: flex-start; }
-
-  .research-heading { display: grid; grid-template-columns: .7fr 1.3fr; gap: 48px; margin-top: 74px; align-items: start; }
-  .research-heading h3 { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 1.25rem; font-weight: 400; text-transform: uppercase; }
-  .research-heading p { max-width: 650px; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 1.6; }
-  .research-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 34px; border-top: 1px solid var(--line); }
-  .research-grid > a { display: flex; min-height: 300px; flex-direction: column; padding: 22px; color: var(--ink); text-decoration: none; }
-  .research-grid > a + a { border-left: 1px solid var(--line); }
-  .research-grid h3 { margin-top: 44px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.02rem; font-weight: 400; line-height: 1.35; }
-  .research-grid p { margin-top: 14px; font-size: .84rem; line-height: 1.55; }
-  .read-link { margin-top: auto; padding-top: 24px; font-size: .8rem; text-decoration: underline; }
-  .more-link { margin-top: 18px !important; text-align: right; font-size: .82rem; }
-
-  .personal-section { padding: 76px 0 100px; text-align: center; }
-  .personal-section h2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 15px; margin: 30px auto 0; font-size: clamp(1.4rem, 3.5vw, 2.8rem); line-height: 1.45; letter-spacing: .04em; }
-  .personal-section i { color: var(--muted); font-style: normal; }
-  .cocker-trigger { border: 0; padding: 0; background: none; color: var(--ink); font: inherit; text-transform: uppercase; text-decoration: none; cursor: pointer; }
-  .cocker-heart { display: inline-block; width: .7em; height: .7em; margin-left: .08em; transform: translateY(-.02em); }
-  .cocker-heart svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .cocker-heart-fill { fill: #c83232; transform: none; transition: none; }
-  .cocker-heart-outline, .cocker-heart-gap { fill: none; stroke-linejoin: round; opacity: 0; transition: opacity 150ms ease; }
-  .cocker-heart-outline { stroke: #c83232; stroke-width: 3.8; }
-  .cocker-heart-gap { stroke: var(--paper); stroke-width: 2.2; }
-  .cocker-trigger:hover :is(.cocker-heart-outline, .cocker-heart-gap) { opacity: 1; }
-
-  .cocker-dialog { width: min(650px, calc(100vw - 32px), calc(75vh - 24px)); max-width: none; max-height: none; overflow: hidden; aspect-ratio: 3 / 4; border: 0; padding: 0; background: transparent; }
-  .cocker-dialog::backdrop { background: rgba(0, 0, 0, .76); }
-  .cocker-dialog img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); transform-origin: center; }
-  .cocker-close { position: absolute; z-index: 2; top: 10px; right: 10px; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 1.4rem; cursor: pointer; }
+  .work-section { padding-top: clamp(52px, 6vw, 84px); }
+  .work-list > :is(article, a) {
+    display: grid;
+    grid-template-columns: minmax(0, 34fr) minmax(0, 49fr) minmax(150px, 17fr);
+    gap: clamp(18px, 3vw, 42px);
+    align-items: center;
+  }
+  .work-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+  .work-heading h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+  #published-title { scroll-margin-top: 32px; }
+  #published-title a { text-decoration: none; }
+  .work-list > :is(article, a) {
+    position: relative;
+    padding: 21px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .work-list h3 { font: 400 1.19rem/1.32 Georgia, 'Times New Roman', serif; }
+  .work-list p { font-size: .9rem; line-height: 1.55; }
+  #projects h3 { display: flex; align-items: center; gap: 10px; }
+  .tf-dot-logo, .brand-icon { flex: 0 0 30px; width: 30px; height: 28px; }
+  .tf-dot-logo { padding: 5px; background: #141a30; border-radius: 5px; }
+  svg.brand-icon { padding: 2px; }
+  span.brand-icon { display: flex; gap: 4px; align-items: center; justify-content: center; }
+  .brand-icon i { width: 11px; height: 25px; border: 1.5px solid currentColor; transform: skewY(-13deg); }
+  .brand-icon i:last-child { transform: skewY(13deg); }
+  .project-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; }
+  .project-links a, .read-link { font-size: .82rem; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .read-link { justify-self: end; }
+  .project-links a::after { content: ''; position: absolute; inset: 0; }
+  .work-list > :is(article, a):is(:hover, :focus-within) {
+    --muted: var(--interactive-green);
+    color: var(--interactive-green);
+    background-color: #e8eee61f;
+  }
+  .more-link { font-size: .82rem; line-height: 1.6; }
+  @media (max-width: 820px) {
+    .work-list > :is(article, a) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .project-links { justify-content: flex-start; gap: 10px 24px; }
+    .read-link { justify-self: start; }
+    .read-link, .project-links { padding-block: 4px; }
+  }
 
 
   @media (max-width: 820px) {
-    .profile-header { padding-top: 46px; }
-    .portrait-statement, .profile-columns, .book-feature { grid-template-columns: 1fr; }
+    .profile-header { padding: 30px 0 16px; }
+    .portrait-statement, .profile-columns { grid-template-columns: 1fr; }
     .portrait-statement figure { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
-    .statement { min-height: 300px; }
+    .portrait-statement img { width: min(86%, 410px); margin: 0 auto; }
     .profile-columns > article + article { border-top: 1px solid var(--line); border-left: 0; padding-left: 12px; }
     .proof-band { grid-template-columns: repeat(2, 1fr); }
     .proof-band > div { padding: 20px 12px; }
@@ -373,11 +439,6 @@ const selectedPosts = [
     .proof-band > div:nth-child(4) { border-top: 1px solid var(--line); }
     .product-head { display: none; }
     .product-row { grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr) 20px; gap: 18px; }
-    .book-image { min-height: 390px; border-right: 0; border-bottom: 1px solid var(--line); }
-    .research-heading { grid-template-columns: 1fr; gap: 20px; }
-    .research-grid { grid-template-columns: repeat(2, 1fr); }
-    .research-grid > a:nth-child(3) { border-top: 1px solid var(--line); border-left: 0; }
-    .research-grid > a:nth-child(4) { border-top: 1px solid var(--line); }
   }
 
   @media (max-width: 520px) {
@@ -385,40 +446,20 @@ const selectedPosts = [
     .recent-talk figure { justify-self: center; }
     .editorial-shell { width: calc(100% - 28px); padding-top: 12px; }
     .profile-header h1 { font-size: clamp(2.65rem, 14vw, 4.2rem); letter-spacing: .025em; }
-    .profile-header .profile-discipline { font-size: .84rem; }
-    .portrait-statement figure { height: 430px; padding-left: 0; }
-    .statement { min-height: 270px; padding: 36px 20px; }
+    .profile-header .profile-discipline { margin-top: 16px; font-size: .84rem; }
+    .profile-header nav { margin-top: 12px; }
+    .portrait-statement figure { height: clamp(216px, 33svh, 270px); padding-left: 0; }
+    .statement { padding: 22px 8px; }
     .profile-columns > article, .profile-columns > article + article { padding: 22px 4px 38px; }
     .large-section { padding: 78px 0; }
     .centered-heading { text-align: left; }
     .product-row { grid-template-columns: 1fr 20px; }
     .product-description { grid-column: 1 / -1; }
-    .research-grid { grid-template-columns: 1fr; }
-    .research-grid > a + a { border-top: 1px solid var(--line); border-left: 0; }
-    .research-grid > a { min-height: 260px; padding: 20px 4px; }
-    .book-image { min-height: 330px; padding: 24px 18px; }
-    .book-copy { padding: 42px 4px; }
   }
-
-  .gallery-heading { margin-bottom: 24px; }
-  .featured-projects {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
+  @media (max-width: 520px) and (max-height: 780px) {
+    .profile-header { padding: 16px 0 8px; }
+    .profile-header h1 { font-size: 12vw; }
+    .statement { padding: 16px 4px; }
+    .statement blockquote { font-size: 1.15rem; line-height: 1.3; }
   }
-  .featured-projects article {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: clamp(20px, 2.5vw, 36px);
-    background: var(--paper);
-  }
-  .featured-projects h3 { font: 400 1.65rem Georgia, serif; }
-  .featured-projects p { flex: 1; margin: 12px 0 18px; line-height: 1.55; }
-  .project-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .project-links a { color: var(--ink); text-underline-offset: 4px; }
-  @media (max-width: 900px) { .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .featured-projects { grid-template-columns: 1fr; } }
 </style>

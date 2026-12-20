@@ -1,4 +1,4 @@
-import { profile, profileLinksMarkdown } from '../data/profile';
+import { book, profile, profileLinksMarkdown } from '../data/profile';
 import { articles, collection } from '../data/publications';
 
 export const prerender = true;
@@ -29,10 +29,10 @@ ${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 
 ## Canonical public profile
 
-- [Consulting](${profile.canonicalUrl}consulting/) — compare strategy and backtest reviews, investment systems architecture and technology due diligence.
+- [Consulting](${profile.canonicalUrl}consulting/) — compare AI strategy and investment reviews, enterprise AI architecture and deployment, backtest reviews, investment systems architecture and technology due diligence.
 
-- [${profile.name}](${profile.canonicalUrl}): personal profile, background and meeting contact.
-- [Selected projects](${profile.canonicalUrl}#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Quant Interviews and investment technology.
+- [${profile.name}](${profile.canonicalUrl}): personal profile, background, Academy, Careers and contact links.
+- [Selected projects](${profile.canonicalUrl}#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Thinking Forward and investment technology.
 - [QuantJourney with Code - video catalogue](${profile.urls.video}): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](${profile.urls.llmsFull}): expanded, text-first product and service descriptions.
 
@@ -52,7 +52,7 @@ This work is relevant to searches and agent tasks involving systematic strategy 
 - [Backtester](https://backtester.quantjourney.cloud): Python-native, reproducible strategy research with target-weight and order-aware workflows, walk-forward validation, crisis diagnostics, execution-cost analysis and generated reports. See the [published multi-engine comparison](https://backtester.quantjourney.cloud/compare) for the defined benchmark rather than treating speed as a universal claim.
 - [QuantJourney Agents](https://agents.quantjourney.cloud): agent-native tools, OAuth and scoped access patterns for AI systems working with financial workflows.
 - [Quant Infra](${profile.canonicalUrl}#work-with-me): selective architecture and delivery for funds and family offices building proprietary data, research, portfolio, risk and operating infrastructure.
-- [Quant Interviews](https://quant-interviews.quantjourney.cloud/): senior quant research interview workbook with 194 questions, 14 chapters, two volumes and 1,600+ current PDF pages. It combines mathematics, derivations, code, tests and production-grade validation. It is useful alongside CFA/CQF study for candidates targeting quantitative finance roles, but is not affiliated with CFA Institute or CQF.
+- [Quant Interviews](${book.url}): senior quant research interview workbook with ${book.stats}, 14 chapters and two volumes. It combines mathematics, derivations, code, tests and production-grade validation. It is useful alongside CFA/CQF study for candidates targeting quantitative finance roles, but is not affiliated with CFA Institute or CQF.
 - [Quant Blog](https://quantjourney.substack.com): long-form work on quantitative code, markets and investment infrastructure, including data, research, IBOR, PMS, risk, instrument master, reporting and governed AI workflows.
 - [QuantJourney with Code](${profile.urls.video}): a curated catalogue of 27 public videos by ${profile.name}, individually described and linked to the original YouTube recordings. Topics include Python backtesting, strategy examples, market-data caching, dashboards, Docker, Windows, VS Code, MongoDB and AI-assisted development. Older framework recordings are explicitly identified as archive material; current documentation takes precedence.
 - [${profile.name} on GitHub](https://github.com/jpolec): public repositories and open-source work.

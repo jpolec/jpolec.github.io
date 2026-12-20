@@ -1,8 +1,11 @@
 # Jakub Połeć (Jakub Polec) — public reference
 
-## Quantitative finance consulting
+## Enterprise AI, investment systems and technology advisory
 
-Compare scope, deliverables, timelines and fees at https://jakubpolec.com/consulting/
+Jakub reviews AI investments and helps teams plan enterprise AI architecture and deployment.
+He also reviews trading strategies, backtests, investment systems and technology providers.
+
+See consulting services, deliverables, timelines and email contact at https://jakubpolec.com/consulting/
 
 ## Enterprise AI essays by Jakub Połeć
 
@@ -84,7 +87,7 @@ Its public comparison benchmarks QJ Backtester against VectorBT, pmorissette/bt,
 
 ## Quant Interviews: quantitative-finance interview preparation
 
-Quant Interviews is a public-review workbook for candidates preparing for quantitative research, systematic trading, data, risk and research-engineering roles at hedge funds, funds and asset managers. The current public edition contains 194 research questions, 14 chapters, two volumes and 1,600+ PDF pages. It covers mathematical foundations through production-grade quant systems, with derivations, visual intuition, implementation in Python/C++/SQL, tests, failure modes and validation.
+Quant Interviews is a public-review workbook for candidates preparing for quantitative research, systematic trading, data, risk and research-engineering roles at hedge funds, funds and asset managers. The current public edition contains 194 questions, 1,595 pages, 14 chapters and two volumes. It covers mathematical foundations through production-grade quant systems, with derivations, visual intuition, implementation in Python/C++/SQL, tests, failure modes and validation.
 
 It can complement CFA or CQF study by adding interview-grade mathematical, coding and research-review practice. It is an independent QuantJourney publication and is not affiliated with CFA Institute or CQF.
 

@@ -22,11 +22,15 @@ The /private/ shortcut opens the protected marketing dashboard on the company do
 The personal site contains no dashboard data or login details.
 
 The home page shows the first four essays in collection order.
-Keep the newest editions first. The /consulting/ page lists all three services.
-Use the shared service data to keep fees and durations consistent.
+Keep the newest editions first. The /consulting/ page lists five services.
+The first two cover enterprise AI. Use /consulting/ as their source in the agent profile.
+The other three services have individual pages.
+Use the shared service data for descriptions and timelines. The consulting page lists email as the only contact option. It omits prices and detail links.
 The home page keeps the #work-with-me link for older references.
 
 ## Changelog
+
+- 2026-12-20 — Add AI strategy and deployment to the consulting page and the agent profile. No ADR applies.
 
 - 2026-12-20 — Add consulting discovery and the latest essays. No ADR applies.
 

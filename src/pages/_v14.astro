@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
-import { profile } from '../data/profile';
+import { book, profile } from '../data/profile';
 
 const products = [
   {
@@ -247,7 +247,7 @@ const services = [
             </h2>
           </div>
           <div class="book-copy">
-            <p class="book-stats">1,600+ pages · 190+ problems · Python/C++/SQL</p>
+            <p class="book-stats">{book.stats} · Python/C++/SQL</p>
             <p>
               From mathematical foundations to production-grade quant systems.
             </p>

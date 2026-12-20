@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
-import { profile } from '../data/profile';
+import { book, profile } from '../data/profile';
 
 const layers = [
   { name: 'Data', focus: 'Data quality and access', detail: 'Market and fundamental data, consistent contracts and validation at the boundary.', tags: 'Data pipelines · APIs · MCP' },
@@ -17,7 +17,7 @@ const projects = [
   { name: 'Agents', area: 'Applied AI', detail: 'Controlled financial tools with OAuth, scoped access and MCP.', href: 'https://agents.quantjourney.cloud/' },
 ];
 const writing = [
-  { title: 'Quant Interviews', type: 'Book', text: '1,600+ pages. 190+ problems. From mathematical foundations to Python, C++ and SQL.', href: 'https://quant-interviews.quantjourney.cloud' },
+  { title: 'Quant Interviews', type: 'Book', text: `${book.stats}. From mathematical foundations to Python, C++ and SQL.`, href: book.url },
   { title: 'Quant Blog', type: 'Research notes', text: '200+ posts on quantitative research, markets, investment infrastructure and applied AI.', href: 'https://quantjourney.substack.com' },
   { title: 'GitHub', type: 'Code', text: 'Public repositories, working examples and release history.', href: 'https://github.com/jpolec' },
 ];

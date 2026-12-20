@@ -24,8 +24,10 @@ test('discovery files identify the same person, companies and source pages', () 
     assert.ok(!text.includes('#what-i-build'));
   }
   for(const id of ['projects','published-title','work-with-me']) assert.ok(read('index.html').includes('id="'+id+'"'));
-  assert.equal(agent.advisory.length,3);
-  for(const service of agent.advisory){
+  assert.equal(agent.advisory.length,5);
+  const dedicated=agent.advisory.filter(s=>s.url!==agent.sources.consulting);
+  assert.equal(dedicated.length,3);
+  for(const service of dedicated){
     const data=graph(read(service.url.slice(site.length)+'index.html'));
     assert.equal(data.provider['@id'],identity);
     assert.equal(data.url,service.url);
@@ -62,12 +64,23 @@ test('homepage previews the newest essays and links to the full consulting compa
     assert.ok(home.includes('href="'+new URL(essay.url).pathname+'"'));
   assert.match(home,/href="\/consulting\/"/);
   assert.doesNotMatch(home,/class="service-row"/);
-  assert.equal((consulting.match(/class="service-row"/g) || []).length,3);
-  for (const service of advisory) {
+  assert.equal((consulting.match(/class="service-row"/g) || []).length,5);
+  assert.deepEqual(advisory.slice(0,2).map(s=>s.name),[
+    'AI Strategy & Investment Review', 'Enterprise AI Architecture & Deployment',
+  ]);
+  assert.deepEqual(graph(consulting).itemListElement.map(s=>s.name),advisory.map(s=>s.name));
+  const headings=[...consulting.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(m=>m[1].replaceAll('&amp;', '&'));
+  assert.deepEqual(headings.map(h=>h.trim()),advisory.map(s=>s.name));
+  for (const service of advisory.slice(0,2)) assert.equal(service.url,sources.consulting);
+  for (const service of advisory.slice(2)) {
     const path=new URL(service.url).pathname;
-    assert.ok(consulting.includes('href="'+path+'"'));
+    assert.ok(consulting.includes(service.name));
+    assert.ok(!consulting.includes('href="'+path+'"'));
     assert.ok(read(path.slice(1)+'index.html').includes('href="/consulting/"'));
   }
+  assert.doesNotMatch(consulting, /full scope|\$[0-9]|\bfees?\b|calendly/i);
+  assert.equal((consulting.match(/href="mailto:/g) || []).length,1);
+  assert.doesNotMatch(home,/Compare services, timing and fees/);
   for (const file of ['sitemap.xml','llms.txt','llms-full.txt'])
     assert.ok(read(file).includes(sources.consulting));
 });

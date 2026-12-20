@@ -1,5 +1,5 @@
 import { agentProfile, profile } from '../../data/profile';
-import { services } from '../../data/v15-services';
+import { consultingServices } from '../../data/v15-services';
 import { articles, collection, published } from '../../data/publications';
 
 export const prerender = true;
@@ -10,9 +10,9 @@ export function GET() {
     publications: articles.map(({title, description, url, edition}) => ({
       title, description, url, edition, author: profile.personId, datePublished: published,
     })),
-    advisory: services.map(s => ({
+    advisory: consultingServices.map(s => ({
       name: s.title, description: s.description, deliverable: s.deliverable,
-      url: profile.canonicalUrl + 'services/' + s.slug + '/',
+      url: profile.canonicalUrl + ('slug' in s ? 'services/' + s.slug + '/' : 'consulting/'),
     })),
     sources: {
       consulting: profile.canonicalUrl + 'consulting/',
