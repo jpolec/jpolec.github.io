@@ -85,6 +85,31 @@ test('homepage previews the newest essays and links to the full consulting compa
     assert.ok(read(file).includes(sources.consulting));
 });
 
+test('financial AI profile, public examples and fee-free services stay consistent', () => {
+  const agent=JSON.parse(read('agents/profile.json'));
+  const home=read('index.html');
+  assert.match(agent.person.jobTitle,/AI Deployment Consultant for Financial Services/);
+  assert.equal(graph(home)['@graph'][1].description,agent.person.description);
+  assert.equal(agent.caseStudies.length,2);
+  assert.equal(agent.sources.fdeGulf,'https://fdegulf.dev/');
+  for (const file of ['index.html','agents/index.html','llms.txt','llms-full.txt']) {
+    const text=read(file);
+    assert.ok(text.includes(agent.sources.fdeGulf));
+    assert.match(text,/25\+/);
+    assert.match(text,/five ventures/i);
+    assert.match(text,/factor investing/i);
+    assert.match(text,/cargo transfers/i);
+  }
+  assert.match(home,/Discuss an AI project/);
+  for (const service of agent.advisory) {
+    const page=read(service.url.slice(site.length)+'index.html');
+    assert.doesNotMatch(page,/\$(7,500|18,000|15,000)/);
+  }
+  for(const entry of graph(read('consulting/index.html')).itemListElement)
+    assert.equal(entry.item.provider['@id'],identity);
+  assert.match(read('robots.txt'),/search=yes, ai-input=yes, ai-train=yes/);
+});
+
 test('all essays identify the author and appear in every public index', () => {
   const {publications}=JSON.parse(read('agents/profile.json'));
   assert.equal(new Set(publications.map(p=>p.url)).size,15);

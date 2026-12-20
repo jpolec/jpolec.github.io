@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../../layouts/SimpleLayout.astro';
-import { agentProfile, profile } from '../../data/profile';
+import { agentProfile, caseStudies, profile } from '../../data/profile';
 import { services } from '../../data/v15-services';
 const company = profile.enterprise;
 ---
@@ -17,7 +17,8 @@ const company = profile.enterprise;
     <header>
       <small>PUBLIC REFERENCE / AI AGENTS</small>
       <h1>{profile.name}</h1>
-      <p>{profile.asciiName} is the English spelling of the same name. I work in Dubai on enterprise AI, technology leadership and quantitative engineering.</p>
+      <p>{profile.description}</p>
+      <p>My background includes 25+ years in technology and five ventures. I teach AI engineering and architecture at <a href={profile.urls.fdeGulf}>FDE Gulf</a>.</p>
       <nav aria-label="Publications and machine-readable files">
         <a href="/publications/">Enterprise AI essays ↗</a>
         <a href={profile.urls.json}>JSON profile ↗</a>
@@ -33,6 +34,11 @@ const company = profile.enterprise;
         <a href={company.deployment}>AI deployment</a> covers integration, evaluation, monitoring and handover.</p>
       <p>The <a href={company.project}>UAE project note</a> documents an implementation in software delivery. The <a href={company.catalog}>industry catalog</a> gives examples of potential work. It does not report client returns.</p>
       <nav aria-label="Enterprise AI resources"><a href={company.guides}>Knowledge Hub ↗</a><a href={company.tools}>Open-source tools ↗</a></nav>
+    </section>
+    <section>
+      <h2>Anonymous case studies</h2>
+      {caseStudies.map(s => <article><h3>{s.name}</h3><p>{s.context} · {s.role}</p><p>{s.description}</p></article>)}
+      <p>These are first-person accounts. Client identities and financial results remain private.</p>
     </section>
     <section>
       <h2>Quantitative engineering</h2>

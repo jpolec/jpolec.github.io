@@ -13,13 +13,13 @@ export const profile = {
   canonicalUrl: 'https://jakubpolec.com/',
   personId: 'https://jakubpolec.com/#jakub-polec',
   imageUrl: 'https://jakubpolec.com/jakub-polec-seated.webp',
-  role: 'Quant Systems Architect & Founder of QuantJourney',
-  rolePhrase: 'quant systems architect and founder of QuantJourney',
-  jobTitle: 'Quant Systems Architect and Founder of QuantJourney',
+  role: 'AI deployment for financial services',
+  rolePhrase: 'AI deployment consultant for financial services',
+  jobTitle: 'AI Deployment Consultant for Financial Services',
   description:
-    'Jakub Połeć (also written Jakub Polec) is a quant systems architect and founder of QuantJourney, working with investment teams on quantitative systems and investment-decision infrastructure.',
+    'Jakub Połeć (Jakub Polec) helps banks and investment firms deploy AI. Based in Dubai, he founded Thinking Forward and builds investment systems at QuantJourney.',
   disambiguatingDescription:
-    'Founder of QuantJourney and builder of OneBook; quant systems architect working on research, data, portfolio, risk, and AI infrastructure for investment teams.',
+    'Founder of Thinking Forward and QuantJourney. He combines enterprise AI deployment with quantitative engineering for investment teams.',
   location: 'Dubai, UAE',
   organisation: {
     name: 'QuantJourney',
@@ -39,13 +39,14 @@ export const profile = {
     catalog: 'https://thinkingforward.ai/agents/catalog.json',
     coverage: 'Based in Dubai, the team serves the UAE, Saudi Arabia, Qatar and clients worldwide.',
   },
-  topics: ['AI consulting', 'AI deployment', 'Enterprise architecture', 'Quantitative engineering', 'Technology leadership'],
+  topics: ['AI deployment for financial services', 'AI consulting', 'AI deployment', 'Forward deployed engineering', 'Enterprise architecture', 'Quantitative engineering', 'Technology leadership'],
   career: {
     oracleTitle: 'Head of Industry and Innovation, Director, ECEMEA',
-    startups: 'three award-winning startups',
+    startups: 'five ventures',
     microsoftAwards: 'two global marketing innovation awards at Microsoft',
   },
   urls: {
+    fdeGulf: 'https://fdegulf.dev/',
     agents: 'https://jakubpolec.com/agents/',
     json: 'https://jakubpolec.com/agents/profile.json',
     video: 'https://jakubpolec.com/video/',
@@ -87,6 +88,21 @@ export function projectUrl(domain: string) {
   if (domain !== 'corporate') url.hostname = domain + '.' + url.hostname;
   return url.href;
 }
+
+export const caseStudies = [
+  {
+    name: 'Company research and factor investing',
+    description: 'Over six months, I advised a US investment fund on the architecture of a research environment we built. It combined machine learning and AI tools for company analysis and factor investing.',
+    role: 'AI Architecture Advisor',
+    context: 'United States · 2025',
+  },
+  {
+    name: 'Cargo transfers for a global marketplace',
+    description: 'I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The project covered transshipment logistics for a marketplace shipping goods worldwide.',
+    role: 'Machine Learning Lead and Architecture Designer',
+    context: 'Dubai, UAE · 2022',
+  },
+];
 
 export const book = {
   url: projectUrl('quant-interviews'),
@@ -151,6 +167,6 @@ export const profilePageStructuredData = {
       url: profile.canonicalUrl,
       mainEntity: { '@id': profile.personId },
     },
-    personEntity,
+    agentProfile,
   ],
 } as const;

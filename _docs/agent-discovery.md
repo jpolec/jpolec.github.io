@@ -28,7 +28,14 @@ The other three services have individual pages.
 Use the shared service data for descriptions and timelines. The consulting page lists email as the only contact option. It omits prices and detail links.
 The home page keeps the #work-with-me link for older references.
 
+Use the same AI deployment description on the home page and in the agent profile.
+The two anonymous project accounts come from Jakub. Do not assign results to them without evidence.
+The public service pages omit prices. The site permits search, live answers and model training.
+Check the public robots.txt after each change to the domain policy.
+
 ## Changelog
+
+- 2026-12-20 — Align the public identity, FDE Gulf, case studies and crawler preferences. No ADR applies.
 
 - 2026-12-20 — Add AI strategy and deployment to the consulting page and the agent profile. No ADR applies.
 
