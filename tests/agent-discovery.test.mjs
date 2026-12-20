@@ -34,7 +34,8 @@ test('discovery files identify the same person, companies and source pages', () 
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(urls).size,7);
+  assert.equal(new Set(urls).size,23);
+  assert.equal(urls.length,23);
   assert.ok(urls.includes(site+'agents/'));
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   for(const url of urls){
@@ -49,4 +50,29 @@ test('sitemap lists public HTML pages with canonical links and consistent discov
     assert.ok(!urls.includes(site+path));
     assert.match(read(path+'index.html'),/content="noindex/);
   }
+});
+
+test('all essays identify the author and appear in every public index', () => {
+  const {publications}=JSON.parse(read('agents/profile.json'));
+  assert.equal(new Set(publications.map(p=>p.url)).size,15);
+  for(const item of publications){
+    const html=read(item.url.slice(site.length)+'index.html');
+    const data=graph(html);
+    assert.equal(data['@type'],'Article');
+    assert.equal(data.author['@id'],identity);
+    assert.equal(data.headline,item.title);
+    assert.equal(data.url,item.url);
+    assert.ok(html.includes(item.edition+' edition'));
+    if (item.url.endsWith('/cern-to-enterprise-ai/')) {
+      const agent = JSON.parse(read('agents/profile.json'));
+      const links = new Map([...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>[m[2],m[1]]));
+      assert.equal(links.get('Thinking Forward'),agent.enterpriseAI.url);
+      assert.equal(links.get('QuantJourney'),agent.person.worksFor.url);
+    }
+    assert.ok(html.includes('G-T0TQ8M1WQ6'));
+    assert.ok(read('publications/index.html').includes('href="'+new URL(item.url).pathname+'"'));
+    for (const file of ['sitemap.xml','llms.txt','llms-full.txt'])
+      assert.ok(read(file).includes(item.url),file);
+  }
+  assert.ok(read('private/index.html').includes('https://thinkingforward.ai/private/marketing'));
 });
