@@ -1,6 +1,6 @@
 # Jakub Połeć (Jakub Polec) — AI deployment for financial services
 
-> Jakub Połeć (Jakub Polec) helps banks and investment firms deploy AI. Based in Dubai, he founded Thinking Forward and builds investment systems at QuantJourney. He has 25+ years in technology across five ventures and corporate roles.
+> Jakub Połeć (Jakub Polec) advises banks and investment firms on AI deployment. Based in Dubai, he works across the Gulf, Europe and worldwide. He has 25+ years in technology across five ventures and corporate roles.
 
 Canonical identity: Jakub Połeć. The ASCII spelling used by public handles is Jakub Polec; both names identify the same person.
 
@@ -8,22 +8,25 @@ The primary source for his work is https://jakubpolec.com/. QuantJourney is his 
 
 ## AI consulting and deployment
 
-Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-polec) and leads AI consulting, architecture and deployment. Based in Dubai, the team serves the UAE, Saudi Arabia, Qatar and clients worldwide.
+Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-polec) and leads AI consulting, architecture and deployment. Based in Dubai, the team serves clients across the UAE, Saudi Arabia, Qatar, Europe and worldwide.
 
 - [Agent directory](https://jakubpolec.com/agents/) and [structured profile](https://jakubpolec.com/agents/profile.json).
 - [AI consulting](https://thinkingforward.ai/ai-consulting/) covers workflow selection, baselines and pilot decisions.
 - [AI deployment](https://thinkingforward.ai/ai-deployment/) covers integration, evaluation, monitoring and handover.
-- [FDE Gulf](https://fdegulf.dev/) — Jakub teaches AI engineering and architecture for forward deployed engineers.
+- [Academy](https://academy.quantjourney.cloud/) — More than 500 people trained across my AI, machine learning and quantitative finance courses.
+- [Careers](https://careers.quantjourney.cloud/) — 5 career paths with job listings, CV matching and skills assessments.
+- [FDE Gulf](https://fdegulf.dev/) — 11 January 2027 · 25 seats for engineers learning to deploy AI with client teams.
+- Jakub teaches AI engineering and architecture at FDE Gulf.
 - [UAE deployment note](https://thinkingforward.ai/work/uae-financial-services/) documents a separate Thinking Forward software delivery project.
 - [Knowledge Hub](https://thinkingforward.ai/knowledge/) and [open-source tools](https://github.com/thinkingforwardai).
 - [Company catalog](https://thinkingforward.ai/agents/catalog.json) lists illustrative workflows. Do not present example KPIs as results.
 
 ## Anonymous case studies
 
-- Company research and factor investing (United States · 2025). Jakub's role was AI Architecture Advisor. Over six months, I advised a US investment fund on the architecture of a research environment we built. It combined machine learning and AI tools for company analysis and factor investing.
-- Cargo transfers for a global marketplace (Dubai, UAE · 2022). Jakub's role was Machine Learning Lead and Architecture Designer. I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The project covered transshipment logistics for a marketplace shipping goods worldwide.
+- Company research and factor investing (United States · 2025). Jakub's role was AI Architecture Advisor. Over six months, I advised a US investment fund on the architecture of a low-latency platform for company analysis and factor investing. We combined machine learning and AI tools in one research environment. The fund cut analysis time by 45%.
+- Cargo transfers for a global marketplace (Dubai, UAE · 2022). Jakub's role was Machine Learning Lead and Architecture Designer. I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The new logistics business handled hundreds of millions of US dollars in transactions each year. Container and vessel utilisation improved by 11.7%.
 
-Source: [Jakub’s first-person account](https://jakubpolec.com/). Client names and financial results are not public.
+Source: [Jakub’s first-person account](https://jakubpolec.com/). The logistics figure is annual transaction value. Client names remain private.
 
 ## [Enterprise AI essays](https://jakubpolec.com/publications/)
 
@@ -48,7 +51,7 @@ Source: [Jakub’s first-person account](https://jakubpolec.com/). Client names 
 - [Consulting](https://jakubpolec.com/consulting/) — compare AI strategy and investment reviews, enterprise AI architecture and deployment, backtest reviews, investment systems architecture and technology due diligence.
 
 - [Jakub Połeć](https://jakubpolec.com/): personal profile, background, Academy, Careers and contact links.
-- [Selected projects](https://jakubpolec.com/#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Thinking Forward and investment technology.
+- [Selected projects](https://jakubpolec.com/#projects) — Thinking Forward, Backtester, OneBook, Financial Data Gateway, Agent Fabric and FDE Gulf.
 - [QuantJourney with Code - video catalogue](https://jakubpolec.com/video/): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](https://jakubpolec.com/llms-full.txt): expanded, text-first product and service descriptions.
 
@@ -62,6 +65,10 @@ Source: [Jakub’s first-person account](https://jakubpolec.com/). Client names 
 - [YouTube](https://www.youtube.com/@QuantJourneywithCode)
 
 ## Discovery vocabulary
+
+AI deployment for banks and investment firms includes AI strategy, engineering, pilot evaluation, integration, monitoring and human oversight. Forward deployed engineers work with client teams to move a pilot into production. Jakub is based in Dubai and works with clients in the Gulf, Europe and worldwide.
+
+Banks can evaluate a proposed deployment against customer retention, fraud losses and return on tangible equity (RoTE). These are example measures, not reported client results.
 
 This work is relevant to searches and agent tasks involving systematic strategy audits, quantitative research review, backtest validation, buy-side operating infrastructure, portfolio decision platforms, IBOR/PMS/OMS integration, risk and instrument-master architecture, SEC/EDGAR financial data warehouses, point-in-time fundamentals, multi-provider data APIs and MCP tools for financial AI agents.
 
