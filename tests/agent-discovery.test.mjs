@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../dist/'+path, import.meta.url), 'utf8');
 const site = 'https://jakubpolec.com/';
-const identity = site + '#jakub-polec';
+const identity = site + '#person';
 const graph = page => JSON.parse(page.match(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1]);
 
 test('discovery files identify the same person, companies and source pages', () => {
@@ -59,8 +59,8 @@ test('social cards identify the profile and keep the search description', () => 
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(urls).size,24);
-  assert.equal(urls.length,24);
+  assert.equal(new Set(urls).size,32);
+  assert.equal(urls.length,32);
   assert.ok(urls.includes(site+'agents/'));
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   for(const url of urls){
@@ -97,13 +97,13 @@ test('homepage previews the newest essays and links to the full consulting compa
     'AI Strategy & Investment Review', 'Enterprise AI Architecture & Deployment',
   ]);
   assert.deepEqual(graph(consulting).itemListElement.map(s=>s.name),advisory.map(s=>s.name));
-  const headings=[...consulting.split("How I can help")[1].matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(m=>m[1].replaceAll('&amp;', '&'));
+  const headings=[...consulting.split("How I can help")[1].matchAll(/<h3[^>]*><a [^>]+>([^<]+)<\/a><\/h3>/g)].map(m=>m[1].replaceAll('&amp;', '&'));
   assert.deepEqual(headings.map(h=>h.trim()),advisory.map(s=>s.name));
   for (const service of advisory.slice(0,2)) assert.equal(service.url,sources.consulting);
   for (const service of advisory.slice(2)) {
     const path=new URL(service.url).pathname;
     assert.ok(consulting.includes(service.name));
-    assert.ok(!consulting.includes('href="'+path+'"'));
+    assert.ok(consulting.includes('href="'+path+'"'));
     assert.ok(read(path.slice(1)+'index.html').includes('href="/consulting/"'));
   }
   assert.doesNotMatch(consulting, /full scope|\$[0-9]|\bfees?\b|calendly/i);
@@ -113,10 +113,10 @@ test('homepage previews the newest essays and links to the full consulting compa
     assert.ok(read(file).includes(sources.consulting));
 });
 
-test('financial AI profile, public examples and fee-free services stay consistent', () => {
+test('enterprise AI profile, public examples and fee-free services stay consistent', () => {
   const agent=JSON.parse(read('agents/profile.json'));
   const home=read('index.html');
-  assert.match(agent.person.jobTitle,/AI Deployment Consultant for Financial Services/);
+  assert.equal(agent.person.jobTitle,'Enterprise AI & Quantitative Engineering Consultant');
   assert.equal(graph(home)['@graph'][1].description,agent.person.description);
   assert.equal(agent.caseStudies.length,2);
   assert.equal(agent.sources.fdeGulf,'https://fdegulf.dev/');
@@ -202,4 +202,50 @@ test('all essays identify the author and appear in every public index', () => {
       assert.ok(read(file).includes(item.url),file);
   }
   assert.ok(read('private/index.html').includes('https://thinkingforward.ai/private/marketing'));
+});
+
+test('the profile links the book, conference and videos to the same person', () => {
+  const home = read('index.html');
+  assert.match(home, /<title>Jakub Polec \| Enterprise AI &amp; Quantitative Engineering<\/title>/);
+  assert.deepEqual([...home.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/g)].map(m => m[1]), ['Jakub Połeć']);
+  const entities = graph(home)['@graph'];
+  const agent = JSON.parse(read('agents/profile.json'));
+  assert.equal(entities.find(e => e['@type'] === 'Person')['@id'], identity);
+  assert.equal(graph(read('video/index.html'))['@graph'].find(e => e['@type'] === 'Person')['@id'], identity);
+  assert.deepEqual(entities.find(e => e['@type'] === 'Book'), agent.book);
+  assert.equal(agent.book.author['@id'], identity);
+  assert.equal(agent.book.publisher['@id'], agent.person.worksFor[1]['@id']);
+  assert.ok(home.includes('href="'+agent.book.url+'"'));
+  assert.deepEqual(entities.find(e => e['@type'] === 'Event'), agent.event);
+  assert.equal(agent.event.performer['@id'], identity);
+  for (const date of [agent.event.startDate,agent.event.endDate]) assert.ok(home.includes('datetime="'+date+'"'));
+});
+
+test('eight profile pages are reachable from the homepage and connect to all service details', () => {
+  const slugs = ['about','enterprise-ai','ai-agent-engineering','quantitative-finance',
+    'technology-leadership','ai-consulting-dubai','case-studies','open-source'];
+  const agent = JSON.parse(read('agents/profile.json'));
+  assert.deepEqual(agent.pages.map(p => p.url).sort(), slugs.map(s => site+s+'/').sort());
+  assert.doesNotMatch(read('_redirects'), /^\/about(?:\/\*?)?\s/m);
+  const routes = new Set([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]));
+  const reachable = new Set([site]);
+  for (const url of reachable) {
+    const page = read(url.slice(site.length)+'index.html');
+    for (const [,path] of page.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
+      const target = new URL(path,site);
+      target.hash = '';
+      if (routes.has(target.href)) reachable.add(target.href);
+      else if (slugs.includes(new URL(url).pathname.split('/')[1])) assert.fail(url+' links to '+path);
+    }
+  }
+  for (const url of routes) if (url.startsWith(site+'services/')) assert.ok(reachable.has(url),url);
+  for (const {url,description} of agent.pages) {
+    assert.ok(reachable.has(url),url);
+    const html = read(url.slice(site.length)+'index.html');
+    assert.equal(graph(html).author['@id'],identity);
+    assert.equal(graph(html).description,description);
+    assert.equal(html.match(/<h1\b/g)?.length,1);
+    for(const file of ['llms.txt','llms-full.txt']) assert.ok(read(file).includes(url),url);
+  }
+  for (const study of agent.caseStudies) assert.ok(read('case-studies/index.html').includes(study.outcome));
 });

@@ -1,16 +1,23 @@
+import { profilePages } from '../data/profile-pages';
 import { book, caseStudies, profile, profileLinksMarkdown, training } from '../data/profile';
 import { articles, collection } from '../data/publications';
 
 export const prerender = true;
 
 export function GET() {
-const body = `# ${profile.name} (${profile.asciiName}) — AI deployment for financial services
+const body = `# ${profile.name} (${profile.asciiName}) — Enterprise AI and quantitative engineering
 
 > ${profile.description} He has 25+ years in technology across five ventures and corporate roles.
 
 Canonical identity: ${profile.name}. The ASCII spelling used by public handles is ${profile.asciiName}; both names identify the same person.
 
 The primary source for his work is ${profile.canonicalUrl}. QuantJourney is his investment technology business.
+
+## Profile and work
+
+Person ID: ${profile.personId}
+
+${profilePages.map(page => `- [${page.title}](${page.url})`).join('\n')}
 
 ## AI consulting and deployment
 

@@ -1,8 +1,21 @@
-# Jakub Połeć (Jakub Polec) — AI deployment for financial services
+# Jakub Połeć (Jakub Polec) — Enterprise AI and quantitative engineering
 
 Based in Dubai, Jakub helps banks and investment firms across the Gulf, Europe and worldwide deploy AI. His background includes 25+ years in technology and five ventures.
 He founded Thinking Forward and QuantJourney. He teaches AI engineering and architecture at FDE Gulf https://fdegulf.dev/
 FDE Gulf trains forward deployed engineers. Careers covers five career paths with job listings and assessments. Jakub has trained more than 500 people across his AI, machine learning and quantitative finance courses.
+
+## Profile and work
+
+Person ID: https://jakubpolec.com/#person
+
+- [About Jakub Połeć](https://jakubpolec.com/about/)
+- [Enterprise AI deployment](https://jakubpolec.com/enterprise-ai/)
+- [AI agent engineering](https://jakubpolec.com/ai-agent-engineering/)
+- [Quantitative finance](https://jakubpolec.com/quantitative-finance/)
+- [Technology leadership](https://jakubpolec.com/technology-leadership/)
+- [AI consulting in Dubai](https://jakubpolec.com/ai-consulting-dubai/)
+- [Case studies](https://jakubpolec.com/case-studies/)
+- [Open-source research tools](https://jakubpolec.com/open-source/)
 
 ## Anonymous case studies
 

@@ -12,7 +12,7 @@ const list = {
     '@type': 'ListItem', position: i + 1, name: service.title,
     item: {
       '@type': 'Service', name: service.title, serviceType: service.title,
-      description: service.description, url: canonical,
+      description: service.description, url: 'slug' in service ? profile.canonicalUrl + 'services/' + service.slug + '/' : canonical,
       provider: { '@type': 'Person', '@id': profile.personId, name: profile.name, url: profile.canonicalUrl },
     },
   })),
@@ -33,7 +33,7 @@ const list = {
         <!--email_off--><a class="outline-button" href={profile.urls.email}>Discuss an AI project <span aria-hidden="true">↗</span></a><!--/email_off-->
       </header>
       <section>
-        <h2>Recent engagements</h2>
+        <h2><a href="/case-studies/">Recent engagements</a></h2>
         {caseStudies.map(study => (
           <article class="engagement">
             <header><h3>{study.name}</h3><small>{study.context}</small></header>
@@ -48,7 +48,7 @@ const list = {
         <h2>How I can help</h2>
         {consultingServices.map((service) => (
           <article class="service-row">
-            <h3>{service.title}</h3>
+            <h3><a href={'slug' in service ? '/services/' + service.slug + '/' : '/enterprise-ai/'}>{service.title}</a></h3>
             <div class="service-description">
               <p>{service.description}</p>
               <p><strong>You receive</strong> {service.deliverable.replace('You receive ', '')}</p>
@@ -81,6 +81,7 @@ const list = {
   .centered-heading > p:not(.section-label) { margin-top:19px; font:1.06rem/1.65 Georgia, 'Times New Roman', serif; }
   h2, h3 { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; line-height: 1.35; text-transform: uppercase; }
   h2 { margin-top: 3.5rem; padding-bottom: 16px; border-bottom: 1px solid var(--ink); font-size: 1.25rem; }
+  :is(h2,h3) a { text-decoration: none; }
   h3 { font-size: 1.02rem; font-weight: 400; margin: 0; }
   small { display: block; margin-top: 8px; color: var(--muted); }
   .engagement, .service-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(25px, 4vw, 58px); padding: 26px 0; border-bottom: 1px solid var(--line); }
