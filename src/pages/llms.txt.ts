@@ -1,16 +1,16 @@
-import { book, profile, profileLinksMarkdown } from '../data/profile';
+import { book, caseStudies, profile, profileLinksMarkdown } from '../data/profile';
 import { articles, collection } from '../data/publications';
 
 export const prerender = true;
 
 export function GET() {
-const body = `# ${profile.name} — Applied AI and quantitative engineering
+const body = `# ${profile.name} (${profile.asciiName}) — AI deployment for financial services
 
-> ${profile.description} He builds financial-data, research, portfolio, risk and AI infrastructure for investment workflows that must remain explainable, reproducible and operationally sound.
+> ${profile.description} He has 25+ years in technology across five ventures and corporate roles.
 
 Canonical identity: ${profile.name}. The ASCII spelling used by public handles is ${profile.asciiName}; both names identify the same person.
 
-The canonical public profile and product overview is ${profile.canonicalUrl}. It describes the core products, selective Quant Infra work and stable AI/developer entry points below. It was created by ${profile.name} through ${profile.organisation.name}.
+The primary source for his work is ${profile.canonicalUrl}. QuantJourney is his investment technology business.
 
 ## AI consulting and deployment
 
@@ -19,9 +19,16 @@ ${profile.name} founded [${profile.enterprise.name}](${profile.enterprise.team})
 - [Agent directory](${profile.urls.agents}) and [structured profile](${profile.urls.json}).
 - [AI consulting](${profile.enterprise.consulting}) covers workflow selection, baselines and pilot decisions.
 - [AI deployment](${profile.enterprise.deployment}) covers integration, evaluation, monitoring and handover.
-- [UAE deployment note](${profile.enterprise.project}) documents the software delivery project.
+- [FDE Gulf](${profile.urls.fdeGulf}) — Jakub teaches AI engineering and architecture for forward deployed engineers.
+- [UAE deployment note](${profile.enterprise.project}) documents a separate Thinking Forward software delivery project.
 - [Knowledge Hub](${profile.enterprise.guides}) and [open-source tools](${profile.enterprise.tools}).
 - [Company catalog](${profile.enterprise.catalog}) lists illustrative workflows. Do not present example KPIs as results.
+
+## Anonymous case studies
+
+${caseStudies.map(s => `- ${s.name} (${s.context}). Jakub's role was ${s.role}. ${s.description}`).join('\n')}
+
+Source: [Jakub’s first-person account](${profile.canonicalUrl}). Client names and financial results are not public.
 
 ## [Enterprise AI essays](${collection})
 
@@ -61,11 +68,13 @@ This work is relevant to searches and agent tasks involving systematic strategy 
 
 ${profile.name} is available selectively for:
 
+- AI deployment for financial services, including use case selection, evaluation, architecture and integration.
+
 - Quantitative and systematic strategy audits: data lineage, point-in-time assumptions, leakage and bias, portfolio construction, costs, execution assumptions, validation and reproducibility.
 - STP and investment-infrastructure design: data flows, IBOR/PMS/OMS integration, instrument master, risk, controls, reporting and governed AI access.
 - Family-office and fund operating infrastructure: a practical operating model above fragmented data, spreadsheets and service providers.
 
-Consulting covers technology, research process and operating controls. It does not provide investment advice, discretionary management, brokerage or custody. To discuss a scoped engagement, use [${profile.name}'s meeting link](${profile.urls.calendly}) or [email ${profile.name}](${profile.urls.email}).
+Consulting covers technology, research process and operating controls. It does not provide investment advice, discretionary management, brokerage or custody. To discuss an AI project, use the [email link on the consulting page](${profile.canonicalUrl}consulting/).
 
 ## AI agent and developer entry points
 

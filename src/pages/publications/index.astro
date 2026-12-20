@@ -5,6 +5,11 @@ import { profile } from '../../data/profile';
 ---
 <SimpleLayout title="Enterprise AI essays | Jakub Polec" canonical={collection}
   description="Jakub Połeć on AI deployment, architecture, engineering and evaluation, from financial research to production workflows in Dubai and Saudi Arabia.">
+  <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CollectionPage', url: collection,
+    name: 'Enterprise AI essays', author: { '@type': 'Person', '@id': profile.personId, name: profile.name },
+    hasPart: articles.map(a => ({ '@type': 'Article', headline: a.title, url: a.url })),
+  }).replace(/</g, '\\u003c')} />
   <main>
     <a href="/">← {profile.name}</a>
     <header>

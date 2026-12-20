@@ -10,12 +10,16 @@ const list = {
   url: canonical,
   itemListElement: consultingServices.map((service, i) => ({
     '@type': 'ListItem', position: i + 1, name: service.title,
-    item: { '@type': 'Service', name: service.title, description: service.description },
+    item: {
+      '@type': 'Service', name: service.title, serviceType: service.title,
+      description: service.description, url: canonical,
+      provider: { '@type': 'Person', '@id': profile.personId, name: profile.name, url: profile.canonicalUrl },
+    },
   })),
 };
 ---
 <SimpleLayout title={title + ' | Jakub Polec'}
-  description="Explore Jakub Połeć’s enterprise AI strategy and deployment services, backtest reviews, investment systems architecture and technology due diligence."
+  description="Jakub Połeć advises banks and investment firms on AI deployment, architecture and investment systems. Discuss an AI project or an independent review."
   canonical={canonical}>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(list).replace(/</g,'\\u003c')}></script>
   <main>

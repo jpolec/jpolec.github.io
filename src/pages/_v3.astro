@@ -140,7 +140,7 @@ const selectedPosts = [
       </header>
       <div class="service-table">
         <div class="table-head" aria-hidden="true">
-          <span>Engagement</span><span>Scope and output</span><span>Timing / fee</span>
+          <span>Engagement</span><span>Scope and output</span><span>Timing</span>
         </div>
         {services.map((service) => (
           <article class="service-row">
@@ -152,7 +152,6 @@ const selectedPosts = [
             </div>
             <div class="service-scope">
               <span>{service.duration}</span>
-              <strong>{service.fee}</strong>
               {service.note && <small>{service.note}</small>}
             </div>
           </article>

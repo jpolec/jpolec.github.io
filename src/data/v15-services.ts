@@ -17,7 +17,6 @@ export const services = [
       "Capacity: the AUM at which the result stops holding."
     ],
     "note": "",
-    "fee": "$7,500"
   },
   {
     "title": "Investment systems architecture",
@@ -36,7 +35,6 @@ export const services = [
       "Build, buy, or replace, with the cost and risk of each stated explicitly rather than implied."
     ],
     "note": "Longer delivery engagements by agreement.",
-    "fee": "$18,000"
   },
   {
     "title": "Quant and investment technology due diligence",
@@ -55,7 +53,6 @@ export const services = [
       "Extension cost: what the next major feature actually requires."
     ],
     "note": "",
-    "fee": "$15,000"
   }
 ];
 
