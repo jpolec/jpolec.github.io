@@ -101,6 +101,11 @@ test('financial AI profile, public examples and fee-free services stay consisten
     assert.match(text,/cargo transfers/i);
   }
   assert.match(home,/Discuss an AI project/);
+  for (const tag of ['og:image','twitter:image']) {
+    const image=home.match(new RegExp(tag+'" content="([^"]+)"'))[1];
+    assert.equal(new URL(image).pathname,'/og-v15.png');
+    assert.ok(new URL(image).searchParams.get('v'));
+  }
   for (const service of agent.advisory) {
     const page=read(service.url.slice(site.length)+'index.html');
     assert.doesNotMatch(page,/\$(7,500|18,000|15,000)/);
