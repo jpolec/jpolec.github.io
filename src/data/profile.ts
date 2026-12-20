@@ -121,6 +121,14 @@ export const profileLinksMarkdown = profile.socialProfiles
   .map((socialProfile) => `- [${socialProfile.label}](${socialProfile.href})`)
   .join('\n');
 
+const thinkingForward = {
+  '@type': 'Organization',
+  '@id': profile.enterprise.id,
+  name: profile.enterprise.name,
+  url: profile.enterprise.url,
+  founder: { '@id': profile.personId },
+} as const;
+
 const personEntity = {
   '@type': 'Person',
   '@id': profile.personId,
@@ -137,25 +145,19 @@ const personEntity = {
     '@type': 'Place',
     name: profile.location,
   },
-  worksFor: {
+  worksFor: [thinkingForward, {
     '@id': profile.organisation.id,
     '@type': 'Organization',
     name: profile.organisation.name,
     url: profile.organisation.url,
-  },
+  }],
   knowsAbout: profile.topics,
   sameAs: [...profile.socialProfiles.map(p => p.href), profile.enterprise.team],
 } as const;
 
 export const agentProfile = {
   ...personEntity,
-  affiliation: {
-    '@type': 'Organization',
-    '@id': profile.enterprise.id,
-    name: profile.enterprise.name,
-    url: profile.enterprise.url,
-    founder: { '@id': profile.personId },
-  },
+  affiliation: thinkingForward,
 } as const;
 
 export const personStructuredData = {

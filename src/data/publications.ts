@@ -1,7 +1,7 @@
 import { profile } from './profile';
 
 export const collection = profile.canonicalUrl + 'publications/';
-export const published = '2026-12-20';
+const editionFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 export const articles = [
   {
     "slug": "agent-context-cost",
@@ -33,7 +33,7 @@ export const articles = [
     ],
     "exercise": "Record the input size for every call in a run. Plot it against the step number. If it rises steadily, estimate how much you would save by retrieving earlier evidence on demand.",
     "chapter": "2.2",
-    "edition": "Dec 2026"
+    "datePublished": "2026-12"
   },
   {
     "slug": "agent-reliability",
@@ -65,7 +65,7 @@ export const articles = [
     ],
     "exercise": "Pick a repeated task. Estimate the error rate before and after review, then compare the predicted clean-report rate with the observed one. Investigate the gap.",
     "chapter": "1.6",
-    "edition": "Dec 2026"
+    "datePublished": "2026-12"
   },
   {
     "slug": "agent-loop",
@@ -96,7 +96,7 @@ export const articles = [
     ],
     "exercise": "Create two otherwise identical cases. Revoke approval in one, then give both agents the same summary. Confirm that only the authorised case can reach the sender.",
     "chapter": "1.2",
-    "edition": "Nov 2026"
+    "datePublished": "2026-11"
   },
   {
     "slug": "ai-deployment",
@@ -128,7 +128,7 @@ export const articles = [
     "exercise": "Disconnect the model during the rehearsal. If an operator cannot find every open invoice and continue from the right revision, keep the release in shadow mode.",
     "label": "Thinking Forward · AI deployment",
     "source": "https://thinkingforward.ai/ai-deployment/",
-    "edition": "Nov 2026"
+    "datePublished": "2026-11"
   },
   {
     "slug": "enterprise-ai-architecture",
@@ -160,7 +160,7 @@ export const articles = [
     "exercise": "Trace a delayed, duplicated and withdrawn request through both drawings. Keep the design only if the final business record is unambiguous in each case.",
     "label": "NIST · AI Risk Management Framework",
     "source": "https://www.nist.gov/itl/ai-risk-management-framework",
-    "edition": "Oct 2026"
+    "datePublished": "2026-10"
   },
   {
     "slug": "ai-consulting-vs-engineering",
@@ -193,7 +193,7 @@ export const articles = [
     "exercise": "Ask what you could take to another supplier tomorrow. Look for an evidence-backed decision, a reproducible implementation, or both, and price each separately.",
     "label": "Thinking Forward · AI consulting",
     "source": "https://thinkingforward.ai/ai-consulting/",
-    "edition": "Oct 2026"
+    "datePublished": "2026-10"
   },
   {
     "slug": "before-spending-1m-on-ai",
@@ -226,7 +226,7 @@ export const articles = [
     "exercise": "Name the evidence that would cancel the next payment. If nobody can name it, the proposed stages provide little protection.",
     "label": "Thinking Forward · AI ROI calculator",
     "source": "https://github.com/thinkingforwardai/ai-roi-calculator",
-    "edition": "Sep 2026"
+    "datePublished": "2026-09"
   },
   {
     "slug": "ai-agents-financial-institutions",
@@ -259,7 +259,7 @@ export const articles = [
     "exercise": "Keep publication under analyst control. Compare the draft with the signed report and investigate omissions before expanding the agent’s permissions.",
     "label": "Thinking Forward · UAE financial services project",
     "source": "https://thinkingforward.ai/work/uae-financial-services/",
-    "edition": "Sep 2026"
+    "datePublished": "2026-09"
   },
   {
     "slug": "multi-agent-financial-systems",
@@ -292,7 +292,7 @@ export const articles = [
     "exercise": "Remove one agent and repeat the hardest case. Keep that role only if you can explain which error returned or which task became harder for the analyst.",
     "label": "My original FinanceGPT article on Medium",
     "source": "https://medium.com/@jpolec_72972/financegpt-a-practical-multi-agent-system-for-financial-analysis-0a39c77048fc",
-    "edition": "Aug 2026"
+    "datePublished": "2026-08"
   },
   {
     "slug": "forward-deployed-engineers",
@@ -325,7 +325,7 @@ export const articles = [
     "exercise": "Before the engineer leaves, give the next shift a new exception. Watch whether they can recognise it, recover the original evidence and resolve it without calling the engineer.",
     "label": "Thinking Forward · Deployment practice",
     "source": "https://thinkingforward.ai/ai-deployment/",
-    "edition": "Aug 2026"
+    "datePublished": "2026-08"
   },
   {
     "slug": "evaluate-ai-agents",
@@ -358,7 +358,7 @@ export const articles = [
     "exercise": "Save the smallest case that reproduces a failure. Add it to the release checks, with the expected action and a named person who can resolve disagreements.",
     "label": "Anthropic · Building effective agents",
     "source": "https://www.anthropic.com/engineering/building-effective-agents",
-    "edition": "Jul 2026"
+    "datePublished": "2026-07"
   },
   {
     "slug": "hidden-costs-of-enterprise-ai",
@@ -391,7 +391,7 @@ export const articles = [
     "exercise": "Find the case where retries became more expensive than manual review. Use it to propose a stopping rule and test that rule against the next sample.",
     "label": "Thinking Forward · ROI calculator",
     "source": "https://github.com/thinkingforwardai/ai-roi-calculator",
-    "edition": "Jul 2026"
+    "datePublished": "2026-07"
   },
   {
     "slug": "ai-deployment-dubai-saudi-arabia",
@@ -424,7 +424,7 @@ export const articles = [
     "exercise": "Ask both owners to demonstrate how they would withdraw a bad record and restore the previous process. Capture their answers in separate release notes.",
     "label": "Thinking Forward · Published UAE delivery note",
     "source": "https://thinkingforward.ai/work/uae-financial-services/",
-    "edition": "Jun 2026"
+    "datePublished": "2026-06"
   },
   {
     "slug": "quantitative-finance-ai-reliability",
@@ -457,7 +457,7 @@ export const articles = [
     "exercise": "Pick a past answer and reconstruct its evidence as of the decision time. If you cannot, label the evaluation as a test against today’s archive.",
     "label": "Selected Research · Backtest reliability",
     "source": "https://jakubpolec.com/#published-title",
-    "edition": "May 2026"
+    "datePublished": "2026-05"
   },
   {
     "slug": "cern-to-enterprise-ai",
@@ -490,6 +490,10 @@ export const articles = [
     "exercise": "For the next demonstration, bring the original evidence alongside the answer. Give the audience enough information to challenge the result themselves.",
     "label": "My background and selected projects",
     "source": "https://jakubpolec.com/#projects",
-    "edition": "Apr 2026"
+    "datePublished": "2026-04"
   }
-].map(article => ({ ...article, url: collection + article.slug + '/' }));
+].map(article => ({
+  ...article,
+  edition: editionFormat.format(new Date(article.datePublished)),
+  url: collection + article.slug + '/',
+}));
