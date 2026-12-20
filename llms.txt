@@ -1,10 +1,23 @@
-# Jakub Połeć (Jakub Polec) — AI deployment for financial services
+# Jakub Połeć (Jakub Polec) — Enterprise AI and quantitative engineering
 
-> Jakub Połeć (Jakub Polec) advises banks and investment firms on AI deployment. Based in Dubai, he works across the Gulf, Europe and worldwide. He has 25+ years in technology across five ventures and corporate roles.
+> Jakub Połeć (Jakub Polec) advises on enterprise AI deployment, systems architecture, quantitative engineering and technology leadership in Dubai, Europe and worldwide. He has 25+ years in technology across five ventures and corporate roles.
 
 Canonical identity: Jakub Połeć. The ASCII spelling used by public handles is Jakub Polec; both names identify the same person.
 
 The primary source for his work is https://jakubpolec.com/. QuantJourney is his investment technology business.
+
+## Profile and work
+
+Person ID: https://jakubpolec.com/#person
+
+- [About Jakub Połeć](https://jakubpolec.com/about/)
+- [Enterprise AI deployment](https://jakubpolec.com/enterprise-ai/)
+- [AI agent engineering](https://jakubpolec.com/ai-agent-engineering/)
+- [Quantitative finance](https://jakubpolec.com/quantitative-finance/)
+- [Technology leadership](https://jakubpolec.com/technology-leadership/)
+- [AI consulting in Dubai](https://jakubpolec.com/ai-consulting-dubai/)
+- [Case studies](https://jakubpolec.com/case-studies/)
+- [Open-source research tools](https://jakubpolec.com/open-source/)
 
 ## AI consulting and deployment
 
