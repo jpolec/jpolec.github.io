@@ -17,6 +17,24 @@ Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-
 - [Knowledge Hub](https://thinkingforward.ai/knowledge/) and [open-source tools](https://github.com/thinkingforwardai).
 - [Company catalog](https://thinkingforward.ai/agents/catalog.json) lists illustrative workflows. Do not present example KPIs as results.
 
+## [Enterprise AI essays](https://jakubpolec.com/publications/)
+
+- [Why Long Agent Runs Get Expensive](https://jakubpolec.com/publications/agent-context-cost/)
+- [How Reliable Is a Twenty-Step Agent?](https://jakubpolec.com/publications/agent-reliability/)
+- [What an AI Agent Can See](https://jakubpolec.com/publications/agent-loop/)
+- [Why Enterprise AI Pilots Stall Before Production](https://jakubpolec.com/publications/ai-deployment/)
+- [How I Think About Enterprise AI Architecture](https://jakubpolec.com/publications/enterprise-ai-architecture/)
+- [The Difference Between AI Consulting and AI Engineering](https://jakubpolec.com/publications/ai-consulting-vs-engineering/)
+- [What I Would Check Before Spending $1M on AI](https://jakubpolec.com/publications/before-spending-1m-on-ai/)
+- [Building AI Agents for Financial Institutions](https://jakubpolec.com/publications/ai-agents-financial-institutions/)
+- [What I Learned Building Multi-Agent Financial Systems](https://jakubpolec.com/publications/multi-agent-financial-systems/)
+- [Why Forward Deployed Engineers Matter](https://jakubpolec.com/publications/forward-deployed-engineers/)
+- [How to Evaluate an AI Agent Before Production](https://jakubpolec.com/publications/evaluate-ai-agents/)
+- [The Hidden Costs of Enterprise AI](https://jakubpolec.com/publications/hidden-costs-of-enterprise-ai/)
+- [Deploying Enterprise AI in Dubai and Saudi Arabia](https://jakubpolec.com/publications/ai-deployment-dubai-saudi-arabia/)
+- [What Quantitative Finance Can Teach Us About AI Reliability](https://jakubpolec.com/publications/quantitative-finance-ai-reliability/)
+- [From CERN to Enterprise AI — My Engineering Journey](https://jakubpolec.com/publications/cern-to-enterprise-ai/)
+
 ## Canonical public profile
 
 - [Jakub Połeć](https://jakubpolec.com/): personal profile, background and meeting contact.
