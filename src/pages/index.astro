@@ -1,7 +1,7 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import { profilePageStructuredData } from '../data/profile';
-import { services } from '../data/v15-services';
+import { articles } from '../data/publications';
 
 const situations = [
   {
@@ -68,7 +68,7 @@ const selectedPosts = [
       <h1>Jakub Połeć</h1>
       <p class="profile-discipline">Applied AI / Technology leadership / Quantitative engineering</p>
       <nav aria-label="Work and contact">
-        <a href="#projects">Projects</a><a href="#published-title">Research</a><a href="#work-with-me">Advisory</a>
+        <a href="#projects">Projects</a><a href="#published-title">Research</a><a href="/consulting/">Consulting</a>
         <a href="https://calendly.com/jpolec/30min" target="_blank" rel="noopener">Book a call</a>
         <!--email_off--><a href="mailto:jakub@quantjourney.pro">Email</a><!--/email_off-->
         <a href="https://linkedin.com/in/jakubpolec" target="_blank" rel="noopener">LinkedIn</a>
@@ -149,7 +149,7 @@ const selectedPosts = [
     <section class="large-section published-section" aria-labelledby="published-title">
       <header class="centered-heading compact-heading">
         <p class="section-label">Published work</p>
-        <h2 id="published-title">Book and selected research</h2>
+        <h2 id="published-title">Book, essays and selected research</h2>
       </header>
       <div class="book-feature">
         <div class="book-image" aria-label="Quant Interviews volumes">
@@ -165,10 +165,23 @@ const selectedPosts = [
       </div>
 
       <div class="research-heading">
-        <div>
-          <h3>Selected Research</h3>
-          <a class="outline-button" href="/publications/">Read my Enterprise AI essays →</a>
-        </div>
+        <h3>Latest essays</h3>
+        <p>I write about the decisions behind enterprise AI systems. Each essay ends with an exercise you can use in a design review.</p>
+      </div>
+      <div class="research-grid">
+        {articles.slice(0, 4).map((article) => (
+          <a href={new URL(article.url).pathname}>
+            <span class="section-label">{article.edition} · {article.topic}</span>
+            <h3>{article.title}</h3>
+            <p>{article.description}</p>
+            <span class="read-link">Read essay <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="more-link"><a href="/publications/">All {articles.length} essays <span aria-hidden="true">→</span></a></p>
+
+      <div class="research-heading">
+        <h3>Selected Research</h3>
         <p>I have published 250+ articles covering investment strategies, alpha research, backtesting, portfolio construction, risk, data engineering, execution, and applied AI.</p>
       </div>
       <div class="research-grid">
@@ -185,31 +198,12 @@ const selectedPosts = [
     </section>
 
     <section id="work-with-me" class="large-section services-section" aria-labelledby="services-title">
-      <header class="centered-heading">
-        <p class="section-label">Advisory</p>
+      <header class="centered-heading compact-heading">
+        <p class="section-label">Consulting</p>
         <h2 id="services-title">Independent review, architecture and due diligence</h2>
-        <p>I take a small number of engagements at a time. Each one is fixed-scope, written up, and delivered on a date agreed in advance.</p>
-        <p>Recent work spans quantitative research, investment systems and technology review for buy-side firms across the US, India, Japan and the Middle East.</p>
+        <p>I review trading strategies and backtests, design investment systems and assess technology for investment firms. Each engagement has a defined scope, a written outcome and an agreed delivery date.</p>
+        <a class="outline-button" href="/consulting/">Compare services, timing and fees →</a>
       </header>
-      <div class="service-table">
-        <div class="table-head" aria-hidden="true">
-          <span>Engagement</span><span>Scope and output</span><span>Timing / fee</span>
-        </div>
-        {services.map((service) => (
-          <article class="service-row">
-            <h3>{service.title}</h3>
-            <div class="service-description">
-              <p>{service.description}</p>
-              <p><strong>You receive:</strong> {service.deliverable.replace('You receive ', '')}</p>
-              <a href={`/services/${service.slug}/`}>Full scope <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="service-scope">
-              <span>{service.duration}</span>
-              <strong>{service.fee}</strong>
-            </div>
-          </article>
-        ))}
-      </div>
     </section>
 
     <section class="personal-section" aria-labelledby="personal-title">
@@ -316,18 +310,7 @@ const selectedPosts = [
   .centered-heading > p:not(.section-label) { margin-top: 19px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.06rem; line-height: 1.65; }
   .compact-heading { margin-bottom: 46px; }
 
-  .table-head, .service-row { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(340px, 1.45fr) minmax(130px, .45fr); gap: clamp(25px, 4vw, 58px); }
-  .table-head { padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
-  .service-row { padding: 29px 0; border-bottom: 1px solid var(--line); }
-  .service-row:last-child { border-bottom: 0; }
-  .service-row h3 { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 1.02rem; font-weight: 400; line-height: 1.4; text-transform: uppercase; }
-  .service-description p { font-family: Georgia, 'Times New Roman', serif; font-size: .98rem; line-height: 1.62; }
-  .service-description p + p { margin-top: 13px; }
-  .service-description strong { color: var(--ink); }
-  .service-description a { display: inline-block; margin-top: 15px; color: var(--ink); font-size: .8rem; }
-  .service-scope { display: flex; flex-direction: column; gap: 7px; font-size: .84rem; }
-  .service-scope strong { font-weight: 600; }
-  .service-note { margin-top: 18px !important; color: var(--muted); font-size: .76rem; text-align: right; }
+  .services-section .centered-heading { margin-bottom: 0; }
 
   .product-head, .product-row { display: grid; grid-template-columns: minmax(180px, .75fr) minmax(360px, 1.6fr) 40px; gap: 32px; }
   .product-head { padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -388,10 +371,7 @@ const selectedPosts = [
     .proof-band > div { padding: 20px 12px; }
     .proof-band > div:nth-child(3) { border-top: 1px solid var(--line); border-left: 0; }
     .proof-band > div:nth-child(4) { border-top: 1px solid var(--line); }
-    .table-head, .product-head { display: none; }
-    .service-row { grid-template-columns: 1fr; gap: 20px; }
-    .service-scope { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
-    .service-scope small { flex-basis: 100%; }
+    .product-head { display: none; }
     .product-row { grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr) 20px; gap: 18px; }
     .book-image { min-height: 390px; border-right: 0; border-bottom: 1px solid var(--line); }
     .research-heading { grid-template-columns: 1fr; gap: 20px; }

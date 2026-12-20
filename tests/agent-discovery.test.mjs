@@ -34,8 +34,8 @@ test('discovery files identify the same person, companies and source pages', () 
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(urls).size,23);
-  assert.equal(urls.length,23);
+  assert.equal(new Set(urls).size,24);
+  assert.equal(urls.length,24);
   assert.ok(urls.includes(site+'agents/'));
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   for(const url of urls){
@@ -50,6 +50,26 @@ test('sitemap lists public HTML pages with canonical links and consistent discov
     assert.ok(!urls.includes(site+path));
     assert.match(read(path+'index.html'),/content="noindex/);
   }
+});
+
+test('homepage previews the newest essays and links to the full consulting comparison', () => {
+  const {publications, advisory, sources}=JSON.parse(read('agents/profile.json'));
+  const home=read('index.html');
+  const consulting=read('consulting/index.html');
+  assert.equal(sources.consulting,site+'consulting/');
+  assert.equal((home.match(/href="\/publications\/[^"]+\/"/g) || []).length,4);
+  for (const essay of publications.slice(0,4))
+    assert.ok(home.includes('href="'+new URL(essay.url).pathname+'"'));
+  assert.match(home,/href="\/consulting\/"/);
+  assert.doesNotMatch(home,/class="service-row"/);
+  assert.equal((consulting.match(/class="service-row"/g) || []).length,3);
+  for (const service of advisory) {
+    const path=new URL(service.url).pathname;
+    assert.ok(consulting.includes('href="'+path+'"'));
+    assert.ok(read(path.slice(1)+'index.html').includes('href="/consulting/"'));
+  }
+  for (const file of ['sitemap.xml','llms.txt','llms-full.txt'])
+    assert.ok(read(file).includes(sources.consulting));
 });
 
 test('all essays identify the author and appear in every public index', () => {

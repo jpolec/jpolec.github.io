@@ -52,7 +52,7 @@ const howItWorks = [
     <main class="editorial-detail">
       <nav class="editorial-nav" aria-label="Back to profile">
         <a href={profileHref}>← Jakub Połeć</a>
-        <span>Independent review / Full scope</span>
+        {isPreview ? <span>Independent review / Full scope</span> : <a href="/consulting/">All consulting services</a>}
       </nav>
 
       <header class="editorial-hero">
