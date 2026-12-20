@@ -55,9 +55,6 @@ const howItWorks = [
         <p class="editorial-label">Engagement</p>
         <h1>{service.title}</h1>
         <p>{detail.positioning}</p>
-        <div class="editorial-terms">
-          <span><small>Timing</small>{service.duration}</span>
-        </div>
       </header>
 
       <section class="editorial-block how-block" aria-labelledby="how-title">
@@ -131,7 +128,6 @@ const howItWorks = [
       <section class="editorial-closing" aria-labelledby="editorial-engagement-title">
         <p class="editorial-label">Engagement</p>
         <h2 id="editorial-engagement-title">Start with the decision you need to make.</h2>
-        <p>{service.duration}. Email me to agree on the scope and timing.</p>
         <div>
           <!--email_off--><a href="mailto:jakub@quantjourney.pro">Email me</a><!--/email_off-->
         </div>
@@ -179,7 +175,6 @@ const howItWorks = [
       <section class="section" aria-labelledby="engagement-title">
         <h2 id="engagement-title">Engagement</h2>
         <div>
-          <p class="terms">{service.duration}.</p>
           <div class="actions">
             <!--email_off--><a class="button secondary" href="mailto:jakub@quantjourney.pro">Email me</a><!--/email_off-->
           </div>
@@ -206,7 +201,6 @@ const howItWorks = [
   .deliverables { margin: 0; padding-left: 20px; }
   .deliverables li { padding-left: 5px; }
   .deliverables li + li { margin-top: 12px; }
-  .terms { margin-bottom: 5px; font-weight: 500; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
   .button { display: inline-flex; gap: 10px; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; font-size: .94rem; line-height: 1.5; }
   .button:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -291,9 +285,6 @@ const howItWorks = [
     font-size: clamp(1.12rem, 1.8vw, 1.4rem);
     line-height: 1.65;
   }
-  .editorial-terms { display: grid; grid-template-columns: 140px 160px; gap: 22px; align-items: end; width: fit-content; margin-top: 42px; }
-  .editorial-terms > span { color: var(--editorial-ink); font-size: .9rem; }
-  .editorial-terms small { display: block; margin-bottom: 7px; color: var(--editorial-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; }
 
   .editorial-block { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.5fr); gap: clamp(40px, 8vw, 110px); padding: clamp(60px, 8vw, 100px) 0; }
   .editorial-block > header h2 { margin-top: 17px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: clamp(1.5rem, 2.8vw, 2.35rem); font-weight: 400; line-height: 1.25; letter-spacing: .025em; text-transform: uppercase; }
@@ -330,7 +321,6 @@ const howItWorks = [
   @media (max-width: 800px) {
     .editorial-detail { width: min(680px, calc(100% - 34px)); padding-top: 18px; }
     .editorial-hero { padding-top: 62px; }
-    .editorial-terms { grid-template-columns: 1fr 1fr; width: 100%; }
     .editorial-block { grid-template-columns: 1fr; gap: 34px; }
     .how-steps { grid-template-columns: 1fr; }
     .how-steps article { min-height: 0; padding: 20px 4px 25px; }
@@ -342,7 +332,6 @@ const howItWorks = [
     .editorial-nav span { display: none; }
     .editorial-hero h1 { font-size: clamp(2.25rem, 13vw, 3.8rem); }
     .editorial-hero > p:not(.editorial-label) { font-size: 1.06rem; }
-    .editorial-terms { gap: 22px 14px; }
     .editorial-block { padding: 62px 0; }
     .editorial-block > header h2 { font-size: 1.65rem; }
   }

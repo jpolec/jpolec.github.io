@@ -21,11 +21,12 @@ Keep the sitemap and full text index in sync when the collection changes.
 The /private/ shortcut opens the protected marketing dashboard on the company domain.
 The personal site contains no dashboard data or login details.
 
-The home page shows the first four essays in collection order.
-Keep the newest editions first. The /consulting/ page lists five services.
+The home page shows the first four essays under Latest Posts. The case studies link to /consulting/ in the agent profile.
+Keep the newest editions first. The /consulting/ page lists two recent engagements and three services.
 The first two cover enterprise AI. Use /consulting/ as their source in the agent profile.
-The other three services have individual pages.
-Use the shared service data for descriptions and timelines. The consulting page lists email as the only contact option. It omits prices and detail links.
+The strategy review has its own page. Keep all three existing service URLs available.
+Use the shared service descriptions. The consulting page uses email for contact. Omit prices, delivery estimates and detail links.
+Keep the book first in the last work list. Use the same three training links as the agent profile.
 The home page keeps the #work-with-me link for older references.
 
 Use the same AI deployment description on the home page and in the agent profile.
@@ -35,6 +36,10 @@ The public service pages omit prices. The site permits search, live answers and 
 Check the public robots.txt after each change to the domain policy.
 
 ## Changelog
+
+- 2026-12-20 — Show OneBook first. Keep both project results on Consulting and in the agent directory. No ADR applies.
+
+- 2026-12-20 — Group training with the book and show three consulting services without delivery estimates. No ADR applies.
 
 - 2026-12-20 — Align the public identity, FDE Gulf, case studies and crawler preferences. No ADR applies.
 

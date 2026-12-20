@@ -1,24 +1,20 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
-import { book, caseStudies, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
+import { book, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
 import { articles } from '../data/publications';
 
 const situations = [
   {
-    title: 'Decide which AI project to fund first',
-    text: 'I help leadership teams compare expected benefits, costs and risks, then define what a pilot must prove before they invest further.',
+    title: 'Choose which AI project to fund',
+    text: 'I compare the likely savings, costs and risks, then define what the pilot must prove to justify further investment.',
   },
   {
-    title: 'Challenge a backtest before committing capital',
-    text: 'I check what the strategy could have known at the time and whether its edge survives realistic trading costs.',
+    title: 'Test a strategy before committing capital',
+    text: 'I review the backtest for hidden bias and check whether the strategy still earns a return after realistic trading costs.',
   },
   {
-    title: 'Find out why portfolio numbers disagree',
-    text: 'I trace a position from trade to risk report to find where the systems diverge and how to reconcile them.',
-  },
-  {
-    title: 'Choose what to build, buy or replace',
-    text: 'I compare the cost, integration work and operating risks of keeping a platform, replacing it or building in-house.',
+    title: 'Design enterprise AI and quant architecture',
+    text: 'I design the architecture, select platforms and help teams decide what to build, buy or reuse.',
   },
 ];
 
@@ -27,12 +23,12 @@ const xProfile = profile.socialProfiles.find(link => link.label === 'X / Twitter
 
 
 const featured = [
+  { title: 'OneBook', href: projectUrl('onebook'), detail: 'A PMS and IBOR for buy-side teams at hedge funds, asset managers and family offices.', link: 'Platform', domain: 'onebook' },
   { title: profile.enterprise.name, href: profile.enterprise.url, detail: 'Enterprise AI consulting, agent evaluation and production deployment.', link: 'Company' },
   { title: 'Backtester', href: projectUrl('backtester'), detail: 'An open-source Python engine for testing strategies with realistic trading costs.', link: 'Engine', domain: 'backtester' },
-  { title: 'OneBook', href: projectUrl('onebook'), detail: 'A PMS and IBOR for buy-side teams at hedge funds, asset managers and family offices.', link: 'Platform', domain: 'onebook' },
   { title: 'Financial Data Gateway', href: projectUrl('api'), detail: 'Market data, fundamentals and economic series via REST, Python and MCP.', link: 'Gateway', domain: 'api' },
+  { title: 'FDE Gulf', href: profile.urls.fdeGulf, detail: 'Training for forward deployed engineers, from the first client meeting to project handover.', link: 'Programme' },
   { title: 'Agent Fabric', href: projectUrl('agents'), detail: 'Controlled access to financial tools for AI assistants through MCP and OAuth.', link: 'Architecture' },
-  { title: 'FDE Gulf', href: profile.urls.fdeGulf, detail: 'Forward deployed engineers take an AI project from the first client call to handover. 11 January 2027 · 25 seats.', link: 'Programme' },
 ];
 const selectedPosts = [
   {
@@ -70,7 +66,11 @@ const selectedPosts = [
   <main class="editorial-shell">
     <header class="profile-header">
       <h1>Jakub Połeć</h1>
-      <p class="profile-discipline">AI deployment for financial services / Quantitative engineering</p>
+      <p class="profile-discipline">
+        <span>AI enterprise deployments</span> <span aria-hidden="true">/</span>
+        <span>Value generation</span> <span aria-hidden="true">/</span>
+        <span>Quantitative engineering</span>
+      </p>
       <nav aria-label="Work and contact">
         <div class="work-links">
           <a href="#projects">Projects</a>
@@ -124,7 +124,7 @@ const selectedPosts = [
         <img src="/jakub-polec-seated.webp" alt="Portrait of Jakub Połeć" width="600" height="750" loading="eager" decoding="async" />
       </figure>
       <div class="statement">
-        <blockquote>I help banks and investment firms deploy AI. We measure its impact on customer retention, fraud losses or return on tangible equity (RoTE).</blockquote>
+        <blockquote>I build enterprise AI systems and quantitative investment platforms. I help companies decide where AI creates value and how to deploy it.</blockquote>
         <!--email_off--><a class="outline-button" href={profile.urls.email}>Discuss an AI project <span aria-hidden="true">↗</span></a><!--/email_off-->
       </div>
     </section>
@@ -134,7 +134,7 @@ const selectedPosts = [
         <p class="section-label">Background</p>
         <p>My 25+ years in technology include senior innovation and leadership roles at Microsoft and Oracle. Across five ventures, I’ve combined hands-on engineering with building and leading teams.</p>
         <p>My background is in physics at the University of Warsaw, the University of Amsterdam and CERN. In 2007, I founded an AI company focused on machine learning and natural language processing.</p>
-        <p>I founded <a href={profile.enterprise.url}>{profile.enterprise.name}</a> in Dubai. We work with financial services teams to select a workflow, test AI on real cases and deploy it in their existing systems.</p>
+        <p>Today, I lead <a href={profile.enterprise.url}>{profile.enterprise.name}</a>, a boutique AI consultancy focused on enterprise AI strategy, engineering and deployment. We help organisations identify valuable use cases and take AI systems from pilot to production.</p>
         <p>I also build investment systems at <a href={profile.organisation.url}>{profile.organisation.name}</a>, develop open-source research tools and write about quantitative finance.</p>
       </article>
       <article>
@@ -147,18 +147,9 @@ const selectedPosts = [
             </div>
           ))}
         </div>
-        <p class="small-note">Based in Dubai, UAE. I work with clients across the Gulf, Europe and worldwide.</p>
+        <p class="small-note">Based in Dubai, UAE.</p>
       </article>
     </section>
-
-    <section class="proof-band" aria-label="Selected experience">
-      <div><strong>25+ yrs</strong><span>in technology</span></div>
-      <div><strong>5+ yrs</strong><span>quant &amp; investment systems</span></div>
-      <div><strong>100+</strong><span>paying API &amp; infrastructure customers</span></div>
-      <div><strong>5</strong><span>ventures</span></div>
-    </section>
-
-    <p class="experience-source"><a href={profile.socialProfiles.find(link => link.label === 'LinkedIn')?.href}>View my career history ↗</a></p>
 
     <section class="recent-talk" aria-labelledby="recent-talks-title">
       <figure>
@@ -169,19 +160,6 @@ const selectedPosts = [
         <h3>Investor EQD — Abu Dhabi</h3>
         <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
         <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
-      </div>
-    </section>
-
-    <section class="work-section" aria-label="Case studies">
-      <header class="work-heading"><h2>Case studies</h2></header>
-      <div class="work-list">
-        {caseStudies.map(study => (
-          <article>
-            <h3>{study.name}</h3>
-            <p><strong>{study.outcome}</strong> {study.description}</p>
-            <div class="case-role">{study.role}<br /><span>{study.context}</span></div>
-          </article>
-        ))}
       </div>
     </section>
 
@@ -213,6 +191,12 @@ const selectedPosts = [
                   <circle cx="49" cy="21" fill="#A6D0BE" r="2.7"></circle>
                 </svg>
               )}
+              {project.href === profile.urls.fdeGulf && (
+                <svg class="brand-icon" aria-hidden="true" focusable="false" viewBox="0 0 30 26" fill="currentColor">
+                  <path d="M13 1h5L5 25H0z" />
+                  <path d="M24 1h5L16 25h-5z" />
+                </svg>
+              )}
               {project.domain === 'onebook' && (
                 <span class="brand-icon" aria-hidden="true"><i></i><i></i></span>
               )}
@@ -235,30 +219,17 @@ const selectedPosts = [
       </div>
     </section>
 
-
-    <section class="work-section training" aria-label="Training and talent pipeline">
-      <header class="work-heading"><h2>Training &amp; talent pipeline</h2></header>
-      <div class="work-list">
-        {training.map(item => (
-          <a href={item.href}>
-            <h3>{item.title} <span aria-hidden="true">↗</span></h3>
-            <p>{item.detail}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-
     <section class="work-section" aria-labelledby="published-title">
       <header class="work-heading">
-        <h2 id="published-title"><a href="/publications/">Latest Essays</a></h2>
-        <a class="more-link" href="/publications/">All Essays <span aria-hidden="true">→</span></a>
+        <h2 id="published-title"><a href="/publications/">Latest Posts</a></h2>
+        <a class="more-link" href="/publications/">All Posts <span aria-hidden="true">→</span></a>
       </header>
       <div class="work-list">
         {articles.slice(0, 4).map((article) => (
           <a href={new URL(article.url).pathname}>
             <h3>{article.title}</h3>
             <p>{article.description}</p>
-            <span class="read-link">Read essay <span aria-hidden="true">→</span></span>
+            <span class="read-link">Read post <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
@@ -280,9 +251,9 @@ const selectedPosts = [
       </div>
     </section>
 
-    <section class="work-section" aria-label="Books">
+    <section class="work-section training" aria-label="Trainings and Book">
       <header class="work-heading">
-        <h2>Books</h2>
+        <h2>Trainings &amp; Book</h2>
       </header>
       <div class="work-list">
         <a href={book.url} target="_blank" rel="noopener">
@@ -290,6 +261,13 @@ const selectedPosts = [
           <p>Two volumes on quantitative finance. {book.stats} with examples in Python, C++ and SQL.</p>
           <span class="read-link">Open the book <span aria-hidden="true">↗</span></span>
         </a>
+        {training.map(item => (
+          <a href={item.href}>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+            <span class="read-link">{item.link} <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
       </div>
     </section>
 
@@ -365,15 +343,15 @@ const selectedPosts = [
     .work-links a { font-size: clamp(.68rem, 3.2vw, .8rem); }
   }
 
-  .portrait-statement { display: grid; grid-template-columns: 42% 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .portrait-statement figure { height: clamp(360px, 40vw, 480px); border-right: 1px solid var(--line); padding: 12px 12px 12px 0; }
+  .portrait-statement { display: grid; grid-template-columns: 42% 1fr; }
+  .portrait-statement figure { height: clamp(360px, 40vw, 480px); padding: 12px 12px 12px 0; }
   .portrait-statement img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   .statement { display: grid; place-items: center; align-content: center; padding: clamp(30px, 4vw, 64px); text-align: center; }
   .statement blockquote { max-width: 520px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.3vw, 2rem); font-style: italic; line-height: 1.4; text-wrap: balance; }
 
-  .profile-columns { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .profile-columns { display: grid; grid-template-columns: 1fr 1fr; }
   .profile-columns > article { padding: 24px clamp(20px, 3.5vw, 48px) 46px 12px; }
-  .profile-columns > article + article { border-left: 1px solid var(--line); padding-right: 12px; padding-left: clamp(20px, 3.5vw, 48px); }
+  .profile-columns > article + article { padding-right: 12px; padding-left: clamp(20px, 3.5vw, 48px); }
   .profile-columns article > p:not(.section-label) { margin-top: 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem; line-height: 1.68; }
   .profile-columns article > .small-note { font-family: inherit !important; font-size: .82rem !important; }
   .situation-list > div { margin-top: 22px; }
@@ -381,17 +359,11 @@ const selectedPosts = [
   .situation-list p { margin-top: 7px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.04rem; line-height: 1.6; }
 
   .outline-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: 28px; border: 1px solid var(--ink); border-radius: 999px; padding: 10px 23px; color: var(--ink); font-size: .8rem; text-decoration: none; }
-  .statement .outline-button { gap: 8px; margin-top: 20px; }
+  .statement .outline-button { gap: 8px; margin-top: 30px; }
   .outline-button:is(:hover, :focus-visible) { background: #e1ebe4; }
 
-  .proof-band { display: grid; grid-template-columns: repeat(4, 1fr); padding: 32px 0 34px; }
-  .experience-source { padding: 0 0 26px; font-size: .82rem; text-align: center; }
-  .proof-band > div { padding: 0 24px; text-align: center; }
-  .proof-band > div + div { border-left: 1px solid var(--line); }
-  .proof-band strong { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 400; }
-  .proof-band span { display: block; max-width: 235px; margin: 7px auto 0; color: var(--muted); font-size: .76rem; line-height: 1.4; text-transform: uppercase; }
 
-  .recent-talk { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 55ch); justify-content: center; align-items: center; gap: clamp(24px, 4vw, 56px); border-block: 1px solid var(--line); padding: clamp(28px, 5vw, 60px) 0; }
+  .recent-talk { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 55ch); justify-content: center; align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(28px, 5vw, 60px) 0; }
   .recent-talk figure { width: min(100%, 320px); }
   .recent-talk img { display: block; width: 100%; height: auto; }
   .recent-talk h3 { margin-top: 12px; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.2 Georgia, serif; }
@@ -436,16 +408,6 @@ const selectedPosts = [
   }
   .work-list h3 { font: 400 1.19rem/1.32 Georgia, 'Times New Roman', serif; }
   .work-list p { font-size: .9rem; line-height: 1.55; }
-  .training.work-section { padding-top: 40px; }
-  .training .work-list > a { padding-block: 14px; }
-  .training .work-list p { grid-column: 2 / -1; }
-  .training h3 span { font-size: .85rem; }
-  @media (max-width: 820px) {
-    .training .work-list p { grid-column: 1; }
-  }
-  .work-list article p strong { display: block; color: var(--ink); margin-bottom: 5px; }
-  .case-role { color: var(--ink); font-size: .86rem; line-height: 1.5; }
-  .case-role span { color: var(--muted); font-size: .8rem; }
   #projects h3 { display: flex; align-items: center; gap: 10px; }
   .tf-dot-logo, .brand-icon { flex: 0 0 30px; width: 30px; height: 28px; }
   .tf-dot-logo { padding: 5px; background: #141a30; border-radius: 5px; }
@@ -454,7 +416,8 @@ const selectedPosts = [
   .brand-icon i { width: 11px; height: 25px; border: 1.5px solid currentColor; transform: skewY(-13deg); }
   .brand-icon i:last-child { transform: skewY(13deg); }
   .project-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; }
-  .project-links a, .read-link { font-size: .82rem; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .project-links a, .read-link { font-size: .82rem; white-space: nowrap; }
+  .profile-columns a, .project-links a { text-decoration: none; }
   .read-link { justify-self: end; }
   .project-links a::after { content: ''; position: absolute; inset: 0; }
   .work-list > :is(article, a):is(:hover, :focus-within) {
@@ -462,25 +425,23 @@ const selectedPosts = [
     color: var(--interactive-green);
     background-color: #e8eee61f;
   }
-  .more-link { font-size: .82rem; line-height: 1.6; }
+  .more-link { font-size: .82rem; line-height: 1.6; text-decoration: none; }
   @media (max-width: 820px) {
     .work-list > :is(article, a) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .project-links { justify-content: flex-start; gap: 10px 24px; }
-    .read-link { justify-self: start; }
+    .work-section:not(.training) .read-link { justify-self: start; }
     .read-link, .project-links { padding-block: 4px; }
   }
 
 
   @media (max-width: 820px) {
     .profile-header { padding: 30px 0 16px; }
+    .profile-discipline span { display: block; }
+    .profile-discipline [aria-hidden] { display: none; }
     .portrait-statement, .profile-columns { grid-template-columns: 1fr; }
-    .portrait-statement figure { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
+    .portrait-statement figure { padding-right: 0; }
     .portrait-statement img { width: min(86%, 410px); margin: 0 auto; }
-    .profile-columns > article + article { border-top: 1px solid var(--line); border-left: 0; padding-left: 12px; }
-    .proof-band { grid-template-columns: repeat(2, 1fr); }
-    .proof-band > div { padding: 20px 12px; }
-    .proof-band > div:nth-child(3) { border-top: 1px solid var(--line); border-left: 0; }
-    .proof-band > div:nth-child(4) { border-top: 1px solid var(--line); }
+    .profile-columns > article + article { padding-left: 12px; }
     .product-head { display: none; }
     .product-row { grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr) 20px; gap: 18px; }
   }
@@ -501,8 +462,7 @@ const selectedPosts = [
     .product-description { grid-column: 1 / -1; }
   }
   @media (max-width: 820px) and (max-height: 790px) {
-    .statement { order: -1; border-bottom: 1px solid var(--line); }
-    .portrait-statement figure { border-bottom: 0; }
+    .statement { order: -1; }
   }
   @media (max-width: 520px) and (max-height: 780px) {
     .profile-header { padding: 16px 0 8px; }

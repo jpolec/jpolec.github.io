@@ -29,7 +29,7 @@ const company = profile.enterprise;
     <section>
       <h2>Enterprise AI at Thinking Forward</h2>
       <p>I founded <a href={company.team}>{company.name}</a> and lead AI consulting, architecture and deployment. {company.coverage}</p>
-      <p>My <a href="/consulting/">consulting services</a> include AI strategy and investment reviews, enterprise AI architecture and deployment.</p>
+      <p>My <a href="/consulting/">consulting services</a> include AI strategy and investment reviews, enterprise AI architecture and deployment, and strategy and backtest reviews.</p>
       <p><a href={company.consulting}>AI consulting</a> helps teams choose a workflow and define a baseline.
         <a href={company.deployment}>AI deployment</a> covers integration, evaluation, monitoring and handover.</p>
       <p>The <a href={company.project}>UAE project note</a> documents an implementation in software delivery. The <a href={company.catalog}>industry catalog</a> gives examples of potential work. It does not report client returns.</p>
@@ -48,7 +48,8 @@ const company = profile.enterprise;
     <section>
       <h2>Quantitative engineering</h2>
       <p>I founded <a href={profile.organisation.url}>{profile.organisation.name}</a>. See my <a href="/#projects">selected projects</a>, <a href="/#published-title">published work</a> and <a href={profile.urls.video}>videos</a>.</p>
-      <p><a href="/consulting/">Consulting services, timelines and email contact</a></p>
+      <p><a href="/consulting/">Consulting services, recent engagements and email contact</a></p>
+      <h3>Technical reference pages</h3>
       <ul>{services.map(s => <li><a href={'/services/'+s.slug+'/'}>{s.title}</a></li>)}</ul>
       <p>These services cover technical reviews and architecture. I do not manage client capital or give investment advice.</p>
     </section>

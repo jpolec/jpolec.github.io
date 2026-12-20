@@ -2,21 +2,21 @@
 
 Based in Dubai, Jakub helps banks and investment firms across the Gulf, Europe and worldwide deploy AI. His background includes 25+ years in technology and five ventures.
 He founded Thinking Forward and QuantJourney. He teaches AI engineering and architecture at FDE Gulf https://fdegulf.dev/
-FDE Gulf trains forward deployed engineers. The 11 January 2027 cohort has 25 seats. Careers covers five career paths with job listings and assessments. Jakub has trained more than 500 people across his AI, machine learning and quantitative finance courses.
+FDE Gulf trains forward deployed engineers. Careers covers five career paths with job listings and assessments. Jakub has trained more than 500 people across his AI, machine learning and quantitative finance courses.
 
 ## Anonymous case studies
 
 - United States, 2025. As AI Architecture Advisor, Jakub spent six months advising a fund on a low-latency research platform for company analysis and factor investing. The fund cut analysis time by 45%.
 - Dubai, UAE, 2022. As Machine Learning Lead and Architecture Designer, Jakub worked on cargo transfers for a global marketplace. Container and vessel utilisation improved by 11.7%. The new logistics business handled hundreds of millions of US dollars in transactions each year.
 
-Source: Jakub’s account at https://jakubpolec.com/. The dollar figure refers to annual transaction value. Client names remain private.
+Source: Jakub’s account at https://jakubpolec.com/consulting/. The dollar figure refers to annual transaction value. Client names remain private.
 
-## Enterprise AI, investment systems and technology advisory
+## AI deployment and investment research
 
 Jakub reviews AI investments and helps teams plan enterprise AI architecture and deployment.
-He also reviews trading strategies, backtests, investment systems and technology providers.
+He also reviews trading strategies and backtests.
 
-See consulting services, deliverables, timelines and email contact at https://jakubpolec.com/consulting/
+See consulting services, recent engagements, deliverables and email contact at https://jakubpolec.com/consulting/
 
 ## Enterprise AI essays by Jakub Połeć
 

@@ -90,9 +90,9 @@ export function projectUrl(domain: string) {
 }
 
 export const training = [
-  { title: 'Academy', href: projectUrl('academy'), detail: 'More than 500 people trained across my AI, machine learning and quantitative finance courses.' },
-  { title: 'Careers', href: projectUrl('careers'), detail: '5 career paths with job listings, CV matching and skills assessments.' },
-  { title: 'FDE Gulf', href: profile.urls.fdeGulf, detail: '11 January 2027 · 25 seats for engineers learning to deploy AI with client teams.' },
+  { title: 'Academy', link: 'View courses', href: projectUrl('academy'), detail: 'More than 500 people trained across my AI, machine learning and quantitative finance courses.' },
+  { title: 'Careers', link: 'Browse jobs', href: projectUrl('careers'), detail: '5 career paths with job listings, CV matching and skills assessments.' },
+  { title: 'FDE Gulf', link: 'View programme', href: profile.urls.fdeGulf, detail: 'Engineers learn to design, test and deploy AI systems alongside client teams.' },
 ];
 
 export const caseStudies = [

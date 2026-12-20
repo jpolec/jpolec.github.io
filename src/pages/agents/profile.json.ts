@@ -8,7 +8,7 @@ export function GET() {
     person: { '@context': 'https://schema.org', ...agentProfile },
     enterpriseAI: profile.enterprise,
     training,
-    caseStudies: caseStudies.map(s => ({ ...s, source: profile.canonicalUrl, author: profile.personId })),
+    caseStudies: caseStudies.map(s => ({ ...s, source: profile.canonicalUrl + 'consulting/', author: profile.personId })),
     publications: articles.map(({title, description, url, edition}) => ({
       title, description, url, edition, author: profile.personId, datePublished: published,
     })),

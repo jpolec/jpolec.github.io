@@ -181,7 +181,6 @@ const selectedPosts = [
             <div class="service-copy">
               <p class="build-summary">{service.description}</p>
               <p class="build-summary">{service.deliverable}</p>
-              <p class="scope-line">{service.duration}. {service.note}</p>
               <a class="scope-link" href={`/_v15/${service.slug}/`}>Full scope <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -1035,7 +1034,6 @@ const selectedPosts = [
   .situations-section { margin-top: 26px; padding: 26px 0 4px; }
   .situations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding-top: 18px; }
   .situations p { margin: 0; font-size: 1rem; line-height: 1.62; }
-  .scope-line { margin: 20px 0 12px; font-size: .94rem; line-height: 1.6; }
   .scope-link { font-size: .94rem; text-underline-offset: 4px; }
   @media (max-width: 680px) {
     .situations { grid-template-columns: 1fr; gap: 18px; }
