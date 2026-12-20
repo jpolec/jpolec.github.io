@@ -61,7 +61,7 @@ export const profile = {
     },
     {
       label: 'X / Twitter',
-      href: 'https://twitter.com/jakubpolec',
+      href: 'https://x.com/jakubpolec',
     },
     {
       label: 'GitHub',
