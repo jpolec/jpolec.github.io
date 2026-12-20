@@ -36,6 +36,7 @@ const company = profile.enterprise;
     <section>
       <h2>Quantitative engineering</h2>
       <p>I founded <a href={profile.organisation.url}>{profile.organisation.name}</a>. See my <a href="/#projects">selected projects</a>, <a href="/#published-title">published work</a> and <a href={profile.urls.video}>videos</a>.</p>
+      <p><a href="/consulting/">Compare consulting services, timelines and fees</a></p>
       <ul>{services.map(s => <li><a href={'/services/'+s.slug+'/'}>{s.title}</a></li>)}</ul>
       <p>These services cover technical reviews and architecture. I do not manage client capital or give investment advice.</p>
     </section>

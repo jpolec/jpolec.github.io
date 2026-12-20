@@ -1,0 +1,91 @@
+---
+import SimpleLayout from '../layouts/SimpleLayout.astro';
+import { services } from '../data/v15-services';
+import { profile } from '../data/profile';
+const canonical = profile.canonicalUrl + 'consulting/';
+const list = {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  name: 'Quantitative finance and investment technology consulting',
+  url: canonical,
+  itemListElement: services.map((service, i) => ({
+    '@type': 'ListItem', position: i + 1, name: service.title,
+    url: profile.canonicalUrl + 'services/' + service.slug + '/',
+  })),
+};
+---
+<SimpleLayout title="Quantitative finance and investment technology consulting | Jakub Polec"
+  description="Compare Jakub Połeć’s strategy and backtest reviews, investment systems architecture and technology due diligence. See deliverables, timing and fees."
+  canonical={canonical}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(list).replace(/</g,'\\u003c')}></script>
+  <main>
+    <nav><a href="/#work-with-me">← {profile.name}</a><a href={profile.urls.calendly}>Book a call ↗</a></nav>
+    <section class="large-section services-section" aria-labelledby="services-title">
+      <header class="centered-heading">
+        <p class="section-label">Consulting</p>
+        <h1 id="services-title">Independent review, architecture and due diligence</h1>
+        <p>I take a small number of engagements at a time. Each one is fixed-scope, written up, and delivered on a date agreed in advance.</p>
+        <p>Recent work spans quantitative research, investment systems and technology review for buy-side firms across the US, India, Japan and the Middle East.</p>
+      </header>
+      <div class="service-table">
+        <div class="table-head" aria-hidden="true">
+          <span>Engagement</span><span>Scope and output</span><span>Timing / fee</span>
+        </div>
+        {services.map((service) => (
+          <article class="service-row">
+            <h2>{service.title}</h2>
+            <div class="service-description">
+              <p>{service.description}</p>
+              <p><strong>You receive</strong> {service.deliverable.replace('You receive ', '')}</p>
+              <a href={`/services/${service.slug}/`}>Full scope <span class="sr-only">of {service.title}</span> <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="service-scope">
+              <span>{service.duration}</span>
+              <strong>{service.fee}</strong>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <p class="service-note">Final scope and fee are confirmed after a 30-minute call.</p>
+  </main>
+</SimpleLayout>
+<style>
+  :global(html:root) { background: #0d624a; }
+  :global(html body) { background: #f4f0e8; }
+  main {
+    --ink: #052d57;
+    --muted: #36516e;
+    --line: #c9d2dc;
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 6rem;
+    color: var(--ink);
+  }
+  nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:.9rem; }
+  h1, h2, p { margin: 0; }
+  p { color:var(--muted); }
+  a { text-underline-offset:4px; }
+  .centered-heading { max-width:790px; margin:3.5rem auto; text-align:center; }
+  .section-label { font: .78rem ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing:.08em; text-transform:uppercase; }
+  h1 { margin-top:16px; font:400 clamp(1.45rem, 3.8vw, 3rem)/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; text-transform:uppercase; letter-spacing:.04em; }
+  .centered-heading > p:not(.section-label) { margin-top:19px; font:1.06rem/1.65 Georgia, 'Times New Roman', serif; }
+  .table-head, .service-row { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(340px, 1.45fr) minmax(130px, .45fr); gap: clamp(25px, 4vw, 58px); }
+  .table-head { padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
+  .service-row { padding: 29px 0; border-bottom: 1px solid var(--line); }
+  .service-row:last-child { border-bottom: 0; }
+  .service-row h2 { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 1.02rem; font-weight: 400; line-height: 1.4; text-transform: uppercase; }
+  .service-description p { font-family: Georgia, 'Times New Roman', serif; font-size: .98rem; line-height: 1.62; }
+  .service-description p + p { margin-top: 13px; }
+  .service-description strong { color: var(--ink); }
+  .service-description a { display: inline-block; margin-top: 15px; color: var(--ink); font-size: .8rem; }
+  .service-scope { display: flex; flex-direction: column; gap: 7px; font-size: .84rem; }
+  .service-scope strong { font-weight: 600; }
+  .service-note { padding-top:18px; border-top:1px solid var(--line); font-size:.84rem; line-height:1.6; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media(max-width:850px) {
+    .table-head { display:none; }
+    .service-row { grid-template-columns:1fr; gap:20px; border-top:1px solid var(--line); border-bottom:0; }
+    .service-scope { flex-direction:row; flex-wrap:wrap; gap:8px 20px; }
+    .centered-heading { margin:2.5rem auto; }
+  }
+</style>

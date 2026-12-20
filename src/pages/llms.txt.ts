@@ -29,6 +29,8 @@ ${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 
 ## Canonical public profile
 
+- [Consulting](${profile.canonicalUrl}consulting/) — compare strategy and backtest reviews, investment systems architecture and technology due diligence.
+
 - [${profile.name}](${profile.canonicalUrl}): personal profile, background and meeting contact.
 - [Selected projects](${profile.canonicalUrl}#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Quant Interviews and investment technology.
 - [QuantJourney with Code - video catalogue](${profile.urls.video}): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.

@@ -21,7 +21,14 @@ Keep the sitemap and full text index in sync when the collection changes.
 The /private/ shortcut opens the protected marketing dashboard on the company domain.
 The personal site contains no dashboard data or login details.
 
+The home page shows the first four essays in collection order.
+Keep the newest editions first. The /consulting/ page lists all three services.
+Use the shared service data to keep fees and durations consistent.
+The home page keeps the #work-with-me link for older references.
+
 ## Changelog
+
+- 2026-12-20 — Add consulting discovery and the latest essays. No ADR applies.
 
 - 2026-12-20 — Link the signed essays and the separate dashboard. No ADR applies.
 

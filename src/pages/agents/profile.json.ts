@@ -15,6 +15,7 @@ export function GET() {
       url: profile.canonicalUrl + 'services/' + s.slug + '/',
     })),
     sources: {
+      consulting: profile.canonicalUrl + 'consulting/',
       publications: collection,
       directory: profile.urls.agents, profile: profile.canonicalUrl, projects: profile.canonicalUrl + '#projects',
       research: profile.canonicalUrl + '#published-title', videos: profile.urls.video,
