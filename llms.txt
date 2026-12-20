@@ -15,7 +15,7 @@ Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-
 - [AI deployment](https://thinkingforward.ai/ai-deployment/) covers integration, evaluation, monitoring and handover.
 - [Academy](https://academy.quantjourney.cloud/) — More than 500 people trained across my AI, machine learning and quantitative finance courses.
 - [Careers](https://careers.quantjourney.cloud/) — 5 career paths with job listings, CV matching and skills assessments.
-- [FDE Gulf](https://fdegulf.dev/) — 11 January 2027 · 25 seats for engineers learning to deploy AI with client teams.
+- [FDE Gulf](https://fdegulf.dev/) — Engineers learn to design, test and deploy AI systems alongside client teams.
 - Jakub teaches AI engineering and architecture at FDE Gulf.
 - [UAE deployment note](https://thinkingforward.ai/work/uae-financial-services/) documents a separate Thinking Forward software delivery project.
 - [Knowledge Hub](https://thinkingforward.ai/knowledge/) and [open-source tools](https://github.com/thinkingforwardai).
@@ -26,7 +26,7 @@ Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-
 - Company research and factor investing (United States · 2025). Jakub's role was AI Architecture Advisor. Over six months, I advised a US investment fund on the architecture of a low-latency platform for company analysis and factor investing. We combined machine learning and AI tools in one research environment. The fund cut analysis time by 45%.
 - Cargo transfers for a global marketplace (Dubai, UAE · 2022). Jakub's role was Machine Learning Lead and Architecture Designer. I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The new logistics business handled hundreds of millions of US dollars in transactions each year. Container and vessel utilisation improved by 11.7%.
 
-Source: [Jakub’s first-person account](https://jakubpolec.com/). The logistics figure is annual transaction value. Client names remain private.
+Source: [Jakub’s first-person account](https://jakubpolec.com/consulting/). The logistics figure is annual transaction value. Client names remain private.
 
 ## [Enterprise AI essays](https://jakubpolec.com/publications/)
 
@@ -48,7 +48,7 @@ Source: [Jakub’s first-person account](https://jakubpolec.com/). The logistics
 
 ## Canonical public profile
 
-- [Consulting](https://jakubpolec.com/consulting/) — compare AI strategy and investment reviews, enterprise AI architecture and deployment, backtest reviews, investment systems architecture and technology due diligence.
+- [Consulting](https://jakubpolec.com/consulting/) — AI strategy and investment reviews, enterprise AI architecture and deployment, and strategy and backtest reviews.
 
 - [Jakub Połeć](https://jakubpolec.com/): personal profile, background, Academy, Careers and contact links.
 - [Selected projects](https://jakubpolec.com/#projects) — Thinking Forward, Backtester, OneBook, Financial Data Gateway, Agent Fabric and FDE Gulf.
