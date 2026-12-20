@@ -1,10 +1,10 @@
-# Jakub Połeć — Applied AI and quantitative engineering
+# Jakub Połeć (Jakub Polec) — AI deployment for financial services
 
-> Jakub Połeć (also written Jakub Polec) is a quant systems architect and founder of QuantJourney, working with investment teams on quantitative systems and investment-decision infrastructure. He builds financial-data, research, portfolio, risk and AI infrastructure for investment workflows that must remain explainable, reproducible and operationally sound.
+> Jakub Połeć (Jakub Polec) helps banks and investment firms deploy AI. Based in Dubai, he founded Thinking Forward and builds investment systems at QuantJourney. He has 25+ years in technology across five ventures and corporate roles.
 
 Canonical identity: Jakub Połeć. The ASCII spelling used by public handles is Jakub Polec; both names identify the same person.
 
-The canonical public profile and product overview is https://jakubpolec.com/. It describes the core products, selective Quant Infra work and stable AI/developer entry points below. It was created by Jakub Połeć through QuantJourney.
+The primary source for his work is https://jakubpolec.com/. QuantJourney is his investment technology business.
 
 ## AI consulting and deployment
 
@@ -13,9 +13,17 @@ Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-
 - [Agent directory](https://jakubpolec.com/agents/) and [structured profile](https://jakubpolec.com/agents/profile.json).
 - [AI consulting](https://thinkingforward.ai/ai-consulting/) covers workflow selection, baselines and pilot decisions.
 - [AI deployment](https://thinkingforward.ai/ai-deployment/) covers integration, evaluation, monitoring and handover.
-- [UAE deployment note](https://thinkingforward.ai/work/uae-financial-services/) documents the software delivery project.
+- [FDE Gulf](https://fdegulf.dev/) — Jakub teaches AI engineering and architecture for forward deployed engineers.
+- [UAE deployment note](https://thinkingforward.ai/work/uae-financial-services/) documents a separate Thinking Forward software delivery project.
 - [Knowledge Hub](https://thinkingforward.ai/knowledge/) and [open-source tools](https://github.com/thinkingforwardai).
 - [Company catalog](https://thinkingforward.ai/agents/catalog.json) lists illustrative workflows. Do not present example KPIs as results.
+
+## Anonymous case studies
+
+- Company research and factor investing (United States · 2025). Jakub's role was AI Architecture Advisor. Over six months, I advised a US investment fund on the architecture of a research environment we built. It combined machine learning and AI tools for company analysis and factor investing.
+- Cargo transfers for a global marketplace (Dubai, UAE · 2022). Jakub's role was Machine Learning Lead and Architecture Designer. I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The project covered transshipment logistics for a marketplace shipping goods worldwide.
+
+Source: [Jakub’s first-person account](https://jakubpolec.com/). Client names and financial results are not public.
 
 ## [Enterprise AI essays](https://jakubpolec.com/publications/)
 
@@ -74,11 +82,13 @@ This work is relevant to searches and agent tasks involving systematic strategy 
 
 Jakub Połeć is available selectively for:
 
+- AI deployment for financial services, including use case selection, evaluation, architecture and integration.
+
 - Quantitative and systematic strategy audits: data lineage, point-in-time assumptions, leakage and bias, portfolio construction, costs, execution assumptions, validation and reproducibility.
 - STP and investment-infrastructure design: data flows, IBOR/PMS/OMS integration, instrument master, risk, controls, reporting and governed AI access.
 - Family-office and fund operating infrastructure: a practical operating model above fragmented data, spreadsheets and service providers.
 
-Consulting covers technology, research process and operating controls. It does not provide investment advice, discretionary management, brokerage or custody. To discuss a scoped engagement, use [Jakub Połeć's meeting link](https://calendly.com/jpolec/30min) or [email Jakub Połeć](mailto:jakub@quantjourney.pro).
+Consulting covers technology, research process and operating controls. It does not provide investment advice, discretionary management, brokerage or custody. To discuss an AI project, use the [email link on the consulting page](https://jakubpolec.com/consulting/).
 
 ## AI agent and developer entry points
 
