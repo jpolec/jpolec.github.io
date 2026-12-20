@@ -12,7 +12,11 @@ test('discovery files identify the same person, companies and source pages', () 
   assert.equal(agent.person['@id'],identity);
   assert.equal(agent.person.name,'Jakub Połeć');
   assert.equal(agent.person.alternateName,'Jakub Polec');
-  assert.equal(agent.person.worksFor.name,'QuantJourney');
+  assert.deepEqual(agent.person.worksFor.map(org=>org.name),['Thinking Forward','QuantJourney']);
+  assert.equal(agent.person.worksFor[0]['@id'],agent.enterpriseAI.id);
+  assert.equal(agent.person.worksFor[0].founder['@id'],identity);
+  assert.deepEqual(graph(read('index.html'))['@graph'][1].worksFor,agent.person.worksFor);
+  assert.deepEqual(graph(read('agents/index.html')).about.worksFor,agent.person.worksFor);
   assert.equal(agent.person.affiliation.name,'Thinking Forward');
   assert.equal(graph(read('agents/index.html')).about['@id'],identity);
   assert.equal(graph(read('index.html'))['@graph'][0].mainEntity['@id'],identity);
@@ -38,6 +42,19 @@ test('discovery files identify the same person, companies and source pages', () 
     assert.equal(data.provider['@id'],identity);
     assert.equal(data.url,url);
   }
+});
+
+test('social cards identify the profile and keep the search description', () => {
+  const home=read('index.html');
+  const meta=(key)=>home.match(new RegExp('(?:property|name)="'+key+'" content="([^"]+)"'))[1];
+  assert.equal(meta('og:site_name'),'Jakub Połeć');
+  assert.equal(meta('og:type'),'profile');
+  assert.equal(home.match(/property="og:type"/g).length,1);
+  assert.match(read('consulting/index.html'),/property="og:type" content="website"/);
+  assert.equal(meta('description'),JSON.parse(read('agents/profile.json')).person.description);
+  assert.ok(meta('og:description').length<=125);
+  assert.match(meta('og:description'),/AI deployment/);
+  assert.equal(meta('twitter:description'),meta('description'));
 });
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
@@ -154,19 +171,30 @@ test('financial AI profile, public examples and fee-free services stay consisten
 test('all essays identify the author and appear in every public index', () => {
   const {publications}=JSON.parse(read('agents/profile.json'));
   assert.equal(new Set(publications.map(p=>p.url)).size,15);
+  assert.deepEqual(publications.map(p=>p.datePublished), [
+    '2026-12','2026-12','2026-11','2026-11','2026-10','2026-10','2026-09','2026-09',
+    '2026-08','2026-08','2026-07','2026-07','2026-06','2026-05','2026-04',
+  ]);
+  const modified=new Map([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
+  for (const url of [site+'publications/',...publications.map(p=>p.url)]) {
+    assert.match(modified.get(url) || '',/^\d{4}-\d{2}-\d{2}$/,url);
+  }
   for(const item of publications){
     const html=read(item.url.slice(site.length)+'index.html');
     const data=graph(html);
     assert.equal(data['@type'],'Article');
     assert.equal(data.author['@id'],identity);
     assert.equal(data.headline,item.title);
+    assert.equal(data.datePublished,item.datePublished);
+    const [year,month]=item.datePublished.split('-');
+    assert.equal(item.edition,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[Number(month)-1]+' '+year);
     assert.equal(data.url,item.url);
     assert.ok(html.includes(item.edition+' edition'));
     if (item.url.endsWith('/cern-to-enterprise-ai/')) {
       const agent = JSON.parse(read('agents/profile.json'));
       const links = new Map([...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>[m[2],m[1]]));
       assert.equal(links.get('Thinking Forward'),agent.enterpriseAI.url);
-      assert.equal(links.get('QuantJourney'),agent.person.worksFor.url);
+      assert.equal(links.get('QuantJourney'),agent.person.worksFor.find(org=>org.name==='QuantJourney').url);
     }
     assert.ok(html.includes('G-T0TQ8M1WQ6'));
     assert.ok(read('publications/index.html').includes('href="'+new URL(item.url).pathname+'"'));

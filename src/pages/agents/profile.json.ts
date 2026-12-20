@@ -1,6 +1,6 @@
 import { agentProfile, caseStudies, profile, training } from '../../data/profile';
 import { consultingServices } from '../../data/v15-services';
-import { articles, collection, published } from '../../data/publications';
+import { articles, collection } from '../../data/publications';
 
 export const prerender = true;
 export function GET() {
@@ -9,8 +9,8 @@ export function GET() {
     enterpriseAI: profile.enterprise,
     training,
     caseStudies: caseStudies.map(s => ({ ...s, source: profile.canonicalUrl + 'consulting/', author: profile.personId })),
-    publications: articles.map(({title, description, url, edition}) => ({
-      title, description, url, edition, author: profile.personId, datePublished: published,
+    publications: articles.map(({title, description, url, edition, datePublished}) => ({
+      title, description, url, edition, author: profile.personId, datePublished,
     })),
     advisory: consultingServices.map(s => ({
       name: s.title, description: s.description, deliverable: s.deliverable,

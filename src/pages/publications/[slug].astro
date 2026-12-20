@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../../layouts/SimpleLayout.astro';
-import { articles, collection, published } from '../../data/publications';
+import { articles, collection } from '../../data/publications';
 import { profile } from '../../data/profile';
 export function getStaticPaths() {
   return articles.map((article,i) => ({params:{slug:article.slug},props:{article,next:articles[(i+1)%articles.length]}}));
@@ -13,7 +13,7 @@ function linkedText(text: string) {
 }
 const schema = {
   '@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,
-  url:a.url,mainEntityOfPage:a.url,datePublished:published,inLanguage:'en',articleSection:a.topic,
+  url:a.url,mainEntityOfPage:a.url,datePublished:a.datePublished,inLanguage:'en',articleSection:a.topic,
   author:{'@type':'Person','@id':profile.personId,name:profile.name,alternateName:profile.asciiName,url:profile.canonicalUrl},
   isPartOf:{'@type':'CollectionPage',url:collection,name:'Enterprise AI'}
 };

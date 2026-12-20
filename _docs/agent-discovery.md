@@ -17,6 +17,9 @@ Keep preview and administration pages out of that list.
 Follow the publication procedure in the README.
 
 The /publications/ collection uses src/data/publications.ts for each essay and its source.
+Use the confirmed original month (YYYY-MM) for datePublished. The edition label uses the same month.
+Use the last significant page update for lastmod in the sitemap.
+List Thinking Forward and QuantJourney in worksFor. Keep the shorter profile description in Open Graph only.
 Keep the sitemap and full text index in sync when the collection changes.
 The /private/ shortcut opens the protected marketing dashboard on the company domain.
 The personal site contains no dashboard data or login details.
@@ -36,6 +39,8 @@ The public service pages omit prices. The site permits search, live answers and 
 Check the public robots.txt after each change to the domain policy.
 
 ## Changelog
+
+- 2026-12-20 — Use the confirmed publication months. Update the sitemap, company links and profile preview. No ADR applies.
 
 - 2026-12-20 — Show OneBook first. Keep both project results on Consulting and in the agent directory. No ADR applies.
 
