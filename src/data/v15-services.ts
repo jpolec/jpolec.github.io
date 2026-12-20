@@ -58,3 +58,21 @@ export const services = [
     "fee": "$15,000"
   }
 ];
+
+export const consultingServices = [
+  {
+    title: 'AI Strategy & Investment Review',
+    description: 'I assess where AI can create measurable business value, which initiatives deserve investment and what a pilot must demonstrate.',
+    deliverable: 'You receive a prioritised roadmap, cost estimates and success criteria.',
+    duration: 'By agreement',
+  },
+  {
+    title: 'Enterprise AI Architecture & Deployment',
+    description: 'I review AI architecture, data readiness, agent reliability, integration and operating risks.',
+    deliverable: 'You receive an architecture assessment and a practical deployment plan.',
+    duration: 'By agreement',
+  },
+  ...services.map(service => service.slug === 'technology-due-diligence'
+    ? { ...service, title: 'Technology due diligence' }
+    : service),
+];

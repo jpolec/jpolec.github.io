@@ -1,5 +1,6 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
+import { book } from '../data/profile';
 import { services } from '../data/v15-services';
 
 const products = [
@@ -107,8 +108,7 @@ const selectedPosts = [
           <p>I do not manage client capital and do not give investment advice.</p>
         </div>
         <div class="action-row hero-actions" aria-label="Contact links">
-          <a href="https://calendly.com/jpolec/30min" class="button primary" target="_blank" rel="noopener">Book a 30-minute call</a>
-          <a href="https://quant-interviews.quantjourney.cloud" class="button secondary" target="_blank" rel="noopener">Read the book (free, 1,630 pages)</a>
+          <a href={book.url} class="button secondary" target="_blank" rel="noopener">Read the book (free, {book.stats})</a>
         </div>
         <div class="social-row" aria-label="Social profiles">
             <a
@@ -243,7 +243,7 @@ const selectedPosts = [
             </h2>
           </div>
           <div class="book-copy">
-            <p class="book-stats">1,630 pages · 194 questions · Python/C++/SQL</p>
+            <p class="book-stats">{book.stats} · Python/C++/SQL</p>
             <p>
               From mathematical foundations to production-grade quant systems.
             </p>
@@ -318,7 +318,6 @@ const selectedPosts = [
       <div class="closing-contact">
         <p>Bring the decision you are facing and whatever material you have. In thirty minutes I will tell you whether I can help, what it would take, and what it would cost.</p>
         <div class="action-row" aria-label="Discuss your decision">
-          <a href="https://calendly.com/jpolec/30min" class="button primary" target="_blank" rel="noopener">Book a 30-minute call</a>
           <!--email_off--><a href="mailto:jakub@quantjourney.pro" class="button secondary">Email me</a><!--/email_off-->
         </div>
       </div>

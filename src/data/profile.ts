@@ -82,6 +82,17 @@ export const profile = {
   ],
 } as const;
 
+export function projectUrl(domain: string) {
+  const url = new URL(profile.organisation.url);
+  if (domain !== 'corporate') url.hostname = domain + '.' + url.hostname;
+  return url.href;
+}
+
+export const book = {
+  url: projectUrl('quant-interviews'),
+  stats: '194 questions, 1,595 pages',
+};
+
 export const profileLinksMarkdown = profile.socialProfiles
   .map((socialProfile) => `- [${socialProfile.label}](${socialProfile.href})`)
   .join('\n');

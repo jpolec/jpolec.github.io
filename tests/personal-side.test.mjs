@@ -4,24 +4,18 @@ import test from 'node:test';
 
 const page = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
 
-test('personal side lists the selected interests before the engagement section', () => {
-  const personal = page.indexOf('class="personal-section"');
-  const engagement = page.indexOf('id="work-with-me"');
-
-  assert.ok(personal >= 0);
-  assert.ok(personal < engagement);
-
+test('the public profile keeps consulting and omits the personal interests', () => {
+  assert.match(page, /id="work-with-me"/);
+  assert.doesNotMatch(page, /personal-section|Personal side|Get in touch with Jakub/i);
   for (const interest of ['Padel', 'Diving', 'Action movies', 'Puzzles', 'Foodie', 'Travel', 'My cocker spaniel']) {
-    assert.match(page, new RegExp(`>${interest}<`, 'i'));
+    assert.doesNotMatch(page, new RegExp(`>${interest}<`, 'i'));
   }
 });
 
-test('the cocker photo opens in an accessible in-page dialog', () => {
-  assert.match(page, /aria-haspopup="dialog"/);
-  assert.match(page, /aria-controls="cocker-dialog"/);
-  assert.match(page, /<dialog id="cocker-dialog"/);
-  assert.match(page, /cockerDialog\.showModal\(\)/);
-  assert.match(page, /addEventListener\('cancel'/);
-  assert.match(page, /event\.target === cockerDialog/);
+test('the removed photo dialog has no remaining trigger, script or image request', () => {
+  for (const source of [page, ...[2, 3, 4].map(version =>
+    readFileSync(new URL(`../src/pages/_v${version}.astro`, import.meta.url), 'utf8'))]) {
+    assert.doesNotMatch(source, /cocker-|cockerDialog|personal-section|Get in touch with Jakub/);
+  }
   assert.ok(existsSync(new URL('../public/cocker-spaniel.webp', import.meta.url)));
 });
