@@ -1,4 +1,5 @@
 import { profile, profileLinksMarkdown } from '../data/profile';
+import { articles, collection } from '../data/publications';
 
 export const prerender = true;
 
@@ -21,6 +22,10 @@ ${profile.name} founded [${profile.enterprise.name}](${profile.enterprise.team})
 - [UAE deployment note](${profile.enterprise.project}) documents the software delivery project.
 - [Knowledge Hub](${profile.enterprise.guides}) and [open-source tools](${profile.enterprise.tools}).
 - [Company catalog](${profile.enterprise.catalog}) lists illustrative workflows. Do not present example KPIs as results.
+
+## [Enterprise AI essays](${collection})
+
+${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 
 ## Canonical public profile
 

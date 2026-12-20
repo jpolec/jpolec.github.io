@@ -1,0 +1,57 @@
+---
+import SimpleLayout from '../../layouts/SimpleLayout.astro';
+import { articles, collection, published } from '../../data/publications';
+import { profile } from '../../data/profile';
+export function getStaticPaths() {
+  return articles.map((article,i) => ({params:{slug:article.slug},props:{article,next:articles[(i+1)%articles.length]}}));
+}
+const {article:a,next}=Astro.props;
+const brands = [profile.enterprise, profile.organisation];
+function linkedText(text: string) {
+  return text.split(new RegExp('(' + brands.map(b => b.name).join('|') + ')','g'))
+    .map(part => ({part, href: brands.find(b => b.name === part)?.url}));
+}
+const schema = {
+  '@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,
+  url:a.url,mainEntityOfPage:a.url,datePublished:published,inLanguage:'en',articleSection:a.topic,
+  author:{'@type':'Person','@id':profile.personId,name:profile.name,alternateName:profile.asciiName,url:profile.canonicalUrl},
+  isPartOf:{'@type':'CollectionPage',url:collection,name:'Enterprise AI'}
+};
+---
+<SimpleLayout title={a.title + ' | Jakub Polec'} canonical={a.url} description={a.description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}></script>
+  <main>
+    <nav><a href="/publications/">← Enterprise AI essays</a><a href="/">Jakub Połeć</a></nav>
+    <article>
+      <header>
+        <small>{a.topic}</small>
+        <h1>{a.title}</h1>
+        <div>By <a href="/">{profile.name}</a> · {a.edition} edition</div>
+      </header>
+      <p class="lead">{a.intro}</p>
+      {a.sections.map(section => <section><h2>{section.heading}</h2>{section.paragraphs.map(p => <p>{linkedText(p).map(({part,href}) => href ? <a href={href}>{part}</a> : part)}</p>)}</section>)}
+      <aside><small>Try this</small><p>{a.exercise}</p></aside>
+      <footer>{a.chapter
+        ? <>Based on section {a.chapter} of my <cite>Agent Engineering: A Practical Outline</cite> (November 2026). The mathematical framework follows Giuseppe Paleologo’s <cite>The Little Book of Agent Engineering</cite>. The example here is my own.</>
+        : <>Further reading<br/><a href={a.source}>{a.label} ↗</a></>}</footer>
+    </article>
+    <nav><a href={new URL(next.url).pathname}>Next essay → {next.title}</a></nav>
+  </main>
+</SimpleLayout>
+<style>
+  :global(html body){background:#f4f0e8;color:#052d57}
+  main{width:min(740px,89%);margin:auto;padding:2rem 0 5rem}
+  a{color:#052d57;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;line-height:1.5}
+  header{margin:4rem 0 2rem;border-bottom:1px solid #aebdb6;padding-bottom:2rem}
+  small{font:600 .8rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:#052d57}
+  h1,h2,p{font-family:Georgia,serif;font-weight:400}
+  h1,h2{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;text-transform:uppercase;letter-spacing:.025em;line-height:1.2;overflow-wrap:anywhere}
+  h1{font-size:clamp(1.65rem,4vw,3rem);margin:1rem 0 1.5rem}
+  h2{font-size:clamp(1.18rem,2vw,1.42rem);margin:2.6rem 0 1rem}
+  p{font-size:1.08rem;line-height:1.65;margin:1rem 0}
+  .lead{color:#36516e;font-size:1.22rem;line-height:1.48}
+  aside{background:#e5ebf0;border-left:3px solid #052d57;margin:2.4rem 0 1.5rem;padding:1.5rem}
+  aside p{margin-bottom:0}
+  footer{line-height:1.7;border-bottom:1px solid #aebdb6;padding-bottom:2rem;margin:2rem 0}
+</style>

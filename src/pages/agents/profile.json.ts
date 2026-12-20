@@ -1,16 +1,21 @@
 import { agentProfile, profile } from '../../data/profile';
 import { services } from '../../data/v15-services';
+import { articles, collection, published } from '../../data/publications';
 
 export const prerender = true;
 export function GET() {
   return new Response(JSON.stringify({
     person: { '@context': 'https://schema.org', ...agentProfile },
     enterpriseAI: profile.enterprise,
+    publications: articles.map(({title, description, url, edition}) => ({
+      title, description, url, edition, author: profile.personId, datePublished: published,
+    })),
     advisory: services.map(s => ({
       name: s.title, description: s.description, deliverable: s.deliverable,
       url: profile.canonicalUrl + 'services/' + s.slug + '/',
     })),
     sources: {
+      publications: collection,
       directory: profile.urls.agents, profile: profile.canonicalUrl, projects: profile.canonicalUrl + '#projects',
       research: profile.canonicalUrl + '#published-title', videos: profile.urls.video,
       index: profile.urls.llms, details: profile.urls.llmsFull,

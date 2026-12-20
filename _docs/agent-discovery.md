@@ -1,6 +1,6 @@
 Tags: search, AI, profile
 Created: 2026-12-18
-Updated: 2026-12-18
+Updated: 2026-12-20
 ADRs: None
 
 # Profile discovery
@@ -16,7 +16,14 @@ Build the site. Run the discovery test. Confirm the page list in the sitemap.
 Keep preview and administration pages out of that list.
 Follow the publication procedure in the README.
 
+The /publications/ collection uses src/data/publications.ts for each essay and its source.
+Keep the sitemap and full text index in sync when the collection changes.
+The /private/ shortcut opens the protected marketing dashboard on the company domain.
+The personal site contains no dashboard data or login details.
+
 ## Changelog
+
+- 2026-12-20 — Link the signed essays and the separate dashboard. No ADR applies.
 
 - 2026-12-18 — Add the directory, profile data and service links.
 
