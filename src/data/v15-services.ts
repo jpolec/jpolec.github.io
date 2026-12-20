@@ -1,10 +1,9 @@
 export const services = [
   {
     "title": "Strategy and backtest review",
-    "description": "Before capital is committed or a strategy goes into production, I review the research behind it: data quality and point-in-time integrity, assumptions, portfolio construction, transaction costs, and the risk of overfitting or information leakage.",
-    "deliverable": "You receive a written assessment of what the evidence supports, where the results may be misleading and which issues need further testing or correction.",
+    "description": "I check the data, trading costs and portfolio rules behind a backtest for signs of overfitting or information leakage.",
+    "deliverable": "You receive a written review of which results hold up and what to test before committing capital.",
     "slug": "strategy-review",
-    "duration": "2-3 weeks",
     "checkTitle": "What I check",
     "checks": [
       "Point-in-time integrity of the data, including survivorship, restatements, and delisting handling.",
@@ -16,14 +15,12 @@ export const services = [
       "Information leakage between research and evaluation, including through feature engineering and hyperparameter choice.",
       "Capacity: the AUM at which the result stops holding."
     ],
-    "note": "",
   },
   {
     "title": "Investment systems architecture",
     "description": "When research, data, portfolio management, risk, and execution need to work together, I design the architecture or assess what is already in place. I examine data flows, system boundaries, and operational requirements, including how decisions and results can be traced and reproduced.",
     "deliverable": "You receive an architecture proposal and an implementation roadmap, with priorities, dependencies, and technical trade-offs made explicit.",
     "slug": "systems-architecture",
-    "duration": "4-6 weeks",
     "checkTitle": "What I examine",
     "checks": [
       "Where the record of truth actually lives for positions, cash, and valuations, and how many places disagree with it.",
@@ -34,14 +31,12 @@ export const services = [
       "Operational load: what breaks when one person is on holiday.",
       "Build, buy, or replace, with the cost and risk of each stated explicitly rather than implied."
     ],
-    "note": "Longer delivery engagements by agreement.",
   },
   {
     "title": "Quant and investment technology due diligence",
     "description": "Before investing in a business, selecting a platform or committing to a major technology project, I independently assess the underlying technology, models and engineering practices. I examine whether the system supports its claims and what it will take to operate, maintain and extend it.",
     "deliverable": "You receive a structured assessment of strengths, material risks, unresolved questions and recommended next steps.",
     "slug": "technology-due-diligence",
-    "duration": "2-4 weeks",
     "checkTitle": "What I assess",
     "checks": [
       "Whether the system does what the materials claim, tested against the system rather than against the deck.",
@@ -52,24 +47,19 @@ export const services = [
       "What it costs to run today and what it will cost at ten times the current load.",
       "Extension cost: what the next major feature actually requires."
     ],
-    "note": "",
   }
 ];
 
 export const consultingServices = [
   {
     title: 'AI Strategy & Investment Review',
-    description: 'I assess where AI can create measurable business value, which initiatives deserve investment and what a pilot must demonstrate.',
+    description: 'I compare use cases and define what a pilot must prove. For fraud detection, I track both fraud losses and legitimate payments blocked in error.',
     deliverable: 'You receive a prioritised roadmap, cost estimates and success criteria.',
-    duration: 'Schedule agreed before kickoff',
   },
   {
     title: 'Enterprise AI Architecture & Deployment',
     description: 'I review AI architecture, data readiness, agent reliability, integration and operating risks.',
     deliverable: 'You receive an architecture assessment and a practical deployment plan.',
-    duration: 'Schedule agreed before kickoff',
   },
-  ...services.map(service => service.slug === 'technology-due-diligence'
-    ? { ...service, title: 'Technology due diligence' }
-    : service),
+  ...services.filter(service => service.slug === 'strategy-review'),
 ];

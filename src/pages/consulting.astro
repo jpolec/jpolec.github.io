@@ -3,7 +3,7 @@ import SimpleLayout from '../layouts/SimpleLayout.astro';
 import { consultingServices } from '../data/v15-services';
 import { caseStudies, profile } from '../data/profile';
 const canonical = profile.canonicalUrl + 'consulting/';
-const title = 'Enterprise AI, investment systems and technology advisory';
+const title = 'AI deployment and investment research';
 const list = {
   '@context': 'https://schema.org', '@type': 'ItemList',
   name: title,
@@ -19,36 +19,43 @@ const list = {
 };
 ---
 <SimpleLayout title={title + ' | Jakub Polec'}
-  description="Jakub Połeć advises banks and investment firms on AI deployment, architecture and investment systems. Discuss an AI project or an independent review."
+  description="Jakub Połeć helps banks and investment firms select AI use cases, measure the results, deploy systems and review trading strategies and backtests."
   canonical={canonical}>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(list).replace(/</g,'\\u003c')}></script>
   <main>
     <nav><a href="/#work-with-me">← {profile.name}</a></nav>
     <section class="large-section services-section" aria-labelledby="services-title">
       <header class="centered-heading">
-        <p class="section-label">Consulting</p>
+        <p class="section-label">Consulting · Dubai &amp; worldwide</p>
         <h1 id="services-title">{title}</h1>
-        <p>I help banks and investment firms deploy AI, from choosing a workflow to evaluating it in production. I work from Dubai with teams in the Gulf, Europe and worldwide.</p>
-        <p>In 2025, I spent six months advising a US fund on a low-latency AI platform for company research and factor investing. {caseStudies[0].outcome}</p>
-        <p>In Dubai, I led machine learning and designed the architecture for a global marketplace’s cargo transfers. {caseStudies[1].outcome}</p>
-        <p>For bank teams, I start with a baseline. For example, a fraud pilot should track both losses and legitimate payments blocked in error.</p>
-        <p>If you’d like to work together, email me at <!--email_off--><a href={profile.urls.email}>{profile.urls.email.slice('mailto:'.length)}</a><!--/email_off-->.</p>
+        <p>I help banks and investment firms choose AI use cases, agree on KPIs and measure results in production.</p>
+        <p><a href={profile.enterprise.url + '#industries'}>Use cases and KPIs by industry at Thinking Forward ↗</a></p>
+        <!--email_off--><a class="outline-button" href={profile.urls.email}>Discuss an AI project <span aria-hidden="true">↗</span></a><!--/email_off-->
       </header>
-      <div class="service-table">
-        <div class="table-head" aria-hidden="true">
-          <span>Engagement</span><span>What I review and deliver</span><span>Timing</span>
-        </div>
+      <section>
+        <h2>Recent engagements</h2>
+        {caseStudies.map(study => (
+          <article class="engagement">
+            <header><h3>{study.name}</h3><small>{study.context}</small></header>
+            <div class="service-description">
+              <p>{study.outcome}</p>
+              <p>{study.description}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+      <section>
+        <h2>How I can help</h2>
         {consultingServices.map((service) => (
           <article class="service-row">
-            <h2>{service.title}</h2>
+            <h3>{service.title}</h3>
             <div class="service-description">
               <p>{service.description}</p>
               <p><strong>You receive</strong> {service.deliverable.replace('You receive ', '')}</p>
             </div>
-            <span class="service-scope">{service.duration}</span>
           </article>
         ))}
-      </div>
+      </section>
     </section>
   </main>
 </SimpleLayout>
@@ -72,18 +79,23 @@ const list = {
   .section-label { font: .78rem ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing:.08em; text-transform:uppercase; }
   h1 { margin-top:16px; font:400 clamp(1.45rem, 3.8vw, 3rem)/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; text-transform:uppercase; letter-spacing:.04em; }
   .centered-heading > p:not(.section-label) { margin-top:19px; font:1.06rem/1.65 Georgia, 'Times New Roman', serif; }
-  .table-head, .service-row { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(340px, 1.45fr) minmax(130px, .45fr); gap: clamp(25px, 4vw, 58px); }
-  .table-head { padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
-  .service-row { padding: 29px 0; border-bottom: 1px solid var(--line); }
-  .service-row h2 { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 1.02rem; font-weight: 400; line-height: 1.4; text-transform: uppercase; }
+  h2, h3 { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; line-height: 1.35; text-transform: uppercase; }
+  h2 { margin-top: 3.5rem; padding-bottom: 16px; border-bottom: 1px solid var(--ink); font-size: 1.25rem; }
+  h3 { font-size: 1.02rem; font-weight: 400; margin: 0; }
+  small { display: block; margin-top: 8px; color: var(--muted); }
+  .engagement, .service-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(25px, 4vw, 58px); padding: 26px 0; border-bottom: 1px solid var(--line); }
   .service-description p { font-family: Georgia, 'Times New Roman', serif; font-size: .98rem; line-height: 1.62; }
   .service-description p + p { margin-top: 13px; }
   .service-description strong { color: var(--ink); }
-  .service-scope { font-size: .84rem; }
+  .engagement { font: .98rem/1.62 Georgia, 'Times New Roman', serif; color: var(--ink); }
+  .engagement :is(h3, small, p) { font: inherit; color: inherit; }
+  .engagement .service-description p + p { margin-top: 5px; }
   .centered-heading a { color:var(--ink); overflow-wrap:anywhere; }
+  .outline-button { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; justify-content: center; margin-top: 20px; border: 1px solid var(--ink); border-radius: 999px; padding: 10px 23px; font-size: .8rem; text-decoration: none; }
+  a:is(:hover, :focus-visible) { color: #0d624a; }
+  .outline-button:is(:hover, :focus-visible) { background: #e1ebe4; }
   @media(max-width:850px) {
-    .table-head { display:none; }
-    .service-row { grid-template-columns:1fr; gap:20px; border-top:1px solid var(--line); border-bottom:0; }
+    .engagement, .service-row { grid-template-columns:1fr; gap:12px; }
     .centered-heading { margin:2.5rem auto; }
   }
 </style>

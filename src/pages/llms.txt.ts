@@ -29,7 +29,7 @@ ${training.map(item => `- [${item.title}](${item.href}) — ${item.detail}`).joi
 
 ${caseStudies.map(s => `- ${s.name} (${s.context}). Jakub's role was ${s.role}. ${s.description} ${s.outcome}`).join('\n')}
 
-Source: [Jakub’s first-person account](${profile.canonicalUrl}). The logistics figure is annual transaction value. Client names remain private.
+Source: [Jakub’s first-person account](${profile.canonicalUrl}consulting/). The logistics figure is annual transaction value. Client names remain private.
 
 ## [Enterprise AI essays](${collection})
 
@@ -37,7 +37,7 @@ ${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 
 ## Canonical public profile
 
-- [Consulting](${profile.canonicalUrl}consulting/) — compare AI strategy and investment reviews, enterprise AI architecture and deployment, backtest reviews, investment systems architecture and technology due diligence.
+- [Consulting](${profile.canonicalUrl}consulting/) — AI strategy and investment reviews, enterprise AI architecture and deployment, and strategy and backtest reviews.
 
 - [${profile.name}](${profile.canonicalUrl}): personal profile, background, Academy, Careers and contact links.
 - [Selected projects](${profile.canonicalUrl}#projects) — Thinking Forward, Backtester, OneBook, Financial Data Gateway, Agent Fabric and FDE Gulf.

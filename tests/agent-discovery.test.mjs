@@ -24,13 +24,19 @@ test('discovery files identify the same person, companies and source pages', () 
     assert.ok(!text.includes('#what-i-build'));
   }
   for(const id of ['projects','published-title','work-with-me']) assert.ok(read('index.html').includes('id="'+id+'"'));
-  assert.equal(agent.advisory.length,5);
+  assert.equal(agent.advisory.length,3);
   const dedicated=agent.advisory.filter(s=>s.url!==agent.sources.consulting);
-  assert.equal(dedicated.length,3);
-  for(const service of dedicated){
-    const data=graph(read(service.url.slice(site.length)+'index.html'));
+  assert.equal(dedicated.length,1);
+  assert.equal(dedicated[0].url,site+'services/strategy-review/');
+  const pages=[...read('sitemap.xml').matchAll(/<loc>([^<]+\/services\/[^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(pages.length,3);
+  for(const url of pages){
+    const page=read(url.slice(site.length)+'index.html');
+    assert.doesNotMatch(page,/>Timing<|\d+[-–]\d+ weeks|scope and timing|\$(7,500|18,000|15,000)/i);
+    assert.ok(page.includes('href="/consulting/"'));
+    const data=graph(page);
     assert.equal(data.provider['@id'],identity);
-    assert.equal(data.url,service.url);
+    assert.equal(data.url,url);
   }
 });
 
@@ -64,12 +70,17 @@ test('homepage previews the newest essays and links to the full consulting compa
     assert.ok(home.includes('href="'+new URL(essay.url).pathname+'"'));
   assert.match(home,/href="\/consulting\/"/);
   assert.doesNotMatch(home,/class="service-row"/);
-  assert.equal((consulting.match(/class="service-row"/g) || []).length,5);
+  assert.equal((consulting.match(/class="service-row"/g) || []).length,3);
+  assert.equal((consulting.match(/class="engagement"/g) || []).length,2);
+  assert.match(consulting,/Recent engagements[\s\S]+How I can help/);
+  assert.match(consulting,/Discuss an AI project/);
+  assert.ok(consulting.includes('href="https://thinkingforward.ai/#industries"'));
+  assert.doesNotMatch(consulting,/Investment systems architecture|Technology due diligence|>Timing<|Schedule agreed|\d+[-–]\d+ weeks/i);
   assert.deepEqual(advisory.slice(0,2).map(s=>s.name),[
     'AI Strategy & Investment Review', 'Enterprise AI Architecture & Deployment',
   ]);
   assert.deepEqual(graph(consulting).itemListElement.map(s=>s.name),advisory.map(s=>s.name));
-  const headings=[...consulting.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(m=>m[1].replaceAll('&amp;', '&'));
+  const headings=[...consulting.split("How I can help")[1].matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(m=>m[1].replaceAll('&amp;', '&'));
   assert.deepEqual(headings.map(h=>h.trim()),advisory.map(s=>s.name));
   for (const service of advisory.slice(0,2)) assert.equal(service.url,sources.consulting);
   for (const service of advisory.slice(2)) {
@@ -97,18 +108,30 @@ test('financial AI profile, public examples and fee-free services stay consisten
     assert.ok(text.includes(agent.sources.fdeGulf));
     assert.match(text,/25\+/);
     assert.match(text,/five ventures/i);
+    assert.ok(text.includes('500 people'));
+    assert.doesNotMatch(text,/11 January 2027|25 seats/);
+    assert.match(text,/forward deployed engineers/i);
+  }
+  assert.match(home,/Discuss an AI project/);
+  assert.doesNotMatch(home,/Customer count reported by the founder|>Investment technology</);
+  assert.match(home,/Selected Research[\s\S]*Trainings &amp; Book[\s\S]*Quant Interviews[\s\S]*Academy[\s\S]*Careers[\s\S]*FDE Gulf/);
+  assert.doesNotMatch(home,/Training &amp; talent pipeline/);
+  for(const file of ['agents/index.html','llms.txt','llms-full.txt']) assert.doesNotMatch(read(file),/timelines/i);
+  assert.match(home,/I build enterprise AI systems and quantitative investment platforms/);
+  assert.match(home,/Latest Posts/);
+  assert.doesNotMatch(home,/RoTE|View my career history|I work with clients across the Gulf|Case studies|Latest Essays|45%|11\.7%/i);
+  assert.match(home.split('id="projects"')[1].split('</article>')[0],/OneBook/);
+  assert.match(home,/Programme ↗/);
+  assert.match(home,/All Posts/);
+  assert.equal((home.match(/Read post /g) || []).length,4);
+  for (const file of ['consulting/index.html','agents/index.html','llms.txt','llms-full.txt']) {
+    const text=read(file);
     assert.match(text,/factor investing/i);
     assert.match(text,/cargo transfers/i);
     assert.ok(text.includes('45%'));
     assert.ok(text.includes('11.7%'));
-    assert.ok(text.includes('500 people'));
-    assert.ok(text.includes('11 January 2027'));
-    assert.ok(text.includes('25 seats'));
   }
-  assert.match(home,/Discuss an AI project/);
-  assert.doesNotMatch(home,/Customer count reported by the founder|>Investment technology</);
-  assert.match(home,/Training &amp; talent pipeline/);
-  assert.match(home,/RoTE/);
+  for (const study of agent.caseStudies) assert.equal(study.source,agent.sources.consulting);
   assert.ok(agent.person.description.includes('Europe'));
   assert.equal(agent.training.length,3);
   assert.doesNotMatch(read('consulting/index.html'),/By agreement/);
