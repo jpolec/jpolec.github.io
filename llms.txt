@@ -37,6 +37,8 @@ Jakub Połeć founded [Thinking Forward](https://thinkingforward.ai/team/#jakub-
 
 ## Canonical public profile
 
+- [Consulting](https://jakubpolec.com/consulting/) — compare strategy and backtest reviews, investment systems architecture and technology due diligence.
+
 - [Jakub Połeć](https://jakubpolec.com/): personal profile, background and meeting contact.
 - [Selected projects](https://jakubpolec.com/#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Quant Interviews and investment technology.
 - [QuantJourney with Code - video catalogue](https://jakubpolec.com/video/): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
