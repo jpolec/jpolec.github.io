@@ -8,6 +8,15 @@ ADRs: None
 The public directory at /agents/ links to the profile, services and primary sources.
 The file at /agents/profile.json gives the same information to software.
 The profile module sets the person identifier and both spellings of the name.
+Use https://jakubpolec.com/#person for Jakub Połeć (Jakub Polec) across domains.
+Keep the Thinking Forward team link as a public profile URL.
+The book and the Investor EQD event refer to the same person through author and performer.
+
+The route in src/pages/[slug].astro uses src/data/profile-pages.ts for eight public pages.
+The Background link opens /about/. Keep the redirects for old paths below /about/.
+The Dubai link opens /ai-consulting-dubai/. The Consulting headings link to the cases and services.
+Keep the existing wording, layout and keyboard focus styles. Compare mobile and desktop screenshots after link changes.
+List each new page in the sitemap, both text indexes and the JSON profile.
 Use the company project note for delivery claims.
 Keep example results separate from measured results.
 
@@ -28,17 +37,19 @@ The home page shows the first four essays under Latest Posts. The case studies l
 Keep the newest editions first. The /consulting/ page lists two recent engagements and three services.
 The first two cover enterprise AI. Use /consulting/ as their source in the agent profile.
 The strategy review has its own page. Keep all three existing service URLs available.
-Use the shared service descriptions. The consulting page uses email for contact. Omit prices, delivery estimates and detail links.
+Use the shared service descriptions. The consulting page uses email for contact. Omit prices and delivery estimates.
 Keep the book first in the last work list. Use the same three training links as the agent profile.
 The home page keeps the #work-with-me link for older references.
 
-Use the same AI deployment description on the home page and in the agent profile.
+Use the same search description on the home page and in the agent profile. Keep the visible directory introduction separate.
 Jakub supplied the two anonymous project accounts and results. The logistics dollar figure is annual transaction value.
 Keep the training total separate from one course or cohort. Check the FDE Gulf date and capacity before each release.
 The public service pages omit prices. The site permits search, live answers and model training.
 Check the public robots.txt after each change to the domain policy.
 
 ## Changelog
+
+- 2026-12-20 — Add eight profile pages, link the services and use one identifier for the person, book author and speaker. No ADR applies.
 
 - 2026-12-20 — Use the confirmed publication months. Update the sitemap, company links and profile preview. No ADR applies.
 

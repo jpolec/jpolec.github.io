@@ -1,0 +1,55 @@
+---
+import SimpleLayout from '../layouts/SimpleLayout.astro';
+import { profile } from '../data/profile';
+import type { profilePages } from '../data/profile-pages';
+
+interface Props {
+  page: (typeof profilePages)[number];
+}
+const { page } = Astro.props;
+const person = { '@type': 'Person', '@id': profile.personId, name: profile.name, alternateName: profile.asciiName, url: profile.canonicalUrl };
+const isService = ['enterprise-ai', 'ai-agent-engineering', 'ai-consulting-dubai'].includes(page.slug);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': page.slug === 'about' ? 'AboutPage' : 'WebPage',
+  name: page.title, url: page.url, description: page.description, author: person,
+  ...(page.slug === 'about' && { mainEntity: person }),
+  ...(isService && { mainEntity: {
+    '@type': 'Service', name: page.title, url: page.url, provider: { '@id': profile.personId },
+    description: page.description,
+  } }),
+};
+---
+<SimpleLayout title={page.slug === 'about' ? 'About Jakub Polec | Engineering and leadership' : page.title + ' | ' + profile.asciiName} canonical={page.url} description={page.description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\u003c')}></script>
+  <main>
+    <nav><a href="/">← {profile.name}</a><a href="/consulting/">Consulting →</a></nav>
+    <header>
+      <h1>{page.title}</h1>
+      <p>{page.intro}</p>
+    </header>
+    {page.sections.map(section => (
+      <section>
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map(text => <p>{text}</p>)}
+        {section.links && <div class="links">{section.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>}
+      </section>
+    ))}
+    <footer><a href="/publications/">All essays →</a><a href="/#work-with-me">Work with me →</a></footer>
+  </main>
+</SimpleLayout>
+<style>
+  :global(html:root) { background: #0d624a; }
+  :global(html body) { background: #f4f0e8; color: #052d57; }
+  main { width: min(740px, 89%); margin: auto; padding: 2rem 0 5rem; }
+  nav, footer, .links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; line-height: 1.5; font-size: .94rem; }
+  nav, footer { justify-content: space-between; }
+  header, section { padding: clamp(2rem, 5vw, 3rem) 0; border-bottom: 1px solid #aebdb6; }
+  h1, h2 { font: 400 clamp(1.18rem, 2vw, 1.42rem)/1.25 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; text-transform: uppercase; letter-spacing: .025em; margin: 0; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(1.55rem, 4vw, 3rem); }
+  p { font: 1.08rem/1.65 Georgia, serif; margin: 1rem 0; }
+  header p { color: #36516e; font-size: 1.22rem; line-height: 1.48; margin-bottom: 0; }
+  footer, .links { margin-top: 1.5rem; }
+  a { text-underline-offset: .2em; }
+  a:is(:hover, :focus-visible) { color: #0d624a; }
+</style>

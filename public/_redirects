@@ -7,8 +7,8 @@
 /threads/*   /    301
 /startups    /    301
 /startups/*  /    301
-/about       /    301
-/about/*     /    301
+/about/:slug   /    301
+/about/:slug/* /    301
 /contact     /    301
 /contact/*   /    301
 /link        /    301

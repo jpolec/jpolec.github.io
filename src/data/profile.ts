@@ -11,12 +11,13 @@ export const profile = {
   // diacritics. Keep it as the alternate identity for search matching.
   asciiName: 'Jakub Polec',
   canonicalUrl: 'https://jakubpolec.com/',
-  personId: 'https://jakubpolec.com/#jakub-polec',
+  personId: 'https://jakubpolec.com/#person',
   imageUrl: 'https://jakubpolec.com/jakub-polec-seated.webp',
   role: 'AI deployment for financial services',
   rolePhrase: 'AI deployment consultant for financial services',
-  jobTitle: 'AI Deployment Consultant for Financial Services',
-  description:
+  jobTitle: 'Enterprise AI & Quantitative Engineering Consultant',
+  description: 'Jakub Połeć (Jakub Polec) advises on enterprise AI deployment, systems architecture, quantitative engineering and technology leadership in Dubai, Europe and worldwide.',
+  directoryIntro:
     'Jakub Połeć (Jakub Polec) advises banks and investment firms on AI deployment. Based in Dubai, he works across the Gulf, Europe and worldwide.',
   disambiguatingDescription:
     'Founder of Thinking Forward and QuantJourney. He combines enterprise AI deployment with quantitative engineering for investment teams.',
@@ -100,6 +101,8 @@ export const caseStudies = [
     name: 'Company research and factor investing',
     description: 'Over six months, I advised a US investment fund on the architecture of a low-latency platform for company analysis and factor investing. We combined machine learning and AI tools in one research environment.',
     outcome: 'The fund cut analysis time by 45%.',
+    resultContext: 'The fund measured the time required for analysis. The six months describe the advisory engagement. The result gives no indication of portfolio returns.',
+    reviewQuestion: 'For a similar platform, I would ask analysts to repeat a completed research task. Can they reproduce the same conclusion with the same data, and how much time do they spend checking the output?',
     role: 'AI Architecture Advisor',
     context: 'United States · 2025',
   },
@@ -107,6 +110,8 @@ export const caseStudies = [
     name: 'Cargo transfers for a global marketplace',
     description: 'I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The new logistics business handled hundreds of millions of US dollars in transactions each year.',
     outcome: 'Container and vessel utilisation improved by 11.7%.',
+    resultContext: 'Utilisation measures how much available capacity the business used. The dollar amount describes the annual value of transactions handled by the business. It does not measure savings.',
+    reviewQuestion: 'For a similar project, I would compare transfers on the same routes with similar cargo volumes. Did the team use capacity more efficiently when the mix of shipments changed?',
     role: 'Machine Learning Lead and Architecture Designer',
     context: 'Dubai, UAE · 2022',
   },
@@ -150,10 +155,33 @@ const personEntity = {
     '@type': 'Organization',
     name: profile.organisation.name,
     url: profile.organisation.url,
+    founder: { '@id': profile.personId },
   }],
   knowsAbout: profile.topics,
   sameAs: [...profile.socialProfiles.map(p => p.href), profile.enterprise.team],
 } as const;
+
+export const bookEntity = {
+  '@type': 'Book',
+  '@id': book.url + '#book',
+  name: 'Quant Interviews',
+  url: book.url,
+  author: { '@id': profile.personId },
+  publisher: { '@id': profile.organisation.id },
+};
+
+export const conference = {
+  '@type': 'Event',
+  '@id': profile.canonicalUrl + '#recent-talks-title',
+  name: 'Investor EQD — Abu Dhabi',
+  startDate: '2026-11-18',
+  endDate: '2026-11-19',
+  location: {
+    '@type': 'Place', name: 'The St. Regis Abu Dhabi',
+    address: { '@type': 'PostalAddress', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
+  },
+  performer: { '@id': profile.personId },
+};
 
 export const agentProfile = {
   ...personEntity,
@@ -178,5 +206,7 @@ export const profilePageStructuredData = {
       mainEntity: { '@id': profile.personId },
     },
     agentProfile,
+    bookEntity,
+    conference,
   ],
 } as const;
