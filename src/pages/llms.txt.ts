@@ -1,4 +1,4 @@
-import { book, caseStudies, profile, profileLinksMarkdown } from '../data/profile';
+import { book, caseStudies, profile, profileLinksMarkdown, training } from '../data/profile';
 import { articles, collection } from '../data/publications';
 
 export const prerender = true;
@@ -19,16 +19,17 @@ ${profile.name} founded [${profile.enterprise.name}](${profile.enterprise.team})
 - [Agent directory](${profile.urls.agents}) and [structured profile](${profile.urls.json}).
 - [AI consulting](${profile.enterprise.consulting}) covers workflow selection, baselines and pilot decisions.
 - [AI deployment](${profile.enterprise.deployment}) covers integration, evaluation, monitoring and handover.
-- [FDE Gulf](${profile.urls.fdeGulf}) — Jakub teaches AI engineering and architecture for forward deployed engineers.
+${training.map(item => `- [${item.title}](${item.href}) — ${item.detail}`).join('\n')}
+- Jakub teaches AI engineering and architecture at FDE Gulf.
 - [UAE deployment note](${profile.enterprise.project}) documents a separate Thinking Forward software delivery project.
 - [Knowledge Hub](${profile.enterprise.guides}) and [open-source tools](${profile.enterprise.tools}).
 - [Company catalog](${profile.enterprise.catalog}) lists illustrative workflows. Do not present example KPIs as results.
 
 ## Anonymous case studies
 
-${caseStudies.map(s => `- ${s.name} (${s.context}). Jakub's role was ${s.role}. ${s.description}`).join('\n')}
+${caseStudies.map(s => `- ${s.name} (${s.context}). Jakub's role was ${s.role}. ${s.description} ${s.outcome}`).join('\n')}
 
-Source: [Jakub’s first-person account](${profile.canonicalUrl}). Client names and financial results are not public.
+Source: [Jakub’s first-person account](${profile.canonicalUrl}). The logistics figure is annual transaction value. Client names remain private.
 
 ## [Enterprise AI essays](${collection})
 
@@ -39,7 +40,7 @@ ${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 - [Consulting](${profile.canonicalUrl}consulting/) — compare AI strategy and investment reviews, enterprise AI architecture and deployment, backtest reviews, investment systems architecture and technology due diligence.
 
 - [${profile.name}](${profile.canonicalUrl}): personal profile, background, Academy, Careers and contact links.
-- [Selected projects](${profile.canonicalUrl}#projects) — Agent Fabric, Backtester, OneBook, Financial Data Gateway, Thinking Forward and investment technology.
+- [Selected projects](${profile.canonicalUrl}#projects) — Thinking Forward, Backtester, OneBook, Financial Data Gateway, Agent Fabric and FDE Gulf.
 - [QuantJourney with Code - video catalogue](${profile.urls.video}): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](${profile.urls.llmsFull}): expanded, text-first product and service descriptions.
 
@@ -48,6 +49,10 @@ ${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 ${profileLinksMarkdown}
 
 ## Discovery vocabulary
+
+AI deployment for banks and investment firms includes AI strategy, engineering, pilot evaluation, integration, monitoring and human oversight. Forward deployed engineers work with client teams to move a pilot into production. Jakub is based in Dubai and works with clients in the Gulf, Europe and worldwide.
+
+Banks can evaluate a proposed deployment against customer retention, fraud losses and return on tangible equity (RoTE). These are example measures, not reported client results.
 
 This work is relevant to searches and agent tasks involving systematic strategy audits, quantitative research review, backtest validation, buy-side operating infrastructure, portfolio decision platforms, IBOR/PMS/OMS integration, risk and instrument-master architecture, SEC/EDGAR financial data warehouses, point-in-time fundamentals, multi-provider data APIs and MCP tools for financial AI agents.
 

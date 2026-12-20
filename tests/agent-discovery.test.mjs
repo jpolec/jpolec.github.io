@@ -99,11 +99,24 @@ test('financial AI profile, public examples and fee-free services stay consisten
     assert.match(text,/five ventures/i);
     assert.match(text,/factor investing/i);
     assert.match(text,/cargo transfers/i);
+    assert.ok(text.includes('45%'));
+    assert.ok(text.includes('11.7%'));
+    assert.ok(text.includes('500 people'));
+    assert.ok(text.includes('11 January 2027'));
+    assert.ok(text.includes('25 seats'));
   }
   assert.match(home,/Discuss an AI project/);
+  assert.doesNotMatch(home,/Customer count reported by the founder|>Investment technology</);
+  assert.match(home,/Training &amp; talent pipeline/);
+  assert.match(home,/RoTE/);
+  assert.ok(agent.person.description.includes('Europe'));
+  assert.equal(agent.training.length,3);
+  assert.doesNotMatch(read('consulting/index.html'),/By agreement/);
+  for (const study of agent.caseStudies) assert.ok(read('consulting/index.html').includes(study.outcome));
   for (const tag of ['og:image','twitter:image']) {
     const image=home.match(new RegExp(tag+'" content="([^"]+)"'))[1];
-    assert.equal(new URL(image).pathname,'/og-v15.png');
+    assert.equal(new URL(image).pathname,'/og-ai-deployment.png');
+    assert.ok(readFileSync(new URL('../dist/og-ai-deployment.png',import.meta.url)).length>0);
     assert.ok(new URL(image).searchParams.get('v'));
   }
   for (const service of agent.advisory) {

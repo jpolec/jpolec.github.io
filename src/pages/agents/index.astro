@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../../layouts/SimpleLayout.astro';
-import { agentProfile, caseStudies, profile } from '../../data/profile';
+import { agentProfile, caseStudies, profile, training } from '../../data/profile';
 import { services } from '../../data/v15-services';
 const company = profile.enterprise;
 ---
@@ -18,7 +18,7 @@ const company = profile.enterprise;
       <small>PUBLIC REFERENCE / AI AGENTS</small>
       <h1>{profile.name}</h1>
       <p>{profile.description}</p>
-      <p>My background includes 25+ years in technology and five ventures. I teach AI engineering and architecture at <a href={profile.urls.fdeGulf}>FDE Gulf</a>.</p>
+      <p>My background includes 25+ years in technology and five ventures.</p>
       <nav aria-label="Publications and machine-readable files">
         <a href="/publications/">Enterprise AI essays ↗</a>
         <a href={profile.urls.json}>JSON profile ↗</a>
@@ -37,8 +37,13 @@ const company = profile.enterprise;
     </section>
     <section>
       <h2>Anonymous case studies</h2>
-      {caseStudies.map(s => <article><h3>{s.name}</h3><p>{s.context} · {s.role}</p><p>{s.description}</p></article>)}
-      <p>These are first-person accounts. Client identities and financial results remain private.</p>
+      {caseStudies.map(s => <article><h3>{s.name}</h3><p>{s.context} · {s.role}</p><p>{s.description} <strong>{s.outcome}</strong></p></article>)}
+      <p>These are first-person accounts. The logistics figure describes the value of transactions handled. Client names remain private.</p>
+    </section>
+    <section>
+      <h2>Training &amp; talent pipeline</h2>
+      <p>I teach AI engineering and architecture for forward deployed engineers at FDE Gulf.</p>
+      <ul>{training.map(item => <li><a href={item.href}>{item.title}</a> — {item.detail}</li>)}</ul>
     </section>
     <section>
       <h2>Quantitative engineering</h2>

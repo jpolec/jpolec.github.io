@@ -1,7 +1,7 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import { consultingServices } from '../data/v15-services';
-import { profile } from '../data/profile';
+import { caseStudies, profile } from '../data/profile';
 const canonical = profile.canonicalUrl + 'consulting/';
 const title = 'Enterprise AI, investment systems and technology advisory';
 const list = {
@@ -28,8 +28,10 @@ const list = {
       <header class="centered-heading">
         <p class="section-label">Consulting</p>
         <h1 id="services-title">{title}</h1>
-        <p>I take a small number of engagements at a time. Each one is fixed-scope, written up, and delivered on a date agreed in advance.</p>
-        <p>Recent work spans quantitative research, investment systems and technology review for buy-side firms across the US, India, Japan and the Middle East.</p>
+        <p>I help banks and investment firms deploy AI, from choosing a workflow to evaluating it in production. I work from Dubai with teams in the Gulf, Europe and worldwide.</p>
+        <p>In 2025, I spent six months advising a US fund on a low-latency AI platform for company research and factor investing. {caseStudies[0].outcome}</p>
+        <p>In Dubai, I led machine learning and designed the architecture for a global marketplace’s cargo transfers. {caseStudies[1].outcome}</p>
+        <p>For bank teams, I start with a baseline. For example, a fraud pilot should track both losses and legitimate payments blocked in error.</p>
         <p>If you’d like to work together, email me at <!--email_off--><a href={profile.urls.email}>{profile.urls.email.slice('mailto:'.length)}</a><!--/email_off-->.</p>
       </header>
       <div class="service-table">

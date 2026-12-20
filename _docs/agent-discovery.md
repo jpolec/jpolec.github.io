@@ -29,7 +29,8 @@ Use the shared service data for descriptions and timelines. The consulting page 
 The home page keeps the #work-with-me link for older references.
 
 Use the same AI deployment description on the home page and in the agent profile.
-The two anonymous project accounts come from Jakub. Do not assign results to them without evidence.
+Jakub supplied the two anonymous project accounts and results. The logistics dollar figure is annual transaction value.
+Keep the training total separate from one course or cohort. Check the FDE Gulf date and capacity before each release.
 The public service pages omit prices. The site permits search, live answers and model training.
 Check the public robots.txt after each change to the domain policy.
 

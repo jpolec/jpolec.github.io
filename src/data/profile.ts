@@ -17,7 +17,7 @@ export const profile = {
   rolePhrase: 'AI deployment consultant for financial services',
   jobTitle: 'AI Deployment Consultant for Financial Services',
   description:
-    'Jakub Połeć (Jakub Polec) helps banks and investment firms deploy AI. Based in Dubai, he founded Thinking Forward and builds investment systems at QuantJourney.',
+    'Jakub Połeć (Jakub Polec) advises banks and investment firms on AI deployment. Based in Dubai, he works across the Gulf, Europe and worldwide.',
   disambiguatingDescription:
     'Founder of Thinking Forward and QuantJourney. He combines enterprise AI deployment with quantitative engineering for investment teams.',
   location: 'Dubai, UAE',
@@ -37,7 +37,7 @@ export const profile = {
     guides: 'https://thinkingforward.ai/knowledge/',
     tools: 'https://github.com/thinkingforwardai',
     catalog: 'https://thinkingforward.ai/agents/catalog.json',
-    coverage: 'Based in Dubai, the team serves the UAE, Saudi Arabia, Qatar and clients worldwide.',
+    coverage: 'Based in Dubai, the team serves clients across the UAE, Saudi Arabia, Qatar, Europe and worldwide.',
   },
   topics: ['AI deployment for financial services', 'AI consulting', 'AI deployment', 'Forward deployed engineering', 'Enterprise architecture', 'Quantitative engineering', 'Technology leadership'],
   career: {
@@ -89,16 +89,24 @@ export function projectUrl(domain: string) {
   return url.href;
 }
 
+export const training = [
+  { title: 'Academy', href: projectUrl('academy'), detail: 'More than 500 people trained across my AI, machine learning and quantitative finance courses.' },
+  { title: 'Careers', href: projectUrl('careers'), detail: '5 career paths with job listings, CV matching and skills assessments.' },
+  { title: 'FDE Gulf', href: profile.urls.fdeGulf, detail: '11 January 2027 · 25 seats for engineers learning to deploy AI with client teams.' },
+];
+
 export const caseStudies = [
   {
     name: 'Company research and factor investing',
-    description: 'Over six months, I advised a US investment fund on the architecture of a research environment we built. It combined machine learning and AI tools for company analysis and factor investing.',
+    description: 'Over six months, I advised a US investment fund on the architecture of a low-latency platform for company analysis and factor investing. We combined machine learning and AI tools in one research environment.',
+    outcome: 'The fund cut analysis time by 45%.',
     role: 'AI Architecture Advisor',
     context: 'United States · 2025',
   },
   {
     name: 'Cargo transfers for a global marketplace',
-    description: 'I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The project covered transshipment logistics for a marketplace shipping goods worldwide.',
+    description: 'I led the machine learning work and designed the AI architecture for cargo transfers in Dubai. The new logistics business handled hundreds of millions of US dollars in transactions each year.',
+    outcome: 'Container and vessel utilisation improved by 11.7%.',
     role: 'Machine Learning Lead and Architecture Designer',
     context: 'Dubai, UAE · 2022',
   },
