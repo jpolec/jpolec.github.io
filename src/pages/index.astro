@@ -152,17 +152,45 @@ const selectedPosts = [
     </section>
 
     <section class="recent-talk" aria-labelledby="recent-talks-title">
-      <figure>
-        <img src="/abu-dhabi-corniche.jpg" alt="Abu Dhabi’s Corniche waterfront and skyline" width="320" height="240" loading="lazy" decoding="async" />
-      </figure>
-      <div>
-        <h2 class="section-label" id="recent-talks-title">Selected talks &amp; conferences</h2>
-        <h3>Investor EQD — Abu Dhabi</h3>
-        <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
-        <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
-        <h3>New Age Banking Summit — Oman</h3>
-        <p class="talk-date"><time datetime="2019">2019</time> · Speaker · Oracle</p>
-        <a class="more-link" href="https://newagebankingsummit.com/oman/speakers/jakub-polec/" target="_blank" rel="noopener">Speaker profile <span aria-hidden="true">↗</span></a>
+      <header class="work-heading">
+        <h2 class="section-label" id="recent-talks-title">Selected talks &amp; interviews</h2>
+      </header>
+      <div class="work-list">
+        <article>
+          <div>
+            <h3>Investor EQD — Abu Dhabi</h3>
+            <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
+          </div>
+          <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
+          <img src="/abu-dhabi-corniche.jpg" alt="Abu Dhabi’s Corniche waterfront and skyline" width="320" height="240" loading="lazy" decoding="async" />
+        </article>
+        <article>
+          <div>
+            <h3>Databento — Quants Worth Following</h3>
+            <p class="talk-date"><time datetime="2025-05-30">30 May 2025</time> · Interview with Christina Qi</p>
+          </div>
+          <p>I discussed my path from physics at CERN to systematic investing, launching a fund and building Quant Journey.</p>
+          <div class="project-links">
+            <a href="https://databento.com/blog/quants-worth-following-jakub-polec" target="_blank" rel="noopener">Read the interview <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h3>OPEN Tech Talks — Episode 160</h3>
+            <p class="talk-date"><time datetime="2025-08-02">2 August 2025</time> · Podcast with Kashif Manzoor</p>
+          </div>
+          <p>We discussed how hedge funds use specialized AI agents and what infrastructure those agents need.</p>
+          <div class="project-links">
+            <a href="https://www.youtube.com/watch?v=98XZOBjzNH0" target="_blank" rel="noopener">Watch the episode <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article>
+          <h3>New Age Banking Summit — Oman</h3>
+          <p class="talk-date"><time datetime="2019">2019</time> · Speaker · Oracle</p>
+          <div class="project-links">
+            <a href="https://newagebankingsummit.com/oman/speakers/jakub-polec/" target="_blank" rel="noopener">Speaker profile <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -366,13 +394,10 @@ const selectedPosts = [
   main a.outline-button:is(:hover, :focus-visible) { background: var(--interactive-green); color: #fff; outline-color: var(--interactive-green); }
 
 
-  .recent-talk { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 55ch); justify-content: center; align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(28px, 5vw, 60px) 0; }
-  .recent-talk figure { width: min(100%, 320px); }
-  .recent-talk img { display: block; width: 100%; height: auto; }
-  .recent-talk h3 { margin-top: 12px; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.2 Georgia, serif; }
-  .recent-talk p + h3 { margin-top: 32px; }
-  .recent-talk .talk-date { margin: 12px 0; font-size: .85rem; }
-  .recent-talk p + p { max-width: 55ch; font: 1.05rem/1.6 Georgia, serif; }
+  .recent-talk { padding-top: 24px; }
+  .recent-talk .work-list > article { padding: 14px 0; }
+  .recent-talk .talk-date { font-size: .82rem; }
+  .recent-talk img { width: 88px; height: auto; justify-self: end; }
 
   .large-section { padding: clamp(72px, 10vw, 130px) 0; }
   .centered-heading { max-width: 760px; margin: 0 auto 54px; text-align: center; }
@@ -432,6 +457,9 @@ const selectedPosts = [
   .more-link { font-size: .82rem; line-height: 1.6; text-decoration: none; }
   @media (max-width: 820px) {
     .work-list > :is(article, a) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .recent-talk .work-list > article { gap: 5px; }
+    .recent-talk img { position: absolute; top: 14px; right: 0; width: 64px; }
+    .recent-talk article:first-child > div { padding-right: 76px; min-height: 48px; }
     .project-links { justify-content: flex-start; gap: 10px 24px; }
     .work-section:not(.training) .read-link { justify-self: start; }
     .read-link, .project-links { padding-block: 4px; }
@@ -451,8 +479,6 @@ const selectedPosts = [
   }
 
   @media (max-width: 520px) {
-    .recent-talk { grid-template-columns: minmax(0, 1fr); }
-    .recent-talk figure { justify-self: center; }
     .editorial-shell { width: calc(100% - 28px); padding-top: 12px; }
     .profile-header h1 { font-size: clamp(2.65rem, 14vw, 4.2rem); letter-spacing: .025em; }
     .profile-header .profile-discipline { margin-top: 16px; font-size: .84rem; }
