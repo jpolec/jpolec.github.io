@@ -156,10 +156,13 @@ const selectedPosts = [
         <img src="/abu-dhabi-corniche.jpg" alt="Abu Dhabi’s Corniche waterfront and skyline" width="320" height="240" loading="lazy" decoding="async" />
       </figure>
       <div>
-        <h2 class="section-label" id="recent-talks-title">Recent talks &amp; conferences</h2>
+        <h2 class="section-label" id="recent-talks-title">Selected talks &amp; conferences</h2>
         <h3>Investor EQD — Abu Dhabi</h3>
         <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
         <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
+        <h3>New Age Banking Summit — Oman</h3>
+        <p class="talk-date"><time datetime="2019">2019</time> · Speaker · Oracle</p>
+        <a class="more-link" href="https://newagebankingsummit.com/oman/speakers/jakub-polec/" target="_blank" rel="noopener">Speaker profile <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -367,6 +370,7 @@ const selectedPosts = [
   .recent-talk figure { width: min(100%, 320px); }
   .recent-talk img { display: block; width: 100%; height: auto; }
   .recent-talk h3 { margin-top: 12px; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.2 Georgia, serif; }
+  .recent-talk p + h3 { margin-top: 32px; }
   .recent-talk .talk-date { margin: 12px 0; font-size: .85rem; }
   .recent-talk p + p { max-width: 55ch; font: 1.05rem/1.6 Georgia, serif; }
 
