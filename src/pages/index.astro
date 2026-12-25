@@ -207,7 +207,7 @@ const selectedPosts = [
       </div>
     </section>
 
-    <section class="recent-talk" aria-labelledby="recent-talks-title">
+    <section class="work-section recent-talk" aria-labelledby="recent-talks-title">
       <header class="work-heading">
         <h2 id="recent-talks-title">Selected talks &amp; interviews</h2>
       </header>
@@ -218,7 +218,9 @@ const selectedPosts = [
             <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
           </div>
           <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
-          <img src="/abu-dhabi-corniche.jpg" alt="Abu Dhabi’s Corniche waterfront and skyline" width="320" height="240" loading="lazy" decoding="async" />
+          <div class="project-links">
+            <a href="https://eqderivatives.com/event/investor-eqd-abu-dhabi-2026#:~:text=Featured%20Speakers" target="_blank" rel="noopener">View speakers <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
         <article>
           <div>
@@ -394,10 +396,8 @@ const selectedPosts = [
   main a.outline-button:is(:hover, :focus-visible) { background: var(--interactive-green); color: #fff; outline-color: var(--interactive-green); }
 
 
-  .recent-talk { padding-top: 24px; }
   .recent-talk .work-list > article { padding: 14px 0; }
   .recent-talk .talk-date { font-size: .82rem; }
-  .recent-talk img { width: 88px; height: auto; justify-self: end; }
 
   .large-section { padding: clamp(72px, 10vw, 130px) 0; }
   .centered-heading { max-width: 760px; margin: 0 auto 54px; text-align: center; }
@@ -458,8 +458,6 @@ const selectedPosts = [
   @media (max-width: 820px) {
     .work-list > :is(article, a) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .recent-talk .work-list > article { gap: 5px; }
-    .recent-talk img { position: absolute; top: 14px; right: 0; width: 64px; }
-    .recent-talk article:first-child > div { padding-right: 76px; min-height: 48px; }
     .project-links { justify-content: flex-start; gap: 10px 24px; }
     .work-section:not(.training) .read-link { justify-self: start; }
     .read-link, .project-links { padding-block: 4px; }
