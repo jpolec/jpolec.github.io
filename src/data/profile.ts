@@ -138,7 +138,6 @@ export const press = {
   interview: 'https://di.com.pl/peryskoppl-podpowie-co-kupic-wywiad-30872',
   launch: 'https://di.com.pl/peryskop-zbiera-opinie-i-nie-zawsze-rozumie-pytania-26909',
   seedcamp: 'https://seedcamp.com/views/winners-and-action-from-mini-seedcamp/',
-  aulery: 'https://technofobia.beehiiv.com/p/poegnanie-z-aula-polska-newsletter-artura-kurasiskiego',
   forsal: 'https://forsal.pl/artykuly/467868%2Cgrouponcom-i-jego-klony-czyli-grupowe-dyktowanie-niskich-cen.html',
   summit: 'https://newagebankingsummit.com/oman/speakers/jakub-polec/',
   secp: 'https://secp.gov.pk/wp-content/uploads/2019/11/Press-Release-Nov-26-SECP-engages-industry-on-its-Digital-Transformation-journey.pdf',
@@ -147,6 +146,7 @@ export const press = {
   wprost: 'https://www.wprost.pl/tygodnik/10822/kod-czerwony.html',
   puls: 'https://www.pb.pl/a-czasem-dostaja-je-za-darmo-34636',
   databento: 'https://databento.com/blog/quants-worth-following-jakub-polec',
+  eqdSpeaker: 'https://eqderivatives.com/speaker/jakub-polec',
   eqd: 'https://eqderivatives.com/event/investor-eqd-abu-dhabi-2026',
 };
 
@@ -183,12 +183,13 @@ const personEntity = {
       '@type': 'Organization', name: 'Peryskop',
       founder: { '@id': profile.personId },
       award: ['Mini Seedcamp Prague 2010', 'Aulery 2010'],
-      subjectOf: [press.seedcamp, press.aulery, press.launch].map(url => ({ '@type': 'WebPage', url })),
+      subjectOf: [press.seedcamp, press.launch].map(url => ({ '@type': 'WebPage', url })),
     },
   ],
   subjectOf: [
     { '@type': 'Article', name: 'Peryskop.pl podpowie, co kupić', url: press.interview, inLanguage: 'pl' },
     { '@type': 'WebPage', name: 'New Age Banking Summit Oman — ' + summitRole, url: press.summit },
+    { '@type': 'WebPage', name: 'Investor EQD Abu Dhabi — Jakub Polec, Founder, CIO and CTO of QuantJourney', url: press.eqdSpeaker },
     { '@type': 'Article', name: 'Quants Worth Following — Jakub Polec', url: press.databento },
   ],
   knowsAbout: profile.topics,
@@ -208,6 +209,7 @@ export const conference = {
   '@type': 'Event',
   '@id': profile.canonicalUrl + '#recent-talks-title',
   name: 'Investor EQD — Abu Dhabi',
+  url: press.eqd,
   startDate: '2026-11-18',
   endDate: '2026-11-19',
   location: {

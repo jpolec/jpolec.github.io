@@ -16,7 +16,7 @@ const schema = {
   ...(page.slug === 'about' && { mainEntity: agentProfile }),
   ...(page.slug === 'press' && {
     about: { '@id': profile.personId },
-    citation: page.sections.flatMap(section => section.entries?.map(entry => entry.url) ?? []),
+    citation: page.sections.flatMap(section => section.entries?.flatMap(entry => entry.sources?.map(([, url]) => url) ?? []) ?? []),
   }),
   ...(isService && { mainEntity: {
     '@type': 'Service', name: page.title, url: page.url, provider: { '@id': profile.personId },
@@ -40,7 +40,9 @@ const schema = {
           <article>
             <h3>{entry.title}</h3>
             <p>{entry.text}</p>
-            <a href={entry.url}>{entry.source} <span aria-hidden="true">↗</span></a>
+            {entry.sources?.map(([label, url], index) => (
+              <>{index > 0 && ' · '}<a href={url}>{label} <span aria-hidden="true">↗</span></a></>
+            ))}
           </article>
         ))}
         {section.links && <div class="links">{section.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>}

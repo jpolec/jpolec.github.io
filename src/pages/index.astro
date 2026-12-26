@@ -220,9 +220,10 @@ const selectedPosts = [
             <h3>Investor EQD — Abu Dhabi</h3>
             <p class="talk-date"><time datetime="2026-11-18">18</time>–<time datetime="2026-11-19">19 November 2026</time> · The St. Regis Abu Dhabi</p>
           </div>
-          <p>I joined a panel on AI infrastructure with Thomas Schmelzer (ADIA) and Golam Sakline (Wealth Management, CIO Office, Emirates NBD).</p>
+          <p>As Founder, CIO and CTO of QuantJourney, I joined Thomas Schmelzer and Golam Sakline to discuss AI infrastructure for institutional investing.</p>
           <div class="project-links">
-            <a href="https://eqderivatives.com/event/investor-eqd-abu-dhabi-2026#:~:text=Featured%20Speakers" target="_blank" rel="noopener">View speakers <span aria-hidden="true">↗</span></a>
+            <a href={press.eqdSpeaker} target="_blank" rel="noopener">Speaker profile <span aria-hidden="true">↗</span></a>
+            <a href={press.eqd + '#:~:text=Featured%20Speakers'} target="_blank" rel="noopener">View speakers <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article>
@@ -465,6 +466,7 @@ const selectedPosts = [
   .profile-columns a, .project-links a { text-decoration: none; }
   .read-link { justify-self: end; }
   .project-links a::after { content: ''; position: absolute; inset: 0; }
+  .recent-talk .project-links a:not(:last-child) { position: relative; z-index: 1; }
   .work-list > :is(article, a):is(:hover, :focus-within) {
     --muted: var(--interactive-green);
     color: var(--interactive-green);
