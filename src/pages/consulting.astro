@@ -1,7 +1,7 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import { consultingServices } from '../data/v15-services';
-import { caseStudies, profile } from '../data/profile';
+import { caseStudies, press, profile } from '../data/profile';
 const canonical = profile.canonicalUrl + 'consulting/';
 const title = 'AI deployment and investment research';
 const list = {
@@ -55,6 +55,12 @@ const list = {
             </div>
           </article>
         ))}
+      </section>
+      <section class="service-description">
+        <h2><a href="/press/">Selected interviews and workshops</a></h2>
+        <p><a href={press.interview}>Natural language processing at Peryskop</a> · How we generated product descriptions from reviews (Polish, 2010).</p>
+        <p><a href={press.secp}>Digital transformation at SECP</a> · A workshop I co-led for Pakistan’s capital markets regulator at Oracle (PDF, 2019).</p>
+        <p><a href={press.databento}>Systematic investing at QuantJourney</a> · My interview with Databento on building an investment research business (2025).</p>
       </section>
     </section>
   </main>

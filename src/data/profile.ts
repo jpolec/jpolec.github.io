@@ -40,7 +40,7 @@ export const profile = {
     catalog: 'https://thinkingforward.ai/agents/catalog.json',
     coverage: 'Based in Dubai, the team serves clients across the UAE, Saudi Arabia, Qatar, Europe and worldwide.',
   },
-  topics: ['AI deployment for financial services', 'AI consulting', 'AI deployment', 'Forward deployed engineering', 'Enterprise architecture', 'Quantitative engineering', 'Technology leadership'],
+  topics: ['AI deployment for financial services', 'AI consulting', 'AI deployment', 'Forward deployed engineering', 'Enterprise architecture', 'Quantitative engineering', 'Technology leadership', 'Machine learning', 'Natural language processing', 'Quantitative finance', 'Enterprise AI'],
   career: {
     oracleTitle: 'Head of Industry and Innovation, Director, ECEMEA',
     startups: 'five ventures',
@@ -134,6 +134,24 @@ const thinkingForward = {
   founder: { '@id': profile.personId },
 } as const;
 
+export const press = {
+  interview: 'https://di.com.pl/peryskoppl-podpowie-co-kupic-wywiad-30872',
+  launch: 'https://di.com.pl/peryskop-zbiera-opinie-i-nie-zawsze-rozumie-pytania-26909',
+  seedcamp: 'https://seedcamp.com/views/winners-and-action-from-mini-seedcamp/',
+  aulery: 'https://technofobia.beehiiv.com/p/poegnanie-z-aula-polska-newsletter-artura-kurasiskiego',
+  forsal: 'https://forsal.pl/artykuly/467868%2Cgrouponcom-i-jego-klony-czyli-grupowe-dyktowanie-niskich-cen.html',
+  summit: 'https://newagebankingsummit.com/oman/speakers/jakub-polec/',
+  secp: 'https://secp.gov.pk/wp-content/uploads/2019/11/Press-Release-Nov-26-SECP-engages-industry-on-its-Digital-Transformation-journey.pdf',
+  muscat: 'https://www.omanobserver.om/ampArticle/47083',
+  delhi: 'https://starofmysore.com/dr-shalini-urs-speak-smart-cities-expo-conference-new-delhi/',
+  wprost: 'https://www.wprost.pl/tygodnik/10822/kod-czerwony.html',
+  puls: 'https://www.pb.pl/a-czasem-dostaja-je-za-darmo-34636',
+  databento: 'https://databento.com/blog/quants-worth-following-jakub-polec',
+  eqd: 'https://eqderivatives.com/event/investor-eqd-abu-dhabi-2026',
+};
+
+export const summitRole = 'Oracle Business Innovation Director and Oracle NEXT Leader for MEA & Turkey';
+
 const personEntity = {
   '@type': 'Person',
   '@id': profile.personId,
@@ -157,6 +175,22 @@ const personEntity = {
     url: profile.organisation.url,
     founder: { '@id': profile.personId },
   }],
+  alumniOf: [
+    { '@type': 'EducationalOrganization', name: 'University of Warsaw' },
+    { '@type': 'Organization', name: 'Microsoft' },
+    { '@type': 'Organization', name: 'Oracle' },
+    {
+      '@type': 'Organization', name: 'Peryskop',
+      founder: { '@id': profile.personId },
+      award: ['Mini Seedcamp Prague 2010', 'Aulery 2010'],
+      subjectOf: [press.seedcamp, press.aulery, press.launch].map(url => ({ '@type': 'WebPage', url })),
+    },
+  ],
+  subjectOf: [
+    { '@type': 'Article', name: 'Peryskop.pl podpowie, co kupić', url: press.interview, inLanguage: 'pl' },
+    { '@type': 'WebPage', name: 'New Age Banking Summit Oman — ' + summitRole, url: press.summit },
+    { '@type': 'Article', name: 'Quants Worth Following — Jakub Polec', url: press.databento },
+  ],
   knowsAbout: profile.topics,
   sameAs: [...profile.socialProfiles.map(p => p.href), profile.enterprise.team],
 } as const;
