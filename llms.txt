@@ -44,6 +44,7 @@ Source: [Jakub’s first-person account](https://jakubpolec.com/consulting/). Th
 
 ## [Enterprise AI essays](https://jakubpolec.com/publications/)
 
+- [Building an AI Startup in 2007 — What We Learned Before the Deep Learning Revolution](https://jakubpolec.com/research/building-an-ai-startup-in-2007/)
 - [Why Long Agent Runs Get Expensive](https://jakubpolec.com/publications/agent-context-cost/)
 - [How Reliable Is a Twenty-Step Agent?](https://jakubpolec.com/publications/agent-reliability/)
 - [What an AI Agent Can See](https://jakubpolec.com/publications/agent-loop/)
