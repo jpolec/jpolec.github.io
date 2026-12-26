@@ -59,8 +59,8 @@ test('social cards identify the profile and keep the search description', () => 
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(urls).size,32);
-  assert.equal(urls.length,32);
+  assert.equal(new Set(urls).size,33);
+  assert.equal(urls.length,33);
   assert.ok(urls.includes(site+'agents/'));
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   for(const url of urls){
@@ -221,8 +221,8 @@ test('the profile links the book, conference and videos to the same person', () 
   for (const date of [agent.event.startDate,agent.event.endDate]) assert.ok(home.includes('datetime="'+date+'"'));
 });
 
-test('eight profile pages are reachable from the homepage and connect to all service details', () => {
-  const slugs = ['about','enterprise-ai','ai-agent-engineering','quantitative-finance',
+test('nine profile pages are reachable from the homepage and connect to all service details', () => {
+  const slugs = ['about','press','enterprise-ai','ai-agent-engineering','quantitative-finance',
     'technology-leadership','ai-consulting-dubai','case-studies','open-source'];
   const agent = JSON.parse(read('agents/profile.json'));
   assert.deepEqual(agent.pages.map(p => p.url).sort(), slugs.map(s => site+s+'/').sort());
@@ -248,4 +248,21 @@ test('eight profile pages are reachable from the homepage and connect to all ser
     for(const file of ['llms.txt','llms-full.txt']) assert.ok(read(file).includes(url),url);
   }
   for (const study of agent.caseStudies) assert.ok(read('case-studies/index.html').includes(study.outcome));
+});
+
+test('press sources support the biography and distinguish company awards', () => {
+  assert.match(read('index.html').match(/<nav\b.*?<\/nav>/s)[0], /href="\/press\/"[^>]*>Press<\/a>/);
+  const page = read('press/index.html');
+  const person = graph(read('about/index.html')).mainEntity;
+  assert.equal(graph(page).about['@id'], identity);
+  const company = person.alumniOf.find(org => org.name === 'Peryskop');
+  assert.equal(company.founder['@id'], identity);
+  assert.deepEqual(company.award, ['Mini Seedcamp Prague 2010', 'Aulery 2010']);
+  assert.equal(person.award, undefined);
+  for (const {url} of [...person.subjectOf, ...company.subjectOf]) {
+    assert.ok(graph(page).citation.includes(url));
+    assert.ok(page.includes('href="'+url+'"'));
+  }
+  for (const file of ['index.html','about/index.html','consulting/index.html'])
+    assert.ok(read(file).includes('href="/press/"'));
 });

@@ -1,6 +1,6 @@
 Tags: search, AI, profile
 Created: 2026-12-18
-Updated: 2026-12-20
+Updated: 2026-12-26
 ADRs: None
 
 # Profile discovery
@@ -12,7 +12,7 @@ Use https://jakubpolec.com/#person for Jakub Połeć (Jakub Polec) across domain
 Keep the Thinking Forward team link as a public profile URL.
 The book and the Investor EQD event refer to the same person through author and performer.
 
-The route in src/pages/[slug].astro uses src/data/profile-pages.ts for eight public pages.
+The route in src/pages/[slug].astro uses src/data/profile-pages.ts for nine public pages.
 The Background link opens /about/. Keep the redirects for old paths below /about/.
 The Dubai link opens /ai-consulting-dubai/. The Consulting headings link to the cases and services.
 Keep the existing wording, layout and keyboard focus styles. Compare mobile and desktop screenshots after link changes.
@@ -47,7 +47,18 @@ Keep the training total separate from one course or cohort. Check the FDE Gulf d
 The public service pages omit prices. The site permits search, live answers and model training.
 Check the public robots.txt after each change to the domain policy.
 
+The /press/ page links to external sources. Keep the URLs in src/data/profile.ts.
+Use subjectOf for interviews and speaker profiles. Assign both startup awards to Peryskop.
+The sources document the product in 2009. The founder supplies the 2007 date.
+
+IndexNow verifies the site with a public UTF-8 file in public/{key}.txt.
+The file name without the extension must match the file contents.
+After publication, verify the live file and each changed URL before submission.
+See https://www.indexnow.org/documentation for the protocol.
+
 ## Changelog
+
+- 2026-12-26 — Add the career history and press sources. No ADR applies.
 
 - 2026-12-20 — Add eight profile pages, link the services and use one identifier for the person, book author and speaker. No ADR applies.
 

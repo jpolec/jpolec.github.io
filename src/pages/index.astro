@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
-import { book, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
+import { book, press, summitRole, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
 import { articles } from '../data/publications';
 
 const situations = [
@@ -75,6 +75,7 @@ const selectedPosts = [
         <div class="work-links">
           <a href="#projects">Projects</a>
           <a href="#published-title">Research</a>
+          <a href="/press/">Press</a>
           <a href="/consulting/">Consulting</a>
           <a href={book.url} target="_blank" rel="noopener">Book</a>
         </div>
@@ -133,7 +134,7 @@ const selectedPosts = [
       <article>
         <p class="section-label"><a href="/about/">Background</a></p>
         <p>My 25+ years in technology include senior innovation and leadership roles at Microsoft and Oracle. Across five ventures, I’ve combined hands-on engineering with building and leading teams.</p>
-        <p>My background is in physics at the University of Warsaw, the University of Amsterdam and CERN. In 2007, I founded an AI company focused on machine learning and natural language processing.</p>
+        <p>My background is in physics at the University of Warsaw, the University of Amsterdam and CERN. In 2007, I founded an AI company focused on machine learning and natural language processing. <a href="/about/">Career history →</a></p>
         <p>Today, I lead <a href={profile.enterprise.url}>{profile.enterprise.name}</a>, a boutique AI consultancy focused on enterprise AI strategy, engineering and deployment. We help organisations identify valuable use cases and take AI systems from pilot to production.</p>
         <p>I also build investment systems at <a href={profile.organisation.url}>{profile.organisation.name}</a>, develop open-source research tools and write about quantitative finance.</p>
       </article>
@@ -210,6 +211,7 @@ const selectedPosts = [
     <section class="work-section recent-talk" aria-labelledby="recent-talks-title">
       <header class="work-heading">
         <h2 id="recent-talks-title">Selected talks &amp; interviews</h2>
+        <a class="more-link" href="/press/">All press and talks →</a>
       </header>
       <div class="work-list">
         <article>
@@ -229,7 +231,7 @@ const selectedPosts = [
           </div>
           <p>I discussed my path from physics at CERN to systematic investing, launching a fund and building Quant Journey.</p>
           <div class="project-links">
-            <a href="https://databento.com/blog/quants-worth-following-jakub-polec" target="_blank" rel="noopener">Read the interview <span aria-hidden="true">↗</span></a>
+            <a href={press.databento} target="_blank" rel="noopener">Read the interview <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article>
@@ -244,9 +246,9 @@ const selectedPosts = [
         </article>
         <article>
           <h3>New Age Banking Summit — Oman</h3>
-          <p class="talk-date"><time datetime="2019">2019</time> · Speaker · Oracle</p>
+          <p class="talk-date"><time datetime="2019">2019</time> · Speaker · {summitRole}</p>
           <div class="project-links">
-            <a href="https://newagebankingsummit.com/oman/speakers/jakub-polec/" target="_blank" rel="noopener">Speaker profile <span aria-hidden="true">↗</span></a>
+            <a href={press.summit} target="_blank" rel="noopener">Speaker profile <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -372,7 +374,7 @@ const selectedPosts = [
     .social-row { margin-left: auto; }
   }
   @media (max-width: 520px) {
-    .work-links { width: 100%; justify-content: space-between; }
+    .work-links { width: 100%; gap: 1.5vw; justify-content: space-between; }
     .work-links a { font-size: clamp(.68rem, 3.2vw, .8rem); }
   }
 

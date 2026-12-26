@@ -1,6 +1,6 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
-import { profile } from '../data/profile';
+import { agentProfile, profile } from '../data/profile';
 import type { profilePages } from '../data/profile-pages';
 
 interface Props {
@@ -13,7 +13,11 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': page.slug === 'about' ? 'AboutPage' : 'WebPage',
   name: page.title, url: page.url, description: page.description, author: person,
-  ...(page.slug === 'about' && { mainEntity: person }),
+  ...(page.slug === 'about' && { mainEntity: agentProfile }),
+  ...(page.slug === 'press' && {
+    about: { '@id': profile.personId },
+    citation: page.sections.flatMap(section => section.entries?.map(entry => entry.url) ?? []),
+  }),
   ...(isService && { mainEntity: {
     '@type': 'Service', name: page.title, url: page.url, provider: { '@id': profile.personId },
     description: page.description,
@@ -32,6 +36,13 @@ const schema = {
       <section>
         <h2>{section.heading}</h2>
         {section.paragraphs.map(text => <p>{text}</p>)}
+        {section.entries?.map(entry => (
+          <article>
+            <h3>{entry.title}</h3>
+            <p>{entry.text}</p>
+            <a href={entry.url}>{entry.source} <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
         {section.links && <div class="links">{section.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>}
       </section>
     ))}
@@ -48,6 +59,10 @@ const schema = {
   h1, h2 { font: 400 clamp(1.18rem, 2vw, 1.42rem)/1.25 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; text-transform: uppercase; letter-spacing: .025em; margin: 0; overflow-wrap: anywhere; }
   h1 { font-size: clamp(1.55rem, 4vw, 3rem); }
   p { font: 1.08rem/1.65 Georgia, serif; margin: 1rem 0; }
+  article { margin-top: 2rem; }
+  article h3 { font: 600 1.1rem/1.4 system-ui, sans-serif; margin: 0; }
+  article p { margin: .45rem 0; }
+  article a { color: #0d624a; font-size: .94rem; line-height: 1.6; }
   header p { color: #36516e; font-size: 1.22rem; line-height: 1.48; margin-bottom: 0; }
   footer, .links { margin-top: 1.5rem; }
   a { text-underline-offset: .2em; }

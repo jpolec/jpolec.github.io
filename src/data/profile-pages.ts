@@ -1,8 +1,9 @@
-import { book, caseStudies, profile, projectUrl } from './profile';
+import { book, caseStudies, press, profile, projectUrl, summitRole } from './profile';
 
 type Section = {
   heading: string;
   paragraphs: string[];
+  entries?: { title: string; text: string; source: string; url: string }[];
   links?: [label: string, href: string][];
 };
 type ProfilePage = {
@@ -24,9 +25,31 @@ const pages: ProfilePage[] = [
         heading: 'From physics to software',
         paragraphs: [
           'My background in physics took me to the University of Warsaw, the University of Amsterdam and CERN. Physics gave me a habit I still use in design reviews. When someone shows me a result, I ask how they measured it.',
-          'In 2007, I founded a company working on machine learning and natural language processing. My career has also included senior innovation and leadership roles at Microsoft and Oracle.',
+          'Polish publications use my name Jakub Połeć. You’ll also find me listed as Jakub Polec in international conference programmes.',
         ],
         links: [['From CERN to enterprise AI', '/publications/cern-to-enterprise-ai/']],
+      },
+      {
+        heading: '2000–2001 · Microsoft',
+        paragraphs: ['At Microsoft, I spoke to Puls Biznesu about database software and to Wprost about the limits of software security guarantees.'],
+        links: [['Puls Biznesu · Polish', press.puls], ['Wprost · Polish', press.wprost]],
+      },
+      {
+        heading: '2007–2010 · Peryskop',
+        paragraphs: [
+          'In 2007, I founded a company working on machine learning and natural language processing. Our product, Peryskop, helped shoppers compare products by analysing what people wrote in reviews.',
+          'In 2009, Dziennik Internautów reported on our use of semantic analysis. A year later, I explained how our software generated product descriptions. Peryskop won recognition at both Mini Seedcamp Prague and the Aulery awards in 2010.',
+        ],
+        links: [['Peryskop interview · Polish', press.interview], ['Seedcamp winners', press.seedcamp], ['Aulery · Polish', press.aulery]],
+      },
+      {
+        heading: '2017–2019 · Oracle',
+        paragraphs: [
+          'In 2017, the Smart Cities conference in New Delhi listed me as an Oracle speaker. In 2018, Bank Muscat announced me as a speaker on technology in banking.',
+          'In 2019, the New Age Banking Summit listed me as ' + summitRole + '. I worked with customers across the Middle East, Africa and Turkey to design new products and services.',
+          'That year, I also co-led a workshop for Pakistan’s Securities and Exchange Commission. We used design thinking to identify problems in the services the regulator provided.',
+        ],
+        links: [['Summit profile', press.summit], ['Regulator’s release · PDF', press.secp], ['All press, talks and recognition', '/press/']],
       },
       {
         heading: 'The companies I lead',
@@ -42,6 +65,46 @@ const pages: ProfilePage[] = [
           'I teach engineers how to work alongside client teams at FDE Gulf. My two-volume book Quant Interviews covers quantitative finance through questions, derivations and code in Python, C++ and SQL.',
         ],
         links: [['Quant Interviews', book.url], ['FDE Gulf', profile.urls.fdeGulf], ['My essays', '/publications/'], ['Open-source tools', '/open-source/']],
+      },
+    ],
+  },
+  {
+    slug: 'press',
+    title: 'Press, Talks & Recognition',
+    description: 'Interviews, talks and awards tracing Jakub Połeć (Jakub Polec) from Microsoft and Peryskop through Oracle to QuantJourney.',
+    intro: 'I’m Jakub Połeć, also listed as Jakub Polec. These interviews, conference programmes and award announcements document my work in technology and finance since 2000.',
+    sections: [
+      {
+        heading: 'AI and entrepreneurship',
+        paragraphs: [],
+        entries: [
+          { title: '2010 · How Peryskop wrote product descriptions', text: 'I explained how we used natural language processing to turn consumer reviews into product descriptions and help shoppers search in their own words.', source: 'Dziennik Internautów interview · Polish', url: press.interview },
+          { title: '2010 · Mini Seedcamp Prague', text: 'Peryskop, the company I founded, was one of five winners selected by popular vote in Prague.', source: 'Seedcamp announcement', url: press.seedcamp },
+          { title: '2010 · Aulery awards', text: 'Aula Polska recognised Peryskop in its annual startup awards. Artur Kurasiński recalls the winners in his history of the event.', source: 'Aula Polska retrospective · Polish', url: press.aulery },
+          { title: '2010 · Group buying in Poland', text: 'Forsal quoted me as the founder of Peryskop on why shoppers were turning to group discounts.', source: 'Forsal · Polish', url: press.forsal },
+          { title: '2009 · Searching product reviews', text: 'Dziennik Internautów tested how Peryskop interpreted questions about products and reported where the search still fell short.', source: 'Dziennik Internautów review · Polish', url: press.launch },
+        ],
+      },
+      {
+        heading: 'Enterprise technology and banking',
+        paragraphs: [],
+        entries: [
+          { title: '2019 · Securities and Exchange Commission of Pakistan', text: 'As part of Oracle Dubai, I co-led a workshop on digital transformation for Pakistan’s capital markets regulator.', source: 'SECP press release · PDF', url: press.secp },
+          { title: '2019 · New Age Banking Summit, Oman', text: 'The organisers described my work with large customers as ' + summitRole + '.', source: 'Speaker profile', url: press.summit },
+          { title: '2018 · Bank Muscat Technology Evolution', text: 'The conference announcement listed me as Digital Innovation Director for Oracle in the Middle East, Africa and Turkey.', source: 'Oman Observer', url: press.muscat },
+          { title: '2017 · Smart Cities Expo, New Delhi', text: 'Star of Mysore listed me on the programme as Oracle’s digital transformation programme manager for the Middle East and Africa.', source: 'Star of Mysore', url: press.delhi },
+          { title: '2001 · Software security', text: 'I spoke on behalf of Microsoft about what a software supplier can guarantee when it comes to security.', source: 'Wprost · Polish', url: press.wprost },
+          { title: '2000 · Database software', text: 'Puls Biznesu quoted me at Microsoft on the release of database software and how it would be sold.', source: 'Puls Biznesu · Polish', url: press.puls },
+        ],
+      },
+      {
+        heading: 'Quantitative finance',
+        paragraphs: [],
+        entries: [
+          { title: '2026 · Investor EQD, Abu Dhabi', text: 'I joined a panel on AI infrastructure with Thomas Schmelzer and Golam Sakline.', source: 'Investor EQD programme', url: press.eqd },
+          { title: '2025 · Quants Worth Following', text: 'I spoke with Christina Qi about moving from particle physics at CERN to systematic investing and building QuantJourney.', source: 'Databento interview', url: press.databento },
+        ],
+        links: [['Read my career history', '/about/']],
       },
     ],
   },

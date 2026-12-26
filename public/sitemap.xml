@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jakubpolec.com/</loc><lastmod>2026-12-20</lastmod>
+    <loc>https://jakubpolec.com/</loc><lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -23,7 +23,7 @@
     <loc>https://jakubpolec.com/privacy/</loc>
   </url>
   <url>
-    <loc>https://jakubpolec.com/agents/</loc><lastmod>2026-12-20</lastmod>
+    <loc>https://jakubpolec.com/agents/</loc><lastmod>2026-12-26</lastmod>
   </url>
   <url><loc>https://jakubpolec.com/publications/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jakubpolec.com/publications/ai-deployment/</loc><lastmod>2026-12-20</lastmod></url>
@@ -41,8 +41,9 @@
   <url><loc>https://jakubpolec.com/publications/agent-loop/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jakubpolec.com/publications/agent-reliability/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jakubpolec.com/publications/agent-context-cost/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jakubpolec.com/consulting/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jakubpolec.com/about/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jakubpolec.com/consulting/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://jakubpolec.com/press/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://jakubpolec.com/about/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://jakubpolec.com/enterprise-ai/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jakubpolec.com/ai-agent-engineering/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jakubpolec.com/quantitative-finance/</loc><lastmod>2026-12-20</lastmod></url>
