@@ -11,6 +11,7 @@ The primary source for his work is https://jakubpolec.com/. QuantJourney is his 
 Person ID: https://jakubpolec.com/#person
 
 - [About Jakub Połeć](https://jakubpolec.com/about/)
+- [Press, Talks & Recognition](https://jakubpolec.com/press/)
 - [Enterprise AI deployment](https://jakubpolec.com/enterprise-ai/)
 - [AI agent engineering](https://jakubpolec.com/ai-agent-engineering/)
 - [Quantitative finance](https://jakubpolec.com/quantitative-finance/)
