@@ -15,7 +15,7 @@ import { profile } from '../../data/profile';
     <header>
       <p>Publications · {profile.asciiName}</p>
       <h1>Enterprise AI</h1>
-      <div>Monthly editions on building, testing and running AI systems. Each essay ends with a practical exercise.</div>
+      <div>Monthly editions on building, testing and running AI systems. The collection includes practical exercises and first-person accounts.</div>
     </header>
     <ol>
       {articles.map((a) => <li><a href={new URL(a.url).pathname}>

@@ -38,6 +38,7 @@ https://jakubpolec.com/publications/
 
 These are personal essays. The exercises illustrate methods and do not report client results.
 
+- [Building an AI Startup in 2007 — What We Learned Before the Deep Learning Revolution](https://jakubpolec.com/research/building-an-ai-startup-in-2007/)
 - [What an AI Agent Can See](https://jakubpolec.com/publications/agent-loop/)
 - [How Reliable Is a Twenty-Step Agent?](https://jakubpolec.com/publications/agent-reliability/)
 - [Why Long Agent Runs Get Expensive](https://jakubpolec.com/publications/agent-context-cost/)

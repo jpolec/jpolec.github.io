@@ -1,8 +1,9 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import { book, press, summitRole, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
-import { articles } from '../data/publications';
+import { articles, featuredSlug } from '../data/publications';
 
+const featuredArticle = articles.find(article => article.slug === featuredSlug)!;
 const situations = [
   {
     title: 'Choose which AI project to fund',
@@ -254,13 +255,22 @@ const selectedPosts = [
       </div>
     </section>
 
+    <section class="work-section" aria-labelledby="featured-title">
+      <header class="work-heading"><h2 id="featured-title">Featured Article</h2></header>
+      <a class="featured" href={new URL(featuredArticle.url).pathname}>
+        <h3>{featuredArticle.title}</h3>
+        <p>{featuredArticle.description}</p>
+        <span class="read-link">Read the article →</span>
+      </a>
+    </section>
+
     <section class="work-section" aria-labelledby="published-title">
       <header class="work-heading">
         <h2 id="published-title"><a href="/publications/">Latest Posts</a></h2>
         <a class="more-link" href="/publications/">All Posts <span aria-hidden="true">→</span></a>
       </header>
       <div class="work-list">
-        {articles.slice(0, 4).map((article) => (
+        {articles.filter(article => article !== featuredArticle).slice(0, 4).map((article) => (
           <a href={new URL(article.url).pathname}>
             <h3>{article.title}</h3>
             <p>{article.description}</p>
@@ -437,6 +447,10 @@ const selectedPosts = [
     color: var(--ink);
     text-decoration: none;
   }
+  .featured { display: block; padding: 1.6rem 0; text-decoration: none; }
+  .featured h3 { max-width: 39ch; font: 400 clamp(1.55rem, 3vw, 2.4rem)/1.18 Georgia, serif; }
+  .featured p { max-width: 65ch; margin: 1rem 0; font: 1.08rem/1.55 Georgia, serif; }
+  .featured:is(:hover, :focus-visible) .read-link { text-decoration: underline; }
   .work-list h3 { font: 400 1.19rem/1.32 Georgia, 'Times New Roman', serif; }
   .work-list p { font-size: .9rem; line-height: 1.55; }
   #projects h3 { display: flex; align-items: center; gap: 10px; }
