@@ -88,7 +88,8 @@ test('homepage previews the newest essays and links to the full consulting compa
   const story = read(featured.slice(1)+'index.html');
   assert.match(story, /We subsequently sold Peryskop. The new owner discontinued the public service/);
   assert.equal(graph(story).about.founder['@id'],identity);
-  assert.equal(graph(story).citation.length,5);
+  assert.equal(graph(story).citation.length,3);
+  assert.doesNotMatch(story, /antyweb|technofobia|Kurasiński/i);
   for (const citation of graph(story).citation) assert.ok(story.includes('href="'+citation+'"'));
   for (const essay of publications.filter(p => !p.url.endsWith(featured)).slice(0,4))
     assert.ok(home.includes('href="'+new URL(essay.url).pathname+'"'));
@@ -262,6 +263,14 @@ test('press sources support the biography and distinguish company awards', () =>
   const page = read('press/index.html');
   const person = graph(read('about/index.html')).mainEntity;
   assert.equal(graph(page).about['@id'], identity);
+  assert.match(page, /Founder, CIO and CTO.*Thomas Schmelzer and Golam Sakline/);
+  assert.match(page, /sovereign wealth funds, asset managers, family offices/);
+  for (const url of ['https://eqderivatives.com/speaker/jakub-polec', 'https://eqderivatives.com/event/investor-eqd-abu-dhabi-2026']) {
+    assert.ok(graph(page).citation.includes(url));
+    assert.ok(page.includes('href="'+url+'"'));
+  }
+  for (const file of ['index.html','about/index.html','press/index.html','agents/profile.json'])
+    assert.doesNotMatch(read(file), /antyweb|technofobia|Kurasiński/i);
   const company = person.alumniOf.find(org => org.name === 'Peryskop');
   assert.equal(company.founder['@id'], identity);
   assert.deepEqual(company.award, ['Mini Seedcamp Prague 2010', 'Aulery 2010']);

@@ -3,7 +3,7 @@ import { book, caseStudies, press, profile, projectUrl, summitRole } from './pro
 type Section = {
   heading: string;
   paragraphs: string[];
-  entries?: { title: string; text: string; source: string; url: string }[];
+  entries?: { title: string; text: string; sources?: [label: string, url: string][] }[];
   links?: [label: string, href: string][];
 };
 type ProfilePage = {
@@ -40,7 +40,7 @@ const pages: ProfilePage[] = [
           'In 2007, I founded a company working on machine learning and natural language processing. Our product, Peryskop, helped shoppers compare products by analysing what people wrote in reviews.',
           'In 2009, Dziennik Internautów reported on our use of semantic analysis. A year later, I explained how our software generated product descriptions. Peryskop won recognition at both Mini Seedcamp Prague and the Aulery awards in 2010.',
         ],
-        links: [['Peryskop interview · Polish', press.interview], ['Seedcamp winners', press.seedcamp], ['Aulery · Polish', press.aulery]],
+        links: [['Peryskop interview · Polish', press.interview], ['Seedcamp winners', press.seedcamp]],
       },
       {
         heading: '2017–2019 · Oracle',
@@ -78,31 +78,35 @@ const pages: ProfilePage[] = [
         heading: 'AI and entrepreneurship',
         paragraphs: [],
         entries: [
-          { title: '2010 · How Peryskop wrote product descriptions', text: 'I explained how we used natural language processing to turn consumer reviews into product descriptions and help shoppers search in their own words.', source: 'Dziennik Internautów interview · Polish', url: press.interview },
-          { title: '2010 · Mini Seedcamp Prague', text: 'Peryskop, the company I founded, was one of five winners selected by popular vote in Prague.', source: 'Seedcamp announcement', url: press.seedcamp },
-          { title: '2010 · Aulery awards', text: 'Aula Polska recognised Peryskop in its annual startup awards. Artur Kurasiński recalls the winners in his history of the event.', source: 'Aula Polska retrospective · Polish', url: press.aulery },
-          { title: '2010 · Group buying in Poland', text: 'Forsal quoted me as the founder of Peryskop on why shoppers were turning to group discounts.', source: 'Forsal · Polish', url: press.forsal },
-          { title: '2009 · Searching product reviews', text: 'Dziennik Internautów tested how Peryskop interpreted questions about products and reported where the search still fell short.', source: 'Dziennik Internautów review · Polish', url: press.launch },
+          { title: '2010 · How Peryskop wrote product descriptions', text: 'I explained how we used natural language processing to turn consumer reviews into product descriptions and help shoppers search in their own words.', sources: [['Dziennik Internautów interview · Polish', press.interview]] },
+          { title: '2010 · Mini Seedcamp Prague', text: 'Peryskop, the company I founded, was one of five winners selected by popular vote in Prague.', sources: [['Seedcamp announcement', press.seedcamp]] },
+          { title: '2010 · Aulery awards', text: 'Aula Polska recognised Peryskop in its annual startup awards.' },
+          { title: '2010 · Group buying in Poland', text: 'Forsal quoted me as the founder of Peryskop on why shoppers were turning to group discounts.', sources: [['Forsal · Polish', press.forsal]] },
+          { title: '2009 · Searching product reviews', text: 'Dziennik Internautów tested how Peryskop interpreted questions about products and reported where the search still fell short.', sources: [['Dziennik Internautów review · Polish', press.launch]] },
         ],
       },
       {
         heading: 'Enterprise technology and banking',
         paragraphs: [],
         entries: [
-          { title: '2019 · Securities and Exchange Commission of Pakistan', text: 'As part of Oracle Dubai, I co-led a workshop on digital transformation for Pakistan’s capital markets regulator.', source: 'SECP press release · PDF', url: press.secp },
-          { title: '2019 · New Age Banking Summit, Oman', text: 'The organisers described my work with large customers as ' + summitRole + '.', source: 'Speaker profile', url: press.summit },
-          { title: '2018 · Bank Muscat Technology Evolution', text: 'The conference announcement listed me as Digital Innovation Director for Oracle in the Middle East, Africa and Turkey.', source: 'Oman Observer', url: press.muscat },
-          { title: '2017 · Smart Cities Expo, New Delhi', text: 'Star of Mysore listed me on the programme as Oracle’s digital transformation programme manager for the Middle East and Africa.', source: 'Star of Mysore', url: press.delhi },
-          { title: '2001 · Software security', text: 'I spoke on behalf of Microsoft about what a software supplier can guarantee when it comes to security.', source: 'Wprost · Polish', url: press.wprost },
-          { title: '2000 · Database software', text: 'Puls Biznesu quoted me at Microsoft on the release of database software and how it would be sold.', source: 'Puls Biznesu · Polish', url: press.puls },
+          { title: '2019 · Securities and Exchange Commission of Pakistan', text: 'As part of Oracle Dubai, I co-led a workshop on digital transformation for Pakistan’s capital markets regulator.', sources: [['SECP press release · PDF', press.secp]] },
+          { title: '2019 · New Age Banking Summit, Oman', text: 'The organisers described my work with large customers as ' + summitRole + '.', sources: [['Speaker profile', press.summit]] },
+          { title: '2018 · Bank Muscat Technology Evolution', text: 'The conference announcement listed me as Digital Innovation Director for Oracle in the Middle East, Africa and Turkey.', sources: [['Oman Observer', press.muscat]] },
+          { title: '2017 · Smart Cities Expo, New Delhi', text: 'Star of Mysore listed me on the programme as Oracle’s digital transformation programme manager for the Middle East and Africa.', sources: [['Star of Mysore', press.delhi]] },
+          { title: '2001 · Software security', text: 'I spoke on behalf of Microsoft about what a software supplier can guarantee when it comes to security.', sources: [['Wprost · Polish', press.wprost]] },
+          { title: '2000 · Database software', text: 'Puls Biznesu quoted me at Microsoft on the release of database software and how it would be sold.', sources: [['Puls Biznesu · Polish', press.puls]] },
         ],
       },
       {
         heading: 'Quantitative finance',
         paragraphs: [],
         entries: [
-          { title: '2026 · Investor EQD, Abu Dhabi', text: 'I joined a panel on AI infrastructure with Thomas Schmelzer and Golam Sakline.', source: 'Investor EQD programme', url: press.eqd },
-          { title: '2025 · Quants Worth Following', text: 'I spoke with Christina Qi about moving from particle physics at CERN to systematic investing and building QuantJourney.', source: 'Databento interview', url: press.databento },
+          {
+            title: '2026 · Investor EQD Abu Dhabi — AI infrastructure for institutional investing',
+            text: 'Representing QuantJourney as Founder, CIO and CTO, I joined Thomas Schmelzer and Golam Sakline for a panel on AI infrastructure in institutional investment management. The conference brought together sovereign wealth funds, asset managers, family offices and quantitative investment professionals.',
+            sources: [['Official speaker profile', press.eqdSpeaker], ['Investor EQD programme', press.eqd]],
+          },
+          { title: '2025 · Quants Worth Following', text: 'I spoke with Christina Qi about moving from particle physics at CERN to systematic investing and building QuantJourney.', sources: [['Databento interview', press.databento]] },
         ],
         links: [['Read my career history', '/about/']],
       },

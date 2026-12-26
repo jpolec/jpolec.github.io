@@ -49,7 +49,7 @@ export const articles = [
         heading: 'What the awards told us',
         paragraphs: [
           'IIF Seed Fund invested in the company in 2009. That year we also secured European funding. In March 2010, Peryskop was one of five winners at Mini Seedcamp Prague. We also received an Aulery award that year.',
-          'We subsequently sold Peryskop. The new owner discontinued the public service. In February 2011, Antyweb reported that Peryskop.pl had gone offline.',
+          'We subsequently sold Peryskop. The new owner discontinued the public service.',
           'For me, the acquisition closed one chapter. It left another question unanswered. Had our recommendations actually helped people make better purchases?',
           'Looking back, the number I would most like to have alongside our monthly traffic is the change in product returns attributable to our recommendations. If an online retailer had put Peryskop in front of half its customers, would those customers have kept more of what they bought?',
           'That question would have forced us to identify a paying customer, agree on a measurable outcome and work out how much our software was worth to that customer.',
@@ -83,8 +83,6 @@ export const articles = [
       { label: 'Dziennik Internautów · Search engine review, 2009 (Polish)', url: press.launch },
       { label: 'Dziennik Internautów · My interview, April 2010 (Polish)', url: press.interview },
       { label: 'Seedcamp · Prague winners, March 2010', url: press.seedcamp },
-      { label: 'Artur Kurasiński · Aulery retrospective (Polish)', url: press.aulery },
-      { label: 'Antyweb · Report on the website going offline, February 2011 (Polish)', url: 'https://antyweb.pl/peryskop-pl-zniknal-z-sieci-inwestycja-iif-pod-woda' },
     ],
   },
   {
