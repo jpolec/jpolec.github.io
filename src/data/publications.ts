@@ -1,8 +1,92 @@
-import { profile } from './profile';
+import { press, profile } from './profile';
 
 export const collection = profile.canonicalUrl + 'publications/';
 const editionFormat = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const featuredSlug = 'building-an-ai-startup-in-2007';
 export const articles = [
+  {
+    slug: featuredSlug,
+    topic: 'AI and entrepreneurship',
+    title: 'Building an AI Startup in 2007 — What We Learned Before the Deep Learning Revolution',
+    seoTitle: 'Building an AI Startup in 2007 – Jakub Polec',
+    description: 'I started Peryskop because I wanted to buy a printer. What we learned about counting independent reviews still shapes how I evaluate AI in finance.',
+    datePublished: '2026-12',
+    intro: 'I wanted to buy a printer for my home. Somewhere in the course of my research, I discovered that students were supposed to buy Samsung printers and people with families were supposed to buy HP.',
+    opening: [
+      'I still have no idea what happens when a student has a child.',
+      'One review would convince me to buy a particular model. Two lines down, another owner would advise me to stay away from it. I could spend an evening reading about a single printer and come away reasonably well informed. Choosing among twenty printers was a different problem.',
+      'That was the beginning of Peryskop, the company I started in Poland in 2007. We wanted to build software that could read what people had written about products and help someone decide which one to buy.',
+      'I told the printer story in an interview with Dziennik Internautów in April 2010. Reading it again, I was struck by how much detail I gave about the technology and how little I said about how we would know whether someone had made a better purchase.',
+      'Today, that’s where I would start.',
+    ],
+    sections: [
+      {
+        heading: 'Nine months to a prototype',
+        paragraphs: [
+          'The original team was three people. I worked with two mathematicians from the University of Warsaw. We spent about nine months getting to our first prototypes.',
+          'Much of the research we drew on had been published between 2004 and 2007. We read papers on semantic analysis, natural language processing and information extraction. We had to decide which ideas we could turn into working software for people who wrote in Polish, made spelling mistakes and rarely described a product in the same terms as the manufacturer.',
+          'Take one of the searches I used as an example in 2010. The customer wanted a small, attractive red phone with a long-lasting battery.',
+          'Red is fairly straightforward, provided you have the right version of the phone. Small depends on what else is on the market. Attractive depends on the buyer. And a long-lasting battery depends on what you do with the phone all day.',
+          'A single sentence had given us four different kinds of evidence to deal with. The customer, quite reasonably, expected one list of phones.',
+          'We supported synonyms and generated product descriptions automatically. In that 2010 interview, the journalist asked whether a person checked the descriptions before publication. My answer was no. The system had been configured in advance.',
+          'I would ask a different follow-up question today. Pick any sentence in that description. Can you show me exactly which reviews justify it?',
+        ],
+      },
+      {
+        heading: 'A useful review of our review engine',
+        paragraphs: [
+          'When Peryskop went live in May 2009, we reported collecting material from more than 500 Polish and English-language sites. A journalist at Dziennik Internautów tried the search engine and published a short review of the service. The headline, translated from Polish, was wonderfully direct.',
+          '“Peryskop collects opinions and doesn’t always understand the questions.”',
+          'Fair enough.',
+          'By April 2010, we were reporting 2.5 million opinions across more than 600,000 offers in 75 categories, and over 300,000 unique visitors a month. Those were our own figures at the time. The distinction between an offer and a product matters. Twenty shops selling the same printer give you twenty offers. They may also give you twenty copies of the same product description.',
+          'That distinction gets expensive when you start counting evidence.',
+          'Suppose ten websites carry the same enthusiastic review of a printer and three owners independently complain that the paper feed jams. Count pages and the balance is ten to three in favour. Count independent accounts and it’s one to three against.',
+          'The language model could interpret every sentence perfectly and still give the buyer the wrong impression. The error happened when we decided what counted as an observation.',
+          'That’s a hypothetical example. It’s also one of the first tests I’d put into a modern version of Peryskop.',
+        ],
+      },
+      {
+        heading: 'What the awards told us',
+        paragraphs: [
+          'IIF Seed Fund invested in the company in 2009. That year we also secured European funding. In March 2010, Peryskop was one of five winners at Mini Seedcamp Prague. We also received an Aulery award that year.',
+          'We subsequently sold Peryskop. The new owner discontinued the public service. In February 2011, Antyweb reported that Peryskop.pl had gone offline.',
+          'For me, the acquisition closed one chapter. It left another question unanswered. Had our recommendations actually helped people make better purchases?',
+          'Looking back, the number I would most like to have alongside our monthly traffic is the change in product returns attributable to our recommendations. If an online retailer had put Peryskop in front of half its customers, would those customers have kept more of what they bought?',
+          'That question would have forced us to identify a paying customer, agree on a measurable outcome and work out how much our software was worth to that customer.',
+        ],
+      },
+      {
+        heading: 'How I’d build it today',
+        paragraphs: [
+          'I’d start with one retailer and one product category. Printers, obviously.',
+          'I’d use a language model to extract specific claims from reviews and retain the original text behind each claim. I’d keep the product model, cartridge type, date and usage pattern wherever the reviewer supplied them. I’d also want to know when two reviews were probably copies of each other.',
+          'Then I’d give the system two customers.',
+          'One prints ten pages a month, sometimes going six weeks without printing. The other prints 500 pages a month in a small office. Both ask for a cheap printer.',
+          'For the office, a difference of two cents per page adds up to $360 over three years. For the home user, the same difference is worth $7.20. A single replacement cartridge could wipe out the entire saving.',
+          'That calculation takes one line of code. The interesting job for the language model is to notice that the buyer hasn’t said how much they print, and to ask.',
+          'For the retailer, I’d randomly assign eligible visitors to the existing shopping experience or the new one. I’d measure contribution margin per visitor after the return window closed, including returns, support and the cost of running the model. I’d track returns and conversion separately as well. A system can reduce returns simply by discouraging people from buying anything.',
+          'That’s the experiment I wish I could run on the original Peryskop.',
+        ],
+      },
+      {
+        heading: 'The question I still ask',
+        paragraphs: [
+          'Today I work on enterprise AI at Thinking Forward and investment research systems at QuantJourney. The printer problem turns up surprisingly often in finance.',
+          'Ten articles about a company can all trace back to one management statement. A research assistant can summarise all ten accurately and leave a portfolio manager with the impression that ten independent sources agree.',
+          'When I look at an AI-generated research note, I want to be able to follow a claim back to the original document, see when it became available and find out who, if anyone, independently verified it.',
+          'In 2007, I was trying to get a computer to read hundreds of reviews for me. Today I can get a model to do that in seconds.',
+          'I’d still like it to ask how many pages I print.',
+        ],
+      },
+    ],
+    sources: [
+      { label: 'Dziennik Internautów · Search engine review, 2009 (Polish)', url: press.launch },
+      { label: 'Dziennik Internautów · My interview, April 2010 (Polish)', url: press.interview },
+      { label: 'Seedcamp · Prague winners, March 2010', url: press.seedcamp },
+      { label: 'Artur Kurasiński · Aulery retrospective (Polish)', url: press.aulery },
+      { label: 'Antyweb · Report on the website going offline, February 2011 (Polish)', url: 'https://antyweb.pl/peryskop-pl-zniknal-z-sieci-inwestycja-iif-pod-woda' },
+    ],
+  },
   {
     "slug": "agent-context-cost",
     "topic": "Agent engineering",
@@ -495,5 +579,5 @@ export const articles = [
 ].map(article => ({
   ...article,
   edition: editionFormat.format(new Date(article.datePublished)),
-  url: collection + article.slug + '/',
+  url: (article.slug === featuredSlug ? profile.canonicalUrl + 'research/' : collection) + article.slug + '/',
 }));

@@ -1,0 +1,7 @@
+---
+import Essay from '../publications/[slug].astro';
+import { articles, featuredSlug } from '../../data/publications';
+
+const index = articles.findIndex(article => article.slug === featuredSlug);
+---
+<Essay article={articles[index]} next={articles[(index + 1) % articles.length]} />

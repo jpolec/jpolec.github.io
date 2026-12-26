@@ -59,8 +59,8 @@ test('social cards identify the profile and keep the search description', () => 
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(urls).size,33);
-  assert.equal(urls.length,33);
+  assert.equal(new Set(urls).size,34);
+  assert.equal(urls.length,34);
   assert.ok(urls.includes(site+'agents/'));
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   for(const url of urls){
@@ -83,7 +83,14 @@ test('homepage previews the newest essays and links to the full consulting compa
   const consulting=read('consulting/index.html');
   assert.equal(sources.consulting,site+'consulting/');
   assert.equal((home.match(/href="\/publications\/[^"]+\/"/g) || []).length,4);
-  for (const essay of publications.slice(0,4))
+  const featured = '/research/building-an-ai-startup-in-2007/';
+  assert.ok(home.includes('href="'+featured+'"'));
+  const story = read(featured.slice(1)+'index.html');
+  assert.match(story, /We subsequently sold Peryskop. The new owner discontinued the public service/);
+  assert.equal(graph(story).about.founder['@id'],identity);
+  assert.equal(graph(story).citation.length,5);
+  for (const citation of graph(story).citation) assert.ok(story.includes('href="'+citation+'"'));
+  for (const essay of publications.filter(p => !p.url.endsWith(featured)).slice(0,4))
     assert.ok(home.includes('href="'+new URL(essay.url).pathname+'"'));
   assert.match(home,/href="\/consulting\/"/);
   assert.doesNotMatch(home,/class="service-row"/);
@@ -170,9 +177,9 @@ test('enterprise AI profile, public examples and fee-free services stay consiste
 
 test('all essays identify the author and appear in every public index', () => {
   const {publications}=JSON.parse(read('agents/profile.json'));
-  assert.equal(new Set(publications.map(p=>p.url)).size,15);
+  assert.equal(new Set(publications.map(p=>p.url)).size,16);
   assert.deepEqual(publications.map(p=>p.datePublished), [
-    '2026-12','2026-12','2026-11','2026-11','2026-10','2026-10','2026-09','2026-09',
+    '2026-12','2026-12','2026-12','2026-11','2026-11','2026-10','2026-10','2026-09','2026-09',
     '2026-08','2026-08','2026-07','2026-07','2026-06','2026-05','2026-04',
   ]);
   const modified=new Map([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));

@@ -1,10 +1,12 @@
 ---
 import SimpleLayout from '../../layouts/SimpleLayout.astro';
-import { articles, collection } from '../../data/publications';
+import { articles, collection, featuredSlug } from '../../data/publications';
 import { profile } from '../../data/profile';
 export function getStaticPaths() {
-  return articles.map((article,i) => ({params:{slug:article.slug},props:{article,next:articles[(i+1)%articles.length]}}));
+  return articles.flatMap((article,i) => article.slug === featuredSlug ? [] :
+    [{params:{slug:article.slug},props:{article,next:articles[(i+1)%articles.length]}}]);
 }
+interface Props { article: typeof articles[number]; next: typeof articles[number] }
 const {article:a,next}=Astro.props;
 const brands = [profile.enterprise, profile.organisation];
 function linkedText(text: string) {
@@ -15,10 +17,14 @@ const schema = {
   '@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,
   url:a.url,mainEntityOfPage:a.url,datePublished:a.datePublished,inLanguage:'en',articleSection:a.topic,
   author:{'@type':'Person','@id':profile.personId,name:profile.name,alternateName:profile.asciiName,url:profile.canonicalUrl},
+  ...(a.sources && {
+    about: {'@type':'Organization',name:'Peryskop',founder:{'@id':profile.personId}},
+    citation: a.sources.map(source => source.url),
+  }),
   isPartOf:{'@type':'CollectionPage',url:collection,name:'Enterprise AI'}
 };
 ---
-<SimpleLayout title={a.title + ' | Jakub Polec'} canonical={a.url} description={a.description}>
+<SimpleLayout title={a.seoTitle ?? a.title + ' | Jakub Polec'} canonical={a.url} description={a.description}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}></script>
   <main>
     <nav><a href="/publications/">← Enterprise AI essays</a><a href="/">Jakub Połeć</a></nav>
@@ -26,12 +32,15 @@ const schema = {
       <header>
         <small>{a.topic}</small>
         <h1>{a.title}</h1>
-        <div>By <a href="/">{profile.name}</a> · {a.edition} edition</div>
+        <div>By <a href="/">{profile.name}</a>{a.sources && ` (${profile.asciiName})`} · {a.edition} edition</div>
       </header>
       <p class="lead">{a.intro}</p>
+      {a.opening?.map(p => <p>{p}</p>)}
       {a.sections.map(section => <section><h2>{section.heading}</h2>{section.paragraphs.map(p => <p>{linkedText(p).map(({part,href}) => href ? <a href={href}>{part}</a> : part)}</p>)}</section>)}
-      <aside><small>Try this</small><p>{a.exercise}</p></aside>
-      <footer>{a.chapter
+      {a.exercise && <aside><small>Try this</small><p>{a.exercise}</p></aside>}
+      <footer>{a.sources
+        ? <><small>Sources</small><ul>{a.sources.map(source => <li><a href={source.url}>{source.label} ↗</a></li>)}</ul></>
+        : a.chapter
         ? <>Based on section {a.chapter} of my <cite>Agent Engineering: A Practical Outline</cite> (November 2026). The mathematical framework follows Giuseppe Paleologo’s <cite>The Little Book of Agent Engineering</cite>. The example here is my own.</>
         : <>Further reading<br/><a href={a.source}>{a.label} ↗</a></>}</footer>
     </article>
