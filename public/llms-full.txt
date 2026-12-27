@@ -8,6 +8,7 @@ FDE Gulf trains forward deployed engineers. Careers covers five career paths wit
 
 Person ID: https://jakubpolec.com/#person
 
+- [Jakub Połeć – biografia](https://jakubpolec.com/pl/biografia/)
 - [About Jakub Połeć](https://jakubpolec.com/about/)
 - [Press, Talks & Recognition](https://jakubpolec.com/press/) — Microsoft, Peryskop, Oracle and QuantJourney sources.
 - [Enterprise AI deployment](https://jakubpolec.com/enterprise-ai/)

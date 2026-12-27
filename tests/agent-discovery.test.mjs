@@ -59,8 +59,8 @@ test('social cards identify the profile and keep the search description', () => 
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
   const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(urls).size,34);
-  assert.equal(urls.length,34);
+  assert.equal(new Set(urls).size,35);
+  assert.equal(urls.length,35);
   assert.ok(urls.includes(site+'agents/'));
   assert.ok(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'));
   for(const url of urls){
@@ -229,8 +229,8 @@ test('the profile links the book, conference and videos to the same person', () 
   for (const date of [agent.event.startDate,agent.event.endDate]) assert.ok(home.includes('datetime="'+date+'"'));
 });
 
-test('nine profile pages are reachable from the homepage and connect to all service details', () => {
-  const slugs = ['about','press','enterprise-ai','ai-agent-engineering','quantitative-finance',
+test('ten profile pages are reachable from the homepage and connect to all service details', () => {
+  const slugs = ['about','pl/biografia','press','enterprise-ai','ai-agent-engineering','quantitative-finance',
     'technology-leadership','ai-consulting-dubai','case-studies','open-source'];
   const agent = JSON.parse(read('agents/profile.json'));
   assert.deepEqual(agent.pages.map(p => p.url).sort(), slugs.map(s => site+s+'/').sort());
@@ -281,4 +281,25 @@ test('press sources support the biography and distinguish company awards', () =>
   }
   for (const file of ['index.html','about/index.html','consulting/index.html'])
     assert.ok(read(file).includes('href="/press/"'));
+});
+
+test('both biographies identify one person and reference both languages', () => {
+  for (const [lang, path] of [['pl','pl/biografia/'], ['en','about/']]) {
+    const html = read(path+'index.html');
+    const data = graph(html);
+    assert.ok(html.includes('<html lang="'+lang+'"'));
+    assert.ok(html.includes('rel="canonical" href="'+site+path+'"'));
+    assert.ok(html.includes('rel="alternate" hreflang="en" href="'+site+'about/"'));
+    assert.ok(html.includes('rel="alternate" hreflang="pl" href="'+site+'pl/biografia/"'));
+    assert.equal(data['@type'], 'ProfilePage');
+    assert.equal(data.inLanguage, lang);
+    assert.equal(data.mainEntity['@id'], identity);
+    assert.equal(data.mainEntity.name, 'Jakub Połeć');
+    assert.equal(data.mainEntity.alternateName, 'Jakub Polec');
+    assert.equal(data.mainEntity.url, site);
+    assert.equal(html.match(/<h2\b/g)?.length, 10);
+    for (const url of graph(read('press/index.html')).citation) assert.ok(html.includes(url), url);
+  }
+  for (const path of ['', 'about/', 'press/', 'publications/', 'enterprise-ai/', 'quantitative-finance/'])
+    assert.ok(read(path+'index.html').includes('href="/pl/biografia/"'), path);
 });

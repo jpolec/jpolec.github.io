@@ -1,19 +1,22 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
 import { agentProfile, profile } from '../data/profile';
-import type { profilePages } from '../data/profile-pages';
+import { polishSlug, type profilePages } from '../data/profile-pages';
 
 interface Props {
   page: (typeof profilePages)[number];
 }
 const { page } = Astro.props;
+const pl = page.slug === polishSlug;
+const biography = pl || page.slug === 'about';
+const lang = pl ? 'pl' : 'en';
 const person = { '@type': 'Person', '@id': profile.personId, name: profile.name, alternateName: profile.asciiName, url: profile.canonicalUrl };
 const isService = ['enterprise-ai', 'ai-agent-engineering', 'ai-consulting-dubai'].includes(page.slug);
 const schema = {
   '@context': 'https://schema.org',
-  '@type': page.slug === 'about' ? 'AboutPage' : 'WebPage',
+  '@type': biography ? 'ProfilePage' : 'WebPage',
   name: page.title, url: page.url, description: page.description, author: person,
-  ...(page.slug === 'about' && { mainEntity: agentProfile }),
+  ...(biography && { inLanguage: lang, mainEntity: agentProfile }),
   ...(page.slug === 'press' && {
     about: { '@id': profile.personId },
     citation: page.sections.flatMap(section => section.entries?.flatMap(entry => entry.sources?.map(([, url]) => url) ?? []) ?? []),
@@ -24,18 +27,28 @@ const schema = {
   } }),
 };
 ---
-<SimpleLayout title={page.slug === 'about' ? 'About Jakub Polec | Engineering and leadership' : page.title + ' | ' + profile.asciiName} canonical={page.url} description={page.description}>
-  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\u003c')}></script>
-  <main>
-    <nav><a href="/">← {profile.name}</a><a href="/consulting/">Consulting →</a></nav>
+<SimpleLayout lang={lang} title={pl ? 'Jakub Połeć (Jakub Polec) – biografia, kariera i projekty' : page.slug === 'about' ? 'About Jakub Polec | Engineering and leadership' : page.title + ' | ' + profile.asciiName} canonical={page.url} description={page.description}>
+  <Fragment slot="head">
+    {biography && <>
+      <link rel="alternate" hreflang="pl" href={profile.canonicalUrl + polishSlug + '/'} />
+      <link rel="alternate" hreflang="en" href={profile.canonicalUrl + 'about/'} />
+    </>}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\u003c')}></script>
+  </Fragment>
+  <main class:list={{ biography }}>
+    <nav><a href="/">← {profile.name}</a>{pl ? <a lang="en" hreflang="en" href="/about/">English biography →</a> : <a href="/consulting/">Consulting →</a>}</nav>
     <header>
       <h1>{page.title}</h1>
+      {biography && <img src="/jakub-polec-seated.webp" alt={profile.name} width="600" height="750" />}
       <p>{page.intro}</p>
+      {page.overview?.map(text => <p>{text}</p>)}
+      {page.slug === 'about' && <a lang="pl" hreflang="pl" href="/pl/biografia/">Biografia po polsku →</a>}
     </header>
     {page.sections.map(section => (
       <section>
         <h2>{section.heading}</h2>
         {section.paragraphs.map(text => <p>{text}</p>)}
+        {section.items && <ul>{section.items.map(item => <li>{item}</li>)}</ul>}
         {section.entries?.map(entry => (
           <article>
             <h3>{entry.title}</h3>
@@ -48,7 +61,12 @@ const schema = {
         {section.links && <div class="links">{section.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>}
       </section>
     ))}
-    <footer><a href="/publications/">All essays →</a><a href="/#work-with-me">Work with me →</a></footer>
+    <footer>
+      <a href="/publications/">{pl ? 'Publikacje' : 'All essays'} →</a>
+      {['press', 'enterprise-ai', 'quantitative-finance'].includes(page.slug) &&
+        <a lang="pl" hreflang="pl" href="/pl/biografia/">Biografia po polsku</a>}
+      <a href="/#work-with-me">{pl ? 'Współpraca' : 'Work with me'} →</a>
+    </footer>
   </main>
 </SimpleLayout>
 <style>
@@ -69,4 +87,15 @@ const schema = {
   footer, .links { margin-top: 1.5rem; }
   a { text-underline-offset: .2em; }
   a:is(:hover, :focus-visible) { color: #0d624a; }
+  header img { float: right; width: min(32%, 170px); height: auto; margin: 1.25rem 0 1rem 1.5rem; }
+  .biography header p + p, li { font: 1.08rem/1.65 Georgia, serif; color: inherit; }
+  .biography header p:last-of-type { margin-bottom: 1rem; }
+  ul { padding-left: 1.25rem; }
+  li + li { margin-top: .45rem; }
+  @media (prefers-color-scheme: dark) {
+    :global(html body:has(main.biography)) { background: #102539; color: #f4f0e8; }
+    .biography header p { color: #d3e2ef; }
+    .biography a { color: #a4e5cb; }
+    .biography a:is(:hover, :focus-visible) { color: white; }
+  }
 </style>
