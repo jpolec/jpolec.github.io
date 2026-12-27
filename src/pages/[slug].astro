@@ -1,6 +1,6 @@
 ---
 import ProfilePage from './_profile.astro';
-import { profilePages } from '../data/profile-pages';
+import { polishSlug, profilePages } from '../data/profile-pages';
 import VersionTwoPage from './_v2.astro';
 import VersionThreePage from './_v3.astro';
 import VersionFourPage from './_v4.astro';
@@ -22,7 +22,7 @@ import VersionFifteenPage from './_v15.astro';
  */
 export function getStaticPaths() {
   const previews = ['_v2', '_v3', '_v4', '_v5', '_v6', '_v7', '_v8', '_v9', '_v10', '_v11', '_v12', '_v13', '_v14', '_v15'].map((slug) => ({ params: { slug }, props: { page: undefined } }));
-  return [...previews, ...profilePages.map(page => ({ params: { slug: page.slug }, props: { page } }))];
+  return [...previews, ...profilePages.filter(page => page.slug !== polishSlug).map(page => ({ params: { slug: page.slug }, props: { page } }))];
 }
 
 const pages = {

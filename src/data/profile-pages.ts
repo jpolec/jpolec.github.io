@@ -2,6 +2,7 @@ import { book, caseStudies, press, profile, projectUrl, summitRole } from './pro
 
 type Section = {
   heading: string;
+  items?: string[];
   paragraphs: string[];
   entries?: { title: string; text: string; sources?: [label: string, url: string][] }[];
   links?: [label: string, href: string][];
@@ -10,64 +11,160 @@ type ProfilePage = {
   slug: string;
   title: string;
   description: string;
+  overview?: string[];
   intro: string;
   sections: Section[];
 };
 
-const pages: ProfilePage[] = [
-  {
-    slug: 'about',
-    title: 'About Jakub Połeć',
-    description: 'From physics at CERN to leading technology teams at Microsoft and Oracle, founding Thinking Forward and building QuantJourney.',
-    intro: 'I work from Dubai on two questions. Can a team trust the output of an AI system? Can an investment researcher reproduce a decision using only what was known at the time?',
+export const polishSlug = 'pl/biografia';
+
+function biography(pl: boolean): ProfilePage {
+  const t = (polish: string, english: string) => pl ? polish : english;
+  const social = (label: string) => profile.socialProfiles.find(p => p.label === label)!.href;
+  return {
+    slug: pl ? polishSlug : 'about',
+    title: t('Jakub Połeć – biografia', 'About Jakub Połeć'),
+    description: t(
+      'Jakub Połeć (Jakub Polec) – przedsiębiorca technologiczny, fizyk, założyciel QuantJourney i Thinking Forward. Kariera w Microsoft, Oracle i CERN.',
+      'From physics at CERN to leading technology teams at Microsoft and Oracle, founding Thinking Forward and building QuantJourney.',
+    ),
+    intro: t(
+      'Jakub Połeć, znany międzynarodowo jako Jakub Polec, jest polskim przedsiębiorcą technologicznym, fizykiem i inżynierem oprogramowania. Zajmuje się sztuczną inteligencją, finansami ilościowymi i systemami informatycznymi dla przedsiębiorstw.',
+      'Jakub Połeć, known internationally as Jakub Polec, is a Polish technology entrepreneur, physicist and software engineer. He works in artificial intelligence, quantitative finance and enterprise software.',
+    ),
+    overview: [
+      t('Założył QuantJourney i Thinking Forward. W ciągu ponad 25 lat pracy w sektorze technologii zajmował stanowiska kierownicze w Microsoft i Oracle oraz rozwijał pięć przedsięwzięć technologicznych. Wcześniej prowadził badania naukowe w CERN.',
+        'He founded QuantJourney and Thinking Forward. Over more than 25 years in technology, he has held leadership roles at Microsoft and Oracle and worked on five ventures. His earlier research took him to CERN.'),
+      t('Obecnie pracuje w Dubaju. Zajmuje się wdrażaniem sztucznej inteligencji w przedsiębiorstwach, architekturą systemów inwestycyjnych, inżynierią danych i zarządzaniem ryzykiem.',
+        'Based in Dubai, he now works on enterprise AI deployment, investment systems architecture, data engineering and risk management.'),
+    ],
     sections: [
       {
-        heading: 'From physics to software',
+        heading: t('Wykształcenie i działalność naukowa', 'Education and research'),
         paragraphs: [
-          'My background in physics took me to the University of Warsaw, the University of Amsterdam and CERN. Physics gave me a habit I still use in design reviews. When someone shows me a result, I ask how they measured it.',
-          'Polish publications use my name Jakub Połeć. You’ll also find me listed as Jakub Polec in international conference programmes.',
+          t('Jego edukacja i praca naukowa w dziedzinie fizyki wysokich energii obejmowały Uniwersytet Warszawski, Uniwersytet Amsterdamski oraz Europejską Organizację Badań Jądrowych (CERN) w Genewie.',
+            'His education and research in high-energy physics took him to the University of Warsaw, the University of Amsterdam and the European Organization for Nuclear Research (CERN) in Geneva.'),
+          t('Doświadczenie w fizyce eksperymentalnej wpłynęło na to, jak projektuje systemy informatyczne. Sprawdza jakość danych i założenia statystyczne oraz to, czy można odtworzyć wynik. Stosuje te metody w badaniach ilościowych, ocenie systemów AI i projektowaniu infrastruktury finansowej.',
+            'Experimental physics shaped his approach to software design. He checks data quality, tests statistical assumptions and asks whether others can reproduce a result. He applies these methods to quantitative research, AI evaluation and financial infrastructure.'),
         ],
-        links: [['From CERN to enterprise AI', '/publications/cern-to-enterprise-ai/']],
+        links: [[t('Od CERN do AI w przedsiębiorstwach', 'From CERN to enterprise AI'), '/publications/cern-to-enterprise-ai/']],
       },
       {
-        heading: '2000–2001 · Microsoft',
-        paragraphs: ['At Microsoft, I spoke to Puls Biznesu about database software and to Wprost about the limits of software security guarantees.'],
-        links: [['Puls Biznesu · Polish', press.puls], ['Wprost · Polish', press.wprost]],
+        heading: t('Microsoft i sektor telekomunikacyjny', 'Microsoft and telecommunications'),
+        paragraphs: [
+          t('Na początku kariery pracował w branży oprogramowania i telekomunikacji. Zajmował się rozwojem produktów, marketingiem, zarządzaniem technologią oraz wdrażaniem rozwiązań dla przedsiębiorstw.',
+            'Early in his career, he worked in software and telecommunications. His responsibilities included product development, marketing, technology management and commercial deployment of enterprise software.'),
+          t('W 2000 roku jako przedstawiciel Microsoft opowiadał „Pulsowi Biznesu” o sprzedaży oprogramowania bazodanowego. W 2001 roku na łamach tygodnika „Wprost” wyjaśniał, jakie gwarancje bezpieczeństwa może dać dostawca oprogramowania.',
+            'In 2000, he spoke to Puls Biznesu on behalf of Microsoft about how the company sold database software. In 2001, he explained to Wprost what security guarantees a software supplier could offer.'),
+        ],
+        links: [['Puls Biznesu · 2000', press.puls], ['Wprost · 2001', press.wprost]],
       },
       {
-        heading: '2007–2010 · Peryskop',
+        heading: t('Peryskop – sztuczna inteligencja przed erą dużych modeli językowych', 'Peryskop – AI before large language models'),
         paragraphs: [
-          'In 2007, I founded a company working on machine learning and natural language processing. Our product, Peryskop, helped shoppers compare products by analysing what people wrote in reviews.',
-          'In 2009, Dziennik Internautów reported on our use of semantic analysis. A year later, I explained how our software generated product descriptions. Peryskop won recognition at both Mini Seedcamp Prague and the Aulery awards in 2010.',
+          t('W 2007 roku Jakub Połeć założył Peryskop. Polska firma wykorzystywała uczenie maszynowe, analizę semantyczną i przetwarzanie języka naturalnego, aby ułatwić konsumentom porównywanie produktów.',
+            'In 2007, Jakub Połeć founded Peryskop in Poland. The company used machine learning, semantic analysis and natural language processing to help shoppers compare products.'),
+          t('System rozpoznawał w opiniach konsumentów cechy produktów i na tej podstawie tworzył opisy. Powstał przed upowszechnieniem się głębokiego uczenia, architektury transformer i generatywnej AI.',
+            'The system identified product features in consumer reviews and used them to generate descriptions. It predated the widespread use of deep learning, transformers and generative AI.'),
+          t('W 2009 i 2010 roku technologię Peryskopu opisywał „Dziennik Internautów”. W 2010 roku Forsal cytował założyciela firmy w artykule o zakupach grupowych.',
+            'Dziennik Internautów covered the technology in 2009 and 2010. In 2010, Forsal quoted the founder on group buying.'),
+          t('W 2010 roku Peryskop znalazł się wśród zwycięzców Mini Seedcamp Prague i otrzymał wyróżnienie w konkursie Aulery. Firmę później sprzedano. Doświadczenia z tego projektu wpłynęły na późniejszą pracę Jakuba nad interpretacją danych, oceną źródeł i automatyzacją badań.',
+            'In 2010, Peryskop was among the Mini Seedcamp Prague winners and received recognition at the Aulery awards. The founders later sold the company. The project informed his later work on interpreting data, evaluating sources and automating research.'),
         ],
-        links: [['Peryskop interview · Polish', press.interview], ['Seedcamp winners', press.seedcamp]],
+        links: [['Dziennik Internautów · 2009', press.launch], [t('Wywiad', 'Interview') + ' · 2010', press.interview], ['Forsal', press.forsal], ['Mini Seedcamp Prague', press.seedcamp], [t('Historia Peryskopu', 'The Peryskop story'), '/research/building-an-ai-startup-in-2007/']],
       },
       {
-        heading: '2017–2019 · Oracle',
+        heading: t('Oracle i innowacje w przedsiębiorstwach', 'Oracle and enterprise innovation'),
         paragraphs: [
-          'In 2017, the Smart Cities conference in New Delhi listed me as an Oracle speaker. In 2018, Bank Muscat announced me as a speaker on technology in banking.',
-          'In 2019, the New Age Banking Summit listed me as ' + summitRole + '. I worked with customers across the Middle East, Africa and Turkey to design new products and services.',
-          'That year, I also co-led a workshop for Pakistan’s Securities and Exchange Commission. We used design thinking to identify problems in the services the regulator provided.',
+          t('W Oracle pełnił funkcje kierownicze i eksperckie w dziedzinie innowacji i transformacji cyfrowej. Współpracował z przedsiębiorstwami z Bliskiego Wschodu, Afryki i Turcji, w tym z instytucjami finansowymi.',
+            'At Oracle, he held leadership and specialist roles in innovation and digital transformation. He worked with companies across the Middle East, Africa and Turkey, including financial institutions.'),
+          t('W 2017 roku znalazł się w programie Smart Cities Expo w Nowym Delhi, a w 2018 roku wśród prelegentów konferencji technologicznej Bank Muscat. W 2019 roku organizatorzy New Age Banking Summit w Omanie podali jego stanowisko w Oracle jako ',
+            'The 2017 Smart Cities Expo in New Delhi and the 2018 Bank Muscat technology conference listed him as a speaker. In 2019, the New Age Banking Summit in Oman listed his Oracle role as ') + summitRole + '.',
+          t('W 2019 roku współprowadził w Lahaurze warsztaty dotyczące transformacji cyfrowej dla Securities and Exchange Commission of Pakistan. Uczestnicy analizowali problemy użytkowników usług pakistańskiego regulatora rynku kapitałowego i proponowali rozwiązania.',
+            'In 2019, he co-led a digital transformation workshop in Lahore for the Securities and Exchange Commission of Pakistan. Participants used design thinking to identify problems with the capital markets regulator’s services and propose solutions.'),
         ],
-        links: [['Summit profile', press.summit], ['Regulator’s release · PDF', press.secp], ['All press, talks and recognition', '/press/']],
+        links: [['Star of Mysore', press.delhi], ['Oman Observer', press.muscat], ['New Age Banking Summit', press.summit], ['SECP · PDF', press.secp]],
       },
       {
-        heading: 'The companies I lead',
-        paragraphs: [
-          'At Thinking Forward, I help teams choose an AI project and decide what would justify a wider rollout. At QuantJourney, I build software for investment research and portfolio management.',
-          'My work across five ventures and more than 25 years in technology has combined writing software with building the teams that run it.',
+        heading: t('QuantJourney – finanse ilościowe i infrastruktura inwestycyjna', 'QuantJourney – quantitative finance and investment infrastructure'),
+        paragraphs: [t('QuantJourney rozwija technologie do badań ilościowych, analizy danych finansowych, zarządzania portfelami i zastosowań AI w instytucjach finansowych. Jakub Połeć projektuje systemy, które pozwalają oceniać strategie i ryzyko, śledzić stan portfela i pobierać dane.',
+          'QuantJourney develops technology for quantitative research, financial data analysis, portfolio management and AI in financial institutions. Jakub Połeć designs systems to evaluate strategies and risk, track portfolio positions and access data.')],
+        items: [
+          t('OneBook – platforma do zarządzania portfelem, prowadzenia ewidencji inwestycji (IBOR) i podejmowania decyzji inwestycyjnych.', 'OneBook – portfolio management, an investment book of record (IBOR) and decision support.'),
+          t('QuantJourney Backtester – otwartoźródłowy silnik do testowania strategii inwestycyjnych w Pythonie.', 'QuantJourney Backtester – an open-source Python engine for testing investment strategies.'),
+          t('QuantJourney Data Gateway – dostęp do danych finansowych przez API, Python SDK i MCP.', 'QuantJourney Data Gateway – financial data access through an API, Python SDK and MCP.'),
+          t('Agent Fabric – kontrolowany dostęp agentów AI do narzędzi finansowych.', 'Agent Fabric – controlled access to financial tools for AI agents.'),
+          t('QuantJourney Careers – platforma rozwoju zawodowego w finansach ilościowych.', 'QuantJourney Careers – a platform for careers in quantitative finance.'),
+          t('QuantJourney Academy – programy edukacyjne z zakresu analizy ilościowej i technologii.', 'QuantJourney Academy – training in quantitative analysis and technology.'),
         ],
-        links: [['Technology leadership', '/technology-leadership/'], ['Enterprise AI', '/enterprise-ai/'], ['Quantitative finance', '/quantitative-finance/']],
+        links: [[t('Finanse ilościowe', 'Quantitative finance'), '/quantitative-finance/'], [t('Otwarte oprogramowanie', 'Open-source tools'), '/open-source/']],
       },
       {
-        heading: 'Teaching and writing',
+        heading: t('Thinking Forward – wdrażanie sztucznej inteligencji', 'Thinking Forward – deploying artificial intelligence'),
         paragraphs: [
-          'I teach engineers how to work alongside client teams at FDE Gulf. My two-volume book Quant Interviews covers quantitative finance through questions, derivations and code in Python, C++ and SQL.',
+          t('Thinking Forward zajmuje się strategią AI, inżynierią systemów i wdrażaniem sztucznej inteligencji w przedsiębiorstwach. Jakub Połeć ocenia zastosowania AI i opłacalność projektów, projektuje architekturę agentów i pomaga zespołom przejść od prototypu do systemu produkcyjnego.',
+            'Thinking Forward works on AI strategy, systems engineering and enterprise AI deployment. Jakub Połeć assesses use cases and project economics, designs agent architectures and helps teams move from prototypes to production.'),
+          t('Przed rozszerzeniem wdrożenia ocenia niezawodność systemu, jakość danych wejściowych, koszty operacyjne i mierzalne efekty biznesowe.',
+            'Before a wider rollout, he evaluates reliability, input data quality, operating costs and measurable business results.'),
         ],
-        links: [['Quant Interviews', book.url], ['FDE Gulf', profile.urls.fdeGulf], ['My essays', '/publications/'], ['Open-source tools', '/open-source/']],
+        links: [[t('AI w przedsiębiorstwach', 'Enterprise AI'), '/enterprise-ai/'], [t('Zarządzanie technologią', 'Technology leadership'), '/technology-leadership/']],
+      },
+      {
+        heading: t('Publikacje i działalność edukacyjna', 'Publications and teaching'),
+        paragraphs: [
+          t('Jakub Połeć jest autorem dwutomowej książki „Quant Interviews”, która przygotowuje do rozmów kwalifikacyjnych w finansach ilościowych. Omawia matematykę, statystykę, uczenie maszynowe i programowanie na przykładach w Pythonie, C++ i SQL.',
+            'Jakub Połeć wrote Quant Interviews, a two-volume guide to quantitative finance interviews. It covers mathematics, statistics, machine learning and programming with examples in Python, C++ and SQL.'),
+          t('Publikuje materiały na temat badań ilościowych, strategii inwestycyjnych, inżynierii danych i zastosowań AI. Prowadzi zajęcia w QuantJourney Academy oraz w ramach FDE Gulf, gdzie uczy inżynierów wdrażania systemów AI we współpracy z zespołami klientów.',
+            'He writes about quantitative research, investment strategies, data engineering and applied AI. He teaches at QuantJourney Academy and at FDE Gulf, where engineers learn to deploy AI systems alongside client teams.'),
+        ],
+        links: [[t('Publikacje', 'Essays'), '/publications/'], ['QuantJourney Academy', projectUrl('academy')]],
+      },
+      {
+        heading: t('Wystąpienia, wywiady i wyróżnienia', 'Talks, interviews and recognition'),
+        paragraphs: [],
+        links: [
+          ['2000–2001 · Microsoft – Puls Biznesu', press.puls], ['Wprost', press.wprost],
+          ['2009–2010 · Peryskop – Dziennik Internautów', press.launch],
+          ['2010 · Mini Seedcamp Prague', press.seedcamp], ['Aulery · Peryskop', '/research/building-an-ai-startup-in-2007/'],
+          ['2017–2019 · Smart Cities Expo', press.delhi], ['Bank Muscat', press.muscat], ['New Age Banking Summit', press.summit],
+          [t('2019 · Warsztaty dla SECP (PDF)', '2019 · SECP workshop (PDF)'), press.secp],
+          ['2025 · Databento – Quants Worth Following, Christina Qi', press.databento],
+          ['2025 · OPEN Tech Talks – Kashif Manzoor, #160', press.podcast],
+          [t('2026 · Investor EQD w Abu Zabi – infrastruktura AI dla inwestorów instytucjonalnych', '2026 · Investor EQD Abu Dhabi – AI infrastructure for institutional investors'), press.eqd],
+          [t('Profil prelegenta', 'Speaker profile'), press.eqdSpeaker], [t('Prasa i wystąpienia', 'All press and talks'), '/press/'],
+        ],
+      },
+      {
+        heading: t('Obszary specjalizacji', 'Areas of expertise'),
+        paragraphs: [],
+        items: [
+          t('Sztuczna inteligencja w przedsiębiorstwach', 'Enterprise AI'),
+          t('Systemy wieloagentowe i inżynieria agentów AI', 'Multi-agent systems and AI agent engineering'),
+          t('Finanse ilościowe', 'Quantitative finance'),
+          t('Infrastruktura inwestycyjna', 'Investment infrastructure'),
+          t('Testowanie strategii inwestycyjnych', 'Investment strategy backtesting'),
+          t('Inżynieria danych finansowych', 'Financial data engineering'),
+          t('Architektura systemów informatycznych', 'Software systems architecture'),
+          t('Zarządzanie technologią i budowa zespołów inżynierskich', 'Technology management and building engineering teams'),
+        ],
+      },
+      {
+        heading: t('Profile i oficjalne strony', 'Profiles and official websites'),
+        paragraphs: [],
+        links: [
+          [t('Jakub Polec – oficjalna strona', 'Jakub Polec – official website'), profile.canonicalUrl],
+          ['QuantJourney', profile.organisation.url], ['Thinking Forward', profile.enterprise.url],
+          ['GitHub', social('GitHub')], ['LinkedIn', social('LinkedIn')], ['QuantJourney Substack', social('Substack')],
+          ['Quant Interviews', book.url], ['QuantJourney Backtester', projectUrl('backtester')], ['FDE Gulf', profile.urls.fdeGulf],
+        ],
       },
     ],
-  },
+  };
+}
+
+const pages: ProfilePage[] = [
+  biography(false),
+  biography(true),
   {
     slug: 'press',
     title: 'Press, Talks & Recognition',

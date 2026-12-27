@@ -1,0 +1,7 @@
+---
+import ProfilePage from '../_profile.astro';
+import { polishSlug, profilePages } from '../../data/profile-pages';
+
+const biography = profilePages.find(page => page.slug === polishSlug)!;
+---
+<ProfilePage page={biography} />

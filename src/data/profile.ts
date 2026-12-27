@@ -135,6 +135,7 @@ const thinkingForward = {
 } as const;
 
 export const press = {
+  podcast: 'https://www.youtube.com/watch?v=98XZOBjzNH0',
   interview: 'https://di.com.pl/peryskoppl-podpowie-co-kupic-wywiad-30872',
   launch: 'https://di.com.pl/peryskop-zbiera-opinie-i-nie-zawsze-rozumie-pytania-26909',
   seedcamp: 'https://seedcamp.com/views/winners-and-action-from-mini-seedcamp/',

@@ -12,7 +12,9 @@ Use https://jakubpolec.com/#person for Jakub Połeć (Jakub Polec) across domain
 Keep the Thinking Forward team link as a public profile URL.
 The book and the Investor EQD event refer to the same person through author and performer.
 
-The route in src/pages/[slug].astro uses src/data/profile-pages.ts for nine public pages.
+The route in src/pages/[slug].astro uses src/data/profile-pages.ts for the English profile pages.
+The Polish route /pl/biografia/ shares its content structure and person identifier with /about/.
+Update both translations together. Keep language links reciprocal.
 The Background link opens /about/. Keep the redirects for old paths below /about/.
 The Dubai link opens /ai-consulting-dubai/. The Consulting headings link to the cases and services.
 Keep the existing wording, layout and keyboard focus styles. Compare mobile and desktop screenshots after link changes.
@@ -57,6 +59,8 @@ After publication, verify the live file and each changed URL before submission.
 See https://www.indexnow.org/documentation for the protocol.
 
 ## Changelog
+
+- 2026-12-27 — Add the Polish biography and align the English profile. No ADR applies.
 
 - 2026-12-26 — Feature the Peryskop essay and include its sources. No ADR applies.
 
