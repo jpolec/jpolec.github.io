@@ -67,7 +67,7 @@ Source: [Jakub’s first-person account](https://jakubpolec.com/consulting/). Th
 - [Consulting](https://jakubpolec.com/consulting/) — AI strategy and investment reviews, enterprise AI architecture and deployment, and strategy and backtest reviews.
 
 - [Jakub Połeć](https://jakubpolec.com/): personal profile, background, Academy, Careers and contact links.
-- [Selected projects](https://jakubpolec.com/#projects) — Thinking Forward, Backtester, OneBook, Financial Data Gateway, Agent Fabric and FDE Gulf.
+- [Selected projects](https://jakubpolec.com/#projects) — OneBook, Thinking Forward, Backtester, Strategies, Financial Data Gateway, FDE Gulf and Agent Fabric.
 - [QuantJourney with Code - video catalogue](https://jakubpolec.com/video/): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](https://jakubpolec.com/llms-full.txt): expanded, text-first product and service descriptions.
 
