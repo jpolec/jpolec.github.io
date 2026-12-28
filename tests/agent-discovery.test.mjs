@@ -84,7 +84,9 @@ test('homepage previews the newest essays and links to the full consulting compa
   assert.equal(sources.consulting,site+'consulting/');
   assert.equal((home.match(/href="\/publications\/[^"]+\/"/g) || []).length,4);
   const featured = '/research/building-an-ai-startup-in-2007/';
-  assert.ok(home.includes('href="'+featured+'"'));
+  assert.doesNotMatch(home, /Featured Article|featured-title/);
+  assert.ok(!home.includes('href="'+featured+'"'));
+  assert.ok(read('press/index.html').includes('href="'+featured+'"'));
   const story = read(featured.slice(1)+'index.html');
   assert.match(story, /We subsequently sold Peryskop. The new owner discontinued the public service/);
   assert.equal(graph(story).about.founder['@id'],identity);
@@ -145,7 +147,18 @@ test('enterprise AI profile, public examples and fee-free services stay consiste
   assert.match(home,/I build enterprise AI systems and quantitative investment platforms/);
   assert.match(home,/Latest Posts/);
   assert.doesNotMatch(home,/RoTE|View my career history|I work with clients across the Gulf|Case studies|Latest Essays|45%|11\.7%/i);
-  assert.match(home.split('id="projects"')[1].split('</article>')[0],/OneBook/);
+  const projects = home.split('id="projects"')[1].split('</section>')[0];
+  assert.match(projects.split('</article>')[0],/OneBook/);
+  assert.doesNotMatch(projects, /Careers/);
+  const company = new URL(agent.person.worksFor.find(org => org.name === 'QuantJourney').url);
+  const projectIcon = domain => {
+    const url = new URL(company);
+    url.hostname = domain + '.' + company.hostname;
+    const row = projects.split('</article>').find(item => item.includes('href="'+url.href+'"'));
+    assert.ok(row, url.href);
+    return row.match(/<svg\b.*?<\/svg>/s)[0];
+  };
+  assert.equal(projectIcon('strategies'), projectIcon('backtester'));
   assert.match(home,/Programme ↗/);
   assert.match(home,/All Posts/);
   assert.equal((home.match(/Read post /g) || []).length,4);

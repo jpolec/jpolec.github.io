@@ -47,7 +47,7 @@ ${articles.map(a => `- [${a.title}](${a.url})`).join('\n')}
 - [Consulting](${profile.canonicalUrl}consulting/) — AI strategy and investment reviews, enterprise AI architecture and deployment, and strategy and backtest reviews.
 
 - [${profile.name}](${profile.canonicalUrl}): personal profile, background, Academy, Careers and contact links.
-- [Selected projects](${profile.canonicalUrl}#projects) — Thinking Forward, Backtester, OneBook, Financial Data Gateway, Agent Fabric and FDE Gulf.
+- [Selected projects](${profile.canonicalUrl}#projects) — OneBook, Thinking Forward, Backtester, Strategies, Financial Data Gateway, FDE Gulf and Agent Fabric.
 - [QuantJourney with Code - video catalogue](${profile.urls.video}): public video catalogue covering backtesting, strategy research, market-data workflows, AI-assisted development and local quant setup.
 - [Full text for language models](${profile.urls.llmsFull}): expanded, text-first product and service descriptions.
 
