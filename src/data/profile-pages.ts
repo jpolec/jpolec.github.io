@@ -181,6 +181,7 @@ const pages: ProfilePage[] = [
           { title: '2010 · Group buying in Poland', text: 'Forsal quoted me as the founder of Peryskop on why shoppers were turning to group discounts.', sources: [['Forsal · Polish', press.forsal]] },
           { title: '2009 · Searching product reviews', text: 'Dziennik Internautów tested how Peryskop interpreted questions about products and reported where the search still fell short.', sources: [['Dziennik Internautów review · Polish', press.launch]] },
         ],
+        links: [['My essay · Building an AI Startup in 2007', '/research/building-an-ai-startup-in-2007/']],
       },
       {
         heading: 'Enterprise technology and banking',

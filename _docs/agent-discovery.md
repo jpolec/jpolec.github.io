@@ -1,6 +1,6 @@
 Tags: search, AI, profile
 Created: 2026-12-18
-Updated: 2026-12-26
+Updated: 2026-12-28
 ADRs: None
 
 # Profile discovery
@@ -35,7 +35,7 @@ Keep the sitemap and full text index in sync when the collection changes.
 The /private/ shortcut opens the protected marketing dashboard on the company domain.
 The personal site contains no dashboard data or login details.
 
-The home page features the Peryskop essay at /research/building-an-ai-startup-in-2007/. Latest Posts shows the four newest other essays. The case studies link to /consulting/ in the agent profile.
+Press links to the Peryskop essay at /research/building-an-ai-startup-in-2007/. Latest Posts shows the four newest other essays. The case studies link to /consulting/ in the agent profile.
 Keep the newest editions first. The /consulting/ page lists two recent engagements and three services.
 The first two cover enterprise AI. Use /consulting/ as their source in the agent profile.
 The strategy review has its own page. Keep all three existing service URLs available.
@@ -59,6 +59,8 @@ After publication, verify the live file and each changed URL before submission.
 See https://www.indexnow.org/documentation for the protocol.
 
 ## Changelog
+
+- 2026-12-28 — Add Strategies to Selected Projects and move the Peryskop essay link to Press. No ADR applies.
 
 - 2026-12-27 — Add the Polish biography and align the English profile. No ADR applies.
 
