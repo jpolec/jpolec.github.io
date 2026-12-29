@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import { shareCardPath } from '../data/profile-images.js';
 
 interface Props {
   lang?: 'pl' | 'en';
@@ -21,8 +22,8 @@ const {
   canonical,
   noindex = false,
   ogTitle = title,
-  ogImage = 'https://jakubpolec.com/og-ai-deployment.png?v=1706204',
-  ogImageAlt = 'Jakub Połeć in Dubai. AI deployment for financial services.',
+  ogImage = new URL(shareCardPath, profile.canonicalUrl).href,
+  ogImageAlt = 'Portrait of Jakub Połeć. Enterprise AI and quantitative engineering, Dubai.',
   ogImageWidth = 1200,
   ogImageHeight = 630,
 } = Astro.props;

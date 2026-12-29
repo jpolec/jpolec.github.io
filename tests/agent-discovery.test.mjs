@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const read = path => readFileSync(new URL('../dist/'+path, import.meta.url), 'utf8');
 const site = 'https://jakubpolec.com/';
@@ -44,6 +45,16 @@ test('discovery files identify the same person, companies and source pages', () 
   }
 });
 
+test('mobile portrait keeps its intrinsic height at all phone breakpoints', () => {
+  const source=readFileSync(new URL('../src/pages/index.astro',import.meta.url),'utf8');
+  const mobile=source.slice(source.indexOf('@media (max-width: 820px)'));
+  for (const selector of ['figure','img']) {
+    const rules=[...mobile.matchAll(new RegExp('\\.portrait-statement '+selector+'\\s*\\{([^}]*)\\}', 'g'))];
+    const heights=rules.flatMap(rule=>[...rule[1].matchAll(/(?:^|;)\s*height:\s*([^;]+)/g)].map(m=>m[1].trim()));
+    assert.deepEqual(heights,['auto']);
+  }
+});
+
 test('social cards identify the profile and keep the search description', () => {
   const home=read('index.html');
   const meta=(key)=>home.match(new RegExp('(?:property|name)="'+key+'" content="([^"]+)"'))[1];
@@ -55,6 +66,23 @@ test('social cards identify the profile and keep the search description', () => 
   assert.ok(meta('og:description').length<=125);
   assert.match(meta('og:description'),/AI deployment/);
   assert.equal(meta('twitter:description'),meta('description'));
+  assert.equal(meta('twitter:card'),'summary_large_image');
+  assert.equal(meta('og:image'),meta('twitter:image'));
+  assert.equal(meta('twitter:image:alt'),meta('og:image:alt'));
+  const image = new URL(meta('og:image'));
+  const portrait = new URL(home.match(/<img[^>]+src="([^"]*jakub-polec-seated\.webp[^"]*)"/)[1],site);
+  for (const asset of [image,portrait]) {
+    assert.equal(asset.origin,new URL(site).origin);
+    const bytes=readFileSync(new URL('../dist'+asset.pathname,import.meta.url));
+    assert.equal(asset.searchParams.get('v'),createHash('sha256').update(bytes).digest('hex').slice(0,12));
+    if (asset === image) {
+      assert.equal(bytes.subarray(1,4).toString(),'PNG');
+      assert.equal(bytes.readUInt32BE(16),1200);
+      assert.equal(bytes.readUInt32BE(20),630);
+      assert.equal(meta('og:image:width'),'1200');
+      assert.equal(meta('og:image:height'),'630');
+    }
+  }
 });
 
 test('sitemap lists public HTML pages with canonical links and consistent discovery metadata', () => {
