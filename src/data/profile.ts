@@ -1,3 +1,5 @@
+import { portraitPath } from './profile-images.js';
+
 /**
  * Canonical public profile facts for jakubpolec.com.
  *
@@ -12,7 +14,7 @@ export const profile = {
   asciiName: 'Jakub Polec',
   canonicalUrl: 'https://jakubpolec.com/',
   personId: 'https://jakubpolec.com/#person',
-  imageUrl: 'https://jakubpolec.com/jakub-polec-seated.webp',
+  imageUrl: 'https://jakubpolec.com' + portraitPath,
   role: 'AI deployment for financial services',
   rolePhrase: 'AI deployment consultant for financial services',
   jobTitle: 'Enterprise AI & Quantitative Engineering Consultant',

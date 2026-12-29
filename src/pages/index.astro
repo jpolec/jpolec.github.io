@@ -1,5 +1,6 @@
 ---
 import SimpleLayout from '../layouts/SimpleLayout.astro';
+import { portraitPath } from '../data/profile-images.js';
 import { book, press, summitRole, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
 import { articles, featuredSlug } from '../data/publications';
 
@@ -123,7 +124,7 @@ const selectedPosts = [
 
     <section class="portrait-statement" aria-label="Introduction">
       <figure>
-        <img src="/jakub-polec-seated.webp" alt="Portrait of Jakub Połeć" width="600" height="750" loading="eager" decoding="async" />
+        <img src={portraitPath} alt="Portrait of Jakub Połeć" width="600" height="750" loading="eager" decoding="async" />
       </figure>
       <div class="statement">
         <blockquote>I build enterprise AI systems and quantitative investment platforms. I help companies decide where AI creates value and how to deploy it.</blockquote>
@@ -474,8 +475,8 @@ const selectedPosts = [
     .profile-discipline span { display: block; }
     .profile-discipline [aria-hidden] { display: none; }
     .portrait-statement, .profile-columns { grid-template-columns: 1fr; }
-    .portrait-statement figure { padding-right: 0; }
-    .portrait-statement img { width: min(86%, 410px); margin: 0 auto; }
+    .portrait-statement figure { height: auto; padding-right: 0; }
+    .portrait-statement img { width: min(86%, clamp(210px, 32svh, 310px)); height: auto; margin: 0 auto; }
     .profile-columns > article + article { padding-left: 12px; }
     .product-head { display: none; }
     .product-row { grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr) 20px; gap: 18px; }
@@ -486,7 +487,6 @@ const selectedPosts = [
     .profile-header h1 { font-size: clamp(2.65rem, 14vw, 4.2rem); letter-spacing: .025em; }
     .profile-header .profile-discipline { margin-top: 16px; font-size: .84rem; }
     .profile-header nav { margin-top: 12px; }
-    .portrait-statement figure { height: clamp(216px, 33svh, 270px); padding-left: 0; }
     .statement { padding: 22px 8px; }
     .profile-columns > article, .profile-columns > article + article { padding: 22px 4px 38px; }
     .large-section { padding: 78px 0; }
