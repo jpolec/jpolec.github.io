@@ -4,21 +4,6 @@ import { portraitPath } from '../data/profile-images.js';
 import { book, press, summitRole, profile, profilePageStructuredData, projectUrl, training } from '../data/profile';
 import { articles, featuredSlug } from '../data/publications';
 
-const situations = [
-  {
-    title: 'Choose which AI project to fund',
-    text: 'I compare the likely savings, costs and risks, then define what the pilot must prove to justify further investment.',
-  },
-  {
-    title: 'Test a strategy before committing capital',
-    text: 'I review the backtest for hidden bias and check whether the strategy still earns a return after realistic trading costs.',
-  },
-  {
-    title: 'Design enterprise AI and quant architecture',
-    text: 'I design the architecture, select platforms and help teams decide what to build, buy or reuse.',
-  },
-];
-
 const substack = profile.socialProfiles.find(link => link.label === 'Substack');
 const xProfile = profile.socialProfiles.find(link => link.label === 'X / Twitter');
 
@@ -132,27 +117,13 @@ const selectedPosts = [
         <p>My background is in physics at the University of Warsaw, the University of Amsterdam and CERN. In 2007, I founded an AI company focused on machine learning and natural language processing. <a href="/about/">Career history →</a></p>
         <p>Today, I lead <a href={profile.enterprise.url}>{profile.enterprise.name}</a>, a boutique AI consultancy focused on enterprise AI strategy, engineering and deployment. We help organisations identify valuable use cases and take AI systems from pilot to production.</p>
         <p>I also build investment systems at <a href={profile.organisation.url}>{profile.organisation.name}</a>, develop open-source research tools and write about quantitative finance.</p>
-        <p class="section-label"><a href="/about/">Background</a> · <a lang="pl" hreflang="pl" href="/pl/biografia/">Biografia po polsku</a></p>
+        <p class="section-label"><a href="/about/">Background</a> · <a lang="pl" hreflang="pl" href="/pl/biografia/">Biografia po polsku</a> · <a href="/ai-consulting-dubai/">Dubai</a></p>
       </article>
     </section>
 
     <section class="profile-columns" aria-label="Reasons to work together">
-      <div class="statement">
-        <blockquote>I build enterprise AI systems and quantitative investment platforms. I help companies decide where AI creates value and how to deploy it.</blockquote>
-        <!--email_off--><a class="outline-button" href={profile.urls.email}>Discuss an AI project <span aria-hidden="true">↗</span></a><!--/email_off-->
-      </div>
-      <article>
-        <p class="section-label">When people call me</p>
-        <div class="situation-list">
-          {situations.map((situation) => (
-            <div>
-              <h2>{situation.title}</h2>
-              <p>{situation.text}</p>
-            </div>
-          ))}
-        </div>
-        <p class="small-note">Based in <a href="/ai-consulting-dubai/">Dubai, UAE</a>.</p>
-      </article>
+      <blockquote>I build enterprise AI systems and quantitative investment platforms. I help companies decide where AI creates value and how to deploy it.</blockquote>
+      <!--email_off--><a class="outline-button" href={profile.urls.email}>Discuss an AI project <span aria-hidden="true">↗</span></a><!--/email_off-->
     </section>
 
     <section id="projects" class="work-section" aria-labelledby="projects-title">
@@ -312,8 +283,13 @@ const selectedPosts = [
 
     <section id="work-with-me" class="large-section services-section" aria-labelledby="services-title">
       <header class="centered-heading compact-heading">
-        <p class="section-label">Consulting</p>
-        <h2 id="services-title">Work with me</h2>
+        <div class="services-heading">
+          <div>
+            <p class="section-label">Consulting</p>
+            <h2 id="services-title">Work with me</h2>
+          </div>
+          <svg aria-hidden="true" viewBox="0 0 120 90"><use href="#fighter" /></svg>
+        </div>
         <p>If you’re considering an AI investment, building an investment platform or looking for an independent technology assessment, I’d be glad to hear from you.</p>
         <a class="outline-button" href="/consulting/">Explore consulting services →</a>
       </header>
@@ -321,13 +297,6 @@ const selectedPosts = [
 
   </main>
   <div class="orbit" aria-hidden="true">
-    <svg viewBox="0 0 32 32" width="26" height="26">
-      <path fill="#ff6539" d="M11 11 2 6l2 10-2 10 9-5"/>
-      <path fill="#ffcf36" d="M11 13 0 16l11 3"/>
-      <path fill="#315aff" d="M17 11Q12 4 5 5l5 8v6l-5 8q7 1 12-6"/>
-      <path fill="white" stroke="#131d39" stroke-width="1.7" d="M9 11Q22 7 31 16 22 25 9 21Z"/>
-      <circle cx="21" cy="16" r="3" fill="#13cabe"/>
-    </svg>
     <svg class="fighter" viewBox="0 0 120 90">
       <defs>
         <linearGradient id="hull" x2="0" y2="1">
@@ -349,7 +318,7 @@ const selectedPosts = [
           <path d="M30 23v9m4-9v9m4-9v9"/>
         </g>
       </defs>
-      <g stroke="#192639" stroke-width="2" stroke-linejoin="round">
+      <g id="fighter" stroke="#192639" stroke-width="2" stroke-linejoin="round">
         <use href="#wing"/><use href="#wing" transform="translate(0 90) scale(1 -1)"/>
         <path fill="url(#hull)" d="M27 37 52 32 83 36 118 45 83 54 52 58 27 53 36 45Z"/>
         <path fill="#d94a2e" stroke="none" d="M83 39 113 45 83 51 90 45Z"/>
@@ -437,20 +406,20 @@ const selectedPosts = [
 
   .profile-columns {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 1fr auto;
+    align-items: center;
     gap: clamp(40px, 6vw, 90px);
     padding-block: clamp(32px, 4vw, 56px);
     border-top: 1px solid var(--line);
   }
-  .statement { display: grid; align-content: center; justify-items: start; }
-  .statement blockquote { max-width: 520px; font: italic clamp(23px, 2.1vw, 30px)/1.4 Georgia, 'Times New Roman', serif; text-wrap: balance; }
-  .profile-columns article > .small-note { margin-top: 22px; font-size: .82rem; line-height: 1.68; }
-  .situation-list > div { margin-top: 22px; }
-  .situation-list h2 { font-family: inherit; font-size: 1.06rem; font-weight: 600; line-height: 1.4; text-transform: none; }
-  .situation-list p { margin-top: 7px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.04rem; line-height: 1.6; }
+  @media (min-width: 821px) {
+    .profile-columns blockquote { padding-inline-start: calc(clamp(16px, 2vw, 32px) + 40px); }
+    .profile-columns .outline-button { margin-inline-end: 40px; }
+  }
+  .profile-columns blockquote { max-width: 860px; font: italic clamp(23px, 2.1vw, 30px)/1.4 Georgia, 'Times New Roman', serif; text-wrap: balance; }
 
   .outline-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: 28px; border: 1px solid var(--ink); border-radius: 999px; padding: 10px 23px; color: var(--ink); font-size: .8rem; text-decoration: none; }
-  .statement .outline-button { gap: 8px; margin-top: 30px; }
+  .profile-columns .outline-button { gap: 8px; margin-top: 0; }
   main a.outline-button:is(:hover, :focus-visible) { background: var(--interactive-green); color: #fff; outline-color: var(--interactive-green); }
 
 
@@ -464,6 +433,16 @@ const selectedPosts = [
   .compact-heading { margin-bottom: 46px; }
 
   .services-section .centered-heading { margin-bottom: 0; }
+  .services-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(12px, 2.4vw, 32px);
+  }
+  .services-heading svg {
+    width: clamp(54px, 8vw, 96px);
+    overflow: visible;
+    transform: rotate(-24deg);
+  }
 
   .product-head, .product-row { display: grid; grid-template-columns: minmax(180px, .75fr) minmax(360px, 1.6fr) 40px; gap: 32px; }
   .product-head { padding: 10px 0; border-bottom: 1px solid var(--ink); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
@@ -535,8 +514,7 @@ const selectedPosts = [
     .portrait-statement figure { height: auto; }
     .portrait-statement img { width: min(86%, clamp(210px, 32svh, 310px)); height: auto; margin: 0 auto; }
     .portrait-statement article { margin: auto; }
-    .statement { padding-bottom: 28px; border-bottom: 1px solid var(--line); text-align: center; justify-items: center; }
-    .statement .outline-button { margin-top: 20px; }
+    .profile-columns { text-align: center; justify-items: center; }
     .product-head { display: none; }
     .product-row { grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr) 20px; gap: 18px; }
   }
@@ -548,6 +526,7 @@ const selectedPosts = [
     .profile-header nav { margin-top: 12px; }
     .large-section { padding: 78px 0; }
     .centered-heading { text-align: left; }
+    .services-heading h2 { font-size: min(1.9rem, 8.6vw); }
     .product-row { grid-template-columns: 1fr 20px; }
     .product-description { grid-column: 1 / -1; }
   }
@@ -559,11 +538,10 @@ const selectedPosts = [
 
 <style>
   .orbit {
-    --size: clamp(26px, 3vw, 42px);
     position: fixed;
     top: 0;
     left: 0;
-    width: var(--size);
+    width: clamp(104px, 12vw, 168px);
     offset-anchor: center;
     offset-rotate: auto;
     pointer-events: none;
@@ -571,20 +549,13 @@ const selectedPosts = [
     visibility: hidden;
   }
   .orbit svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .orbit .fighter, .orbit.large svg:first-child { display: none; }
-  .orbit.large { width: calc(4 * var(--size)); }
-  .orbit.large .fighter { display: block; }
-  .orbit svg:first-child path:nth-child(2) { animation: flame .14s ease-in-out infinite alternate; transform-origin: 11px 16px; }
-  @keyframes flame { to { transform: scaleX(1.7); } }
-  .returning svg:first-child { filter: hue-rotate(95deg); }
 </style>
 
 <script>
   const orbit = document.querySelector<HTMLElement>('.orbit')!;
-  const interval = () => Math.random() < .5 ? 2 : 3;
-  let remaining = interval() - 1;
+  const loopPosition = () => Math.random() < .5 ? 1/3 : 2/3;
   let returning = false;
-  let loopAt = 0;
+  let loopAt = loopPosition();
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let flight: Animation | undefined;
@@ -598,27 +569,24 @@ const selectedPosts = [
     const slope = h * (returning ? .26 : .34) / (w + 220);
     const y = h * (returning ? .83 : .89) - slope * (110 - margin);
     const rise = slope * (w + 2 * margin);
-    let extra = 0;
     let path = 'M ' + start + ' ' + y;
-    if (loopAt) {
-      // Join the diagonal at a tangent so the nose turns smoothly through the loop.
-      const radius = Math.min(w * .18, h * .19);
-      extra = 2 * Math.PI * radius;
-      const length = Math.hypot(end - start, rise);
-      const dx = (returning ? -1 : 1) * radius * rise / length;
-      const dy = radius * Math.abs(end - start) / length;
-      const x = w * loopAt + dx;
-      const entryY = y - rise * (x - start) / (end - start);
-      const arc = ' A ' + radius + ' ' + radius + ' 0 0 ' + Number(returning) + ' ';
-      path += ' L ' + x + ' ' + entryY;
-      path += arc + (x - 2 * dx) + ' ' + (entryY - 2 * dy);
-      path += arc + x + ' ' + entryY;
-    }
+    // Join the diagonal at a tangent so the nose turns smoothly through the loop.
+    const radius = Math.min(w * .18, h * .19);
+    const extra = 2 * Math.PI * radius;
+    const length = Math.hypot(end - start, rise);
+    const dx = (returning ? -1 : 1) * radius * rise / length;
+    const dy = radius * Math.abs(end - start) / length;
+    const x = w * loopAt + dx;
+    const entryY = y - rise * (x - start) / (end - start);
+    const arc = ' A ' + radius + ' ' + radius + ' 0 0 ' + Number(returning) + ' ';
+    path += ' L ' + x + ' ' + entryY;
+    path += arc + (x - 2 * dx) + ' ' + (entryY - 2 * dy);
+    path += arc + x + ' ' + entryY;
     orbit.style.offsetPath = 'path("' + path + ' L ' + end + ' ' + (y - rise) + '")';
     // Keep the original speed after trimming the invisible ends of the path.
     const full = (w + 220) * Math.hypot(1, slope) + extra;
-    const trimmed = Math.hypot(end - start, rise) + extra;
-    return (loopAt ? 5400 : 4080) * trimmed / full;
+    const trimmed = length + extra;
+    return 5400 * trimmed / full;
   }
 
   function fly(delay: number) {
@@ -631,18 +599,14 @@ const selectedPosts = [
   }
 
   function nextFlight() {
-    const fighter = --remaining === 0;
     returning = !returning;
-    loopAt = fighter ? (Math.random() < .5 ? 1/3 : 2/3) : 0;
-    orbit.classList.toggle('large', fighter);
-    orbit.classList.toggle('returning', returning);
-    if (fighter) remaining = interval();
-    fly(4000);
+    loopAt = loopPosition();
+    fly(7000 + Math.random() * 2000);
   }
 
   function updateMotion() {
     flight?.cancel();
-    if (motion.matches) fly(0);
+    if (motion.matches) fly(7000);
   }
   window.addEventListener('resize', setPath);
   motion.addEventListener('change', updateMotion);
